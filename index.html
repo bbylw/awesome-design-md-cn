@@ -466,6 +466,11 @@ nav .container {
 .cat-design .category-icon { background: var(--pink-dim); color: var(--pink); }
 .cat-fintech .category-icon { background: var(--cyan-dim); color: var(--cyan); }
 .cat-enterprise .category-icon { background: var(--red-dim); color: var(--red); }
+.cat-productivity .category-icon { background: var(--accent-dim); color: var(--accent); }
+.cat-ecommerce .category-icon { background: var(--orange-dim); color: var(--orange); }
+.cat-media .category-icon { background: var(--red-dim); color: var(--red); }
+.cat-auto .category-icon { background: var(--blue-dim); color: var(--blue); }
+.cat-retro .category-icon { background: var(--purple-dim); color: var(--purple); }
 
 .category-title {
   font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
@@ -524,6 +529,11 @@ nav .container {
 .cat-design .site-letter { background: var(--pink-dim); color: var(--pink); }
 .cat-fintech .site-letter { background: var(--cyan-dim); color: var(--cyan); }
 .cat-enterprise .site-letter { background: var(--red-dim); color: var(--red); }
+.cat-productivity .site-letter { background: var(--accent-dim); color: var(--accent); }
+.cat-ecommerce .site-letter { background: var(--orange-dim); color: var(--orange); }
+.cat-media .site-letter { background: var(--red-dim); color: var(--red); }
+.cat-auto .site-letter { background: var(--blue-dim); color: var(--blue); }
+.cat-retro .site-letter { background: var(--purple-dim); color: var(--purple); }
 
 .site-info { flex: 1; min-width: 0; }
 
@@ -539,18 +549,6 @@ nav .container {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.site-arrow {
-  color: var(--text-muted);
-  font-size: 1.1rem;
-  transition: transform 0.2s;
-  flex-shrink: 0;
-}
-
-.site-card:hover .site-arrow {
-  transform: translateX(3px);
-  color: var(--accent);
 }
 
 /* ─── HOW TO USE ─── */
@@ -740,7 +738,7 @@ footer {
       <a href="#collection">合集</a>
       <a href="#how-to">如何使用</a>
     </div>
-    <span class="nav-badge">55 个设计系统</span>
+    <span class="nav-badge">134 个设计系统</span>
   </div>
 </nav>
 
@@ -752,14 +750,14 @@ footer {
     </div>
     <h1 class="fade-up delay-1">精选 <span class="gradient">DESIGN.md</span><br>设计系统合集</h1>
     <p class="hero-desc fade-up delay-2">
-      从真实网站中提取的设计系统文档。复制到你的项目中，告诉 AI 代理「构建一个看起来像这样的页面」，即可获得完美匹配像素的 UI。
+      从真实网站中提取的设计系统文档。复制到你的项目中，告诉 AI Agent「构建一个看起来像这样的页面」，即可获得与设计语言保持视觉一致的 UI。
     </p>
     <div class="hero-actions fade-up delay-3">
       <a href="https://github.com/VoltAgent/awesome-design-md" class="btn-primary" target="_blank">
-        ↗ 前往 GitHub
+        前往 GitHub
       </a>
       <a href="#collection" class="btn-secondary">
-        浏览合集 →
+        浏览合集
       </a>
     </div>
   </div>
@@ -769,11 +767,11 @@ footer {
 <div class="container">
   <div class="stats fade-up delay-4">
     <div class="stat">
-      <div class="stat-number">55</div>
+      <div class="stat-number">134</div>
       <div class="stat-label">DESIGN.md 文件数</div>
     </div>
     <div class="stat">
-      <div class="stat-number">6</div>
+      <div class="stat-number">11</div>
       <div class="stat-label">分类类别</div>
     </div>
     <div class="stat">
@@ -790,8 +788,8 @@ footer {
     <h2>什么是 DESIGN.md？</h2>
     <div class="what-is-content">
       <div class="what-is-text">
-        <p><strong>DESIGN.md</strong> 是 <a href="https://stitch.withgoogle.com/docs/design-md/overview/" target="_blank" style="color:var(--accent);border-bottom:1px dashed var(--accent)">Google Stitch</a> 引入的全新概念 —— 一个纯文本的设计系统文档，AI 代理通过阅读它来生成一致的 UI。</p>
-        <p>它只是一个 Markdown 文件。无需导出 Figma，无需 JSON Schema，无需特殊工具。将它放入项目根目录，任何 AI 编码代理或 Google Stitch 都能立即理解你的 UI 应该如何呈现。</p>
+        <p><strong>DESIGN.md</strong> 是 <a href="https://stitch.withgoogle.com/docs/design-md/overview/" target="_blank" style="color:var(--accent);border-bottom:1px dashed var(--accent)">Google Stitch</a> 引入的全新概念 —— 一个纯文本的设计系统文档，AI Agent 通过阅读它来生成一致的 UI。</p>
+        <p>它只是一个 Markdown 文件。无需导出 Figma，无需 JSON Schema，无需特殊工具。将它放入项目根目录，任何 AI 编码 Agent 或 Google Stitch 都能立即理解你的 UI 应该如何呈现。</p>
         <p>Markdown 是 LLM 最擅长阅读的格式，因此无需解析或配置。</p>
       </div>
       <div class="compare-table">
@@ -806,12 +804,12 @@ footer {
           <tbody>
             <tr>
               <td><code>AGENTS.md</code></td>
-              <td>编码代理</td>
+              <td>编码 Agent</td>
               <td>如何构建项目</td>
             </tr>
             <tr>
               <td><code>DESIGN.md</code></td>
-              <td>设计代理</td>
+              <td>设计 Agent</td>
               <td>项目的外观和感觉</td>
             </tr>
           </tbody>
@@ -869,7 +867,7 @@ footer {
       </div>
       <div class="feature-card">
         <div class="feature-num">09</div>
-        <div class="feature-title">代理提示指南</div>
+        <div class="feature-title">Agent 提示指南</div>
         <div class="feature-desc">快速颜色参考、即用型提示</div>
       </div>
     </div>
@@ -887,7 +885,7 @@ footer {
           <tbody>
             <tr>
               <td><code>DESIGN.md</code></td>
-              <td>设计系统（代理读取的内容）</td>
+              <td>设计系统（Agent 读取的内容）</td>
             </tr>
             <tr>
               <td><code>preview.html</code></td>
@@ -908,376 +906,661 @@ footer {
 <section class="collection" id="collection">
   <div class="container">
     <span class="section-label">◇ 完整合集</span>
-    <h2>55 个可直接使用的设计系统</h2>
+    <h2>134 个可直接使用的设计系统</h2>
 
-    <!-- AI & ML -->
+    <!-- AI 与 LLM 平台 -->
     <div class="category cat-ai">
       <div class="category-header">
         <div class="category-icon">⬡</div>
-        <div class="category-title">AI 与机器学习</div>
-        <div class="category-count">12 个</div>
+        <div class="category-title">AI 与 LLM 平台</div>
+        <div class="category-count">23 个</div>
       </div>
       <div class="site-grid">
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/claude/" target="_blank" class="site-card">
-          <div class="site-letter">C</div>
-          <div class="site-info">
-            <div class="site-name">Claude</div>
-            <div class="site-desc">温暖的赤陶强调色，干净的编辑布局</div>
-          </div>
-          <span class="site-arrow">→</span>
+        <a href="https://getdesign.md/anthropic/design-md" target="_blank" class="site-card">
+          <div class="site-letter">A</div>
+          <div class="site-info"><div class="site-name">Anthropic</div><div class="site-desc">AI 安全实验室。温暖的象牙纸色，无衬线引导句衔接衬线正文，燕麦色胶囊按钮</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/cohere/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/character/design-md" target="_blank" class="site-card">
           <div class="site-letter">C</div>
-          <div class="site-info">
-            <div class="site-name">Cohere</div>
-            <div class="site-desc">充满活力的渐变，数据丰富的仪表板美学</div>
-          </div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Character.AI</div><div class="site-desc">AI 伴侣聊天。安静的锌灰外壳，单一近黑胶囊 CTA，悬浮注册卡片</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/elevenlabs/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/claude/design-md" target="_blank" class="site-card">
+          <div class="site-letter">C</div>
+          <div class="site-info"><div class="site-name">Claude</div><div class="site-desc">Anthropic 的 AI 助手。温暖的赤陶强调色，干净的编辑布局</div></div>
+        </a>
+        <a href="https://getdesign.md/cohere/design-md" target="_blank" class="site-card">
+          <div class="site-letter">C</div>
+          <div class="site-info"><div class="site-name">Cohere</div><div class="site-desc">企业级 AI 平台。充满活力的渐变，数据丰富的仪表板美学</div></div>
+        </a>
+        <a href="https://getdesign.md/deepseek/design-md" target="_blank" class="site-card">
+          <div class="site-letter">D</div>
+          <div class="site-info"><div class="site-name">DeepSeek</div><div class="site-desc">开放权重 LLM 实验室。淡蓝天空下的玻璃提示框，纤细 Montserrat 标题</div></div>
+        </a>
+        <a href="https://getdesign.md/elevenlabs/design-md" target="_blank" class="site-card">
           <div class="site-letter">E</div>
-          <div class="site-info">
-            <div class="site-name">ElevenLabs</div>
-            <div class="site-desc">深色电影感 UI，音频波形美学</div>
-          </div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">ElevenLabs</div><div class="site-desc">AI 语音平台。深色电影感 UI，音频波形美学</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/minimax/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/gemini/design-md" target="_blank" class="site-card">
+          <div class="site-letter">G</div>
+          <div class="site-info"><div class="site-name">Gemini</div><div class="site-desc">Google 的 AI 助手。温暖米白聊天外壳，悬浮提示胶囊，柔和天蓝光晕</div></div>
+        </a>
+        <a href="https://getdesign.md/huggingface/design-md" target="_blank" class="site-card">
+          <div class="site-letter">H</div>
+          <div class="site-info"><div class="site-name">Hugging Face</div><div class="site-desc">AI 模型中心。开发者密集的白色枢纽，黑色胶囊按钮，IBM Plex Mono 仓库名</div></div>
+        </a>
+        <a href="https://getdesign.md/jobright/design-md" target="_blank" class="site-card">
+          <div class="site-letter">J</div>
+          <div class="site-info"><div class="site-name">Jobright</div><div class="site-desc">AI 求职平台。春薄荷绿，黑色胶囊按钮，紧凑 Titillium 标题</div></div>
+        </a>
+        <a href="https://getdesign.md/langchain/design-md" target="_blank" class="site-card">
+          <div class="site-letter">L</div>
+          <div class="site-info"><div class="site-name">LangChain</div><div class="site-desc">Agent 工程平台。近黑画布点缀冰蓝光，超轻标题，等宽 UI 语调</div></div>
+        </a>
+        <a href="https://getdesign.md/midjourney/design-md" target="_blank" class="site-card">
           <div class="site-letter">M</div>
-          <div class="site-info">
-            <div class="site-name">Minimax</div>
-            <div class="site-desc">大胆的深色界面，带有霓虹强调</div>
-          </div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Midjourney</div><div class="site-desc">AI 图像生成。午夜靛蓝落地页配 JetBrains Mono，玻璃胶囊按钮，近白应用外壳</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/mistral.ai/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/minimax/design-md" target="_blank" class="site-card">
           <div class="site-letter">M</div>
-          <div class="site-info">
-            <div class="site-name">Mistral AI</div>
-            <div class="site-desc">法式工程极简主义，紫色调</div>
-          </div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Minimax</div><div class="site-desc">AI 模型提供商。大胆的深色界面，霓虹强调</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/ollama/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/mistral.ai/design-md" target="_blank" class="site-card">
+          <div class="site-letter">M</div>
+          <div class="site-info"><div class="site-name">Mistral AI</div><div class="site-desc">开放权重 LLM 提供商。法式工程极简主义，紫色调</div></div>
+        </a>
+        <a href="https://getdesign.md/ollama/design-md" target="_blank" class="site-card">
           <div class="site-letter">O</div>
-          <div class="site-info">
-            <div class="site-name">Ollama</div>
-            <div class="site-desc">终端优先，单色简约</div>
-          </div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Ollama</div><div class="site-desc">本地运行 LLM。终端优先，单色简约</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/opencode.ai/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/openai/design-md" target="_blank" class="site-card">
           <div class="site-letter">O</div>
-          <div class="site-info">
-            <div class="site-name">OpenCode AI</div>
-            <div class="site-desc">开发者中心的深色主题</div>
-          </div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">OpenAI</div><div class="site-desc">AI 研究与产品。编辑式近单色舞台，纸白上的黑墨，全出血图像</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/replicate/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/opencode.ai/design-md" target="_blank" class="site-card">
+          <div class="site-letter">O</div>
+          <div class="site-info"><div class="site-name">OpenCode AI</div><div class="site-desc">AI 编码平台。开发者中心的深色主题</div></div>
+        </a>
+        <a href="https://getdesign.md/perplexity/design-md" target="_blank" class="site-card">
+          <div class="site-letter">P</div>
+          <div class="site-info"><div class="site-name">Perplexity</div><div class="site-desc">AI 答案引擎。近白应用外壳，青墨蓝替代黑色，半透明同色填充</div></div>
+        </a>
+        <a href="https://getdesign.md/replicate/design-md" target="_blank" class="site-card">
           <div class="site-letter">R</div>
-          <div class="site-info">
-            <div class="site-name">Replicate</div>
-            <div class="site-desc">干净的白色画布，代码优先</div>
-          </div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Replicate</div><div class="site-desc">通过 API 运行 ML 模型。干净白色画布，代码优先</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/runwayml/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/runwayml/design-md" target="_blank" class="site-card">
           <div class="site-letter">R</div>
-          <div class="site-info">
-            <div class="site-name">RunwayML</div>
-            <div class="site-desc">电影感深色 UI，媒体丰富的布局</div>
-          </div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Runway</div><div class="site-desc">AI 创意工具平台，编辑式电影节美学——电影感深色主视觉，纸白阅读带，单一专有无衬线字体，纯黑胶囊 CTA</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/together.ai/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/together.ai/design-md" target="_blank" class="site-card">
           <div class="site-letter">T</div>
-          <div class="site-info">
-            <div class="site-name">Together AI</div>
-            <div class="site-desc">开源 AI 基础设施，蓝图式设计</div>
-          </div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Together AI</div><div class="site-desc">开源 AI 基础设施。技术性，蓝图式设计</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/voltagent/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/v0/design-md" target="_blank" class="site-card">
           <div class="site-letter">V</div>
-          <div class="site-info">
-            <div class="site-name">VoltAgent</div>
-            <div class="site-desc">虚空黑色画布，祖母绿强调，终端原生</div>
-          </div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">v0</div><div class="site-desc">AI 应用构建器。近单色米白画布，单一提示框，紧字距 Geist 标题</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/x.ai/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/voltagent/design-md" target="_blank" class="site-card">
+          <div class="site-letter">V</div>
+          <div class="site-info"><div class="site-name">VoltAgent</div><div class="site-desc">AI Agent 框架。虚空黑画布，祖母绿强调，终端原生</div></div>
+        </a>
+        <a href="https://getdesign.md/x.ai/design-md" target="_blank" class="site-card">
           <div class="site-letter">X</div>
-          <div class="site-info">
-            <div class="site-name">xAI</div>
-            <div class="site-desc">鲜明单色，未来主义极简主义</div>
-          </div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">xAI</div><div class="site-desc">Elon Musk 的 AI 实验室。鲜明单色，未来主义极简主义</div></div>
         </a>
       </div>
     </div>
 
-    <!-- 开发者工具 -->
+    <!-- 开发者工具与 IDE -->
     <div class="category cat-dev">
       <div class="category-header">
         <div class="category-icon">⌘</div>
-        <div class="category-title">开发者工具与平台</div>
-        <div class="category-count">15 个</div>
+        <div class="category-title">开发者工具与 IDE</div>
+        <div class="category-count">18 个</div>
       </div>
       <div class="site-grid">
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/cursor/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/bitbucket/design-md" target="_blank" class="site-card">
+          <div class="site-letter">B</div>
+          <div class="site-info"><div class="site-name">Bitbucket</div><div class="site-desc">Git 代码托管。一种饱和的 Atlassian 蓝，Charlie Display 标题，胶囊 CTA，斜角色带</div></div>
+        </a>
+        <a href="https://getdesign.md/cursor/design-md" target="_blank" class="site-card">
           <div class="site-letter">C</div>
-          <div class="site-info"><div class="site-name">Cursor</div><div class="site-desc">流畅的深色界面，渐变强调色</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Cursor</div><div class="site-desc">AI 优先的代码编辑器。流畅的深色界面，渐变强调色</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/expo/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/expo/design-md" target="_blank" class="site-card">
           <div class="site-letter">E</div>
-          <div class="site-info"><div class="site-name">Expo</div><div class="site-desc">深色主题，紧凑字间距，以代码为中心</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Expo</div><div class="site-desc">React Native 平台。深色主题，紧凑字间距，以代码为中心</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/linear.app/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/github/design-md" target="_blank" class="site-card">
+          <div class="site-letter">G</div>
+          <div class="site-info"><div class="site-name">GitHub</div><div class="site-desc">代码托管平台。方格纸网格框架，浅色与纯黑主题，Mona Sans 标题</div></div>
+        </a>
+        <a href="https://getdesign.md/gitlab/design-md" target="_blank" class="site-card">
+          <div class="site-letter">G</div>
+          <div class="site-info"><div class="site-name">GitLab</div><div class="site-desc">DevSecOps 平台。直角石墨与纸白色带，GitLab Sans，渐变强调</div></div>
+        </a>
+        <a href="https://getdesign.md/jenkins/design-md" target="_blank" class="site-card">
+          <div class="site-letter">J</div>
+          <div class="site-info"><div class="site-name">Jenkins</div><div class="site-desc">开源自动化服务器。文档优先的白色页面，炭灰顶栏，天青页脚</div></div>
+        </a>
+        <a href="https://getdesign.md/lovable/design-md" target="_blank" class="site-card">
           <div class="site-letter">L</div>
-          <div class="site-info"><div class="site-name">Linear</div><div class="site-desc">超极简，精确，紫色强调</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Lovable</div><div class="site-desc">AI 全栈构建器。俏皮的渐变，友好的开发者美学</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/lovable/" target="_blank" class="site-card">
-          <div class="site-letter">L</div>
-          <div class="site-info"><div class="site-name">Lovable</div><div class="site-desc">俏皮的渐变，友好的开发者美学</div></div>
-          <span class="site-arrow">→</span>
+        <a href="https://getdesign.md/nuxt/design-md" target="_blank" class="site-card">
+          <div class="site-letter">N</div>
+          <div class="site-info"><div class="site-name">Nuxt</div><div class="site-desc">Vue 框架。深色原生中性色，Outfit 展示字体，单一薄荷绿强调</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/mintlify/" target="_blank" class="site-card">
-          <div class="site-letter">M</div>
-          <div class="site-info"><div class="site-name">Mintlify</div><div class="site-desc">干净，绿色强调，阅读优化</div></div>
-          <span class="site-arrow">→</span>
-        </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/posthog/" target="_blank" class="site-card">
-          <div class="site-letter">P</div>
-          <div class="site-info"><div class="site-name">PostHog</div><div class="site-desc">俏皮的刺猬品牌，开发者友好</div></div>
-          <span class="site-arrow">→</span>
-        </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/raycast/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/raycast/design-md" target="_blank" class="site-card">
           <div class="site-letter">R</div>
-          <div class="site-info"><div class="site-name">Raycast</div><div class="site-desc">流畅的深色 chrome，渐变强调</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Raycast</div><div class="site-desc">生产力启动器。流畅的深色 chrome，充满活力的渐变强调</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/resend/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/replit/design-md" target="_blank" class="site-card">
           <div class="site-letter">R</div>
-          <div class="site-info"><div class="site-name">Resend</div><div class="site-desc">极简深色主题，等宽字体强调</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Replit</div><div class="site-desc">AI 应用构建器与 IDE。温暖奶油画布，发光提示框，橙色操作，蜜桃便当格</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/sentry/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/retool/design-md" target="_blank" class="site-card">
+          <div class="site-letter">R</div>
+          <div class="site-info"><div class="site-name">Retool</div><div class="site-desc">内部工具构建器。暖炭灰与骨白，轻盈 Saans 标题，骨白胶囊按钮，发丝网格</div></div>
+        </a>
+        <a href="https://getdesign.md/storybook/design-md" target="_blank" class="site-card">
           <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Sentry</div><div class="site-desc">深色仪表板，数据密集，粉紫色强调</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Storybook</div><div class="site-desc">UI 组件工作坊。午夜海军蓝首页配粉蓝光晕，明亮白色目录页</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/supabase/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/superhuman/design-md" target="_blank" class="site-card">
           <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Supabase</div><div class="site-desc">深祖母绿主题，代码优先</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Superhuman</div><div class="site-desc">快速邮件客户端。高级深色 UI，键盘优先，紫色光晕</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/superhuman/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/svelte/design-md" target="_blank" class="site-card">
           <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Superhuman</div><div class="site-desc">高级深色 UI，键盘优先，紫色光晕</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Svelte</div><div class="site-desc">Web 框架。编辑式近白纸张，DM Serif Display 标题，手册般阅读页面</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/vercel/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/tailwindcss/design-md" target="_blank" class="site-card">
+          <div class="site-letter">T</div>
+          <div class="site-info"><div class="site-name">Tailwind CSS</div><div class="site-desc">实用优先的 CSS 框架。带淡淡横线的白色制图纸，巨大紧致 Inter 标题</div></div>
+        </a>
+        <a href="https://getdesign.md/vercel/design-md" target="_blank" class="site-card">
           <div class="site-letter">V</div>
-          <div class="site-info"><div class="site-name">Vercel</div><div class="site-desc">黑白精确，Geist 字体</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Vercel</div><div class="site-desc">前端部署平台。黑白精确，Geist 字体</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/warp/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/vite/design-md" target="_blank" class="site-card">
+          <div class="site-letter">V</div>
+          <div class="site-info"><div class="site-name">Vite</div><div class="site-desc">前端构建工具。深色发丝线格，颗粒感电紫纹理</div></div>
+        </a>
+        <a href="https://getdesign.md/warp/design-md" target="_blank" class="site-card">
           <div class="site-letter">W</div>
-          <div class="site-info"><div class="site-name">Warp</div><div class="site-desc">深色 IDE 类界面，基于块的命令 UI</div></div>
-          <span class="site-arrow">→</span>
-        </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/zapier/" target="_blank" class="site-card">
-          <div class="site-letter">Z</div>
-          <div class="site-info"><div class="site-name">Zapier</div><div class="site-desc">温暖的橙色，友好的插图驱动</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Warp</div><div class="site-desc">现代终端。深色 IDE 类界面，基于块的命令 UI</div></div>
         </a>
       </div>
     </div>
 
-    <!-- 基础设施 -->
+    <!-- 后端、数据库与 DevOps -->
     <div class="category cat-infra">
       <div class="category-header">
         <div class="category-icon">⛁</div>
-        <div class="category-title">基础设施与云</div>
-        <div class="category-count">6 个</div>
+        <div class="category-title">后端、数据库与 DevOps</div>
+        <div class="category-count">18 个</div>
       </div>
       <div class="site-grid">
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/clickhouse/" target="_blank" class="site-card">
-          <div class="site-letter">C</div>
-          <div class="site-info"><div class="site-name">ClickHouse</div><div class="site-desc">黄色强调，技术文档风格</div></div>
-          <span class="site-arrow">→</span>
+        <a href="https://getdesign.md/algolia/design-md" target="_blank" class="site-card">
+          <div class="site-letter">A</div>
+          <div class="site-info"><div class="site-name">Algolia</div><div class="site-desc">搜索与发现 API。午夜海军蓝色带，紧字距 Sora 标题，电蓝渐变 CTA</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/composio/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/circleci/design-md" target="_blank" class="site-card">
           <div class="site-letter">C</div>
-          <div class="site-info"><div class="site-name">Composio</div><div class="site-desc">现代深色，带有彩色集成图标</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">CircleCI</div><div class="site-desc">CI/CD 平台。冷灰色带配深海军蓝面板，轻盈 Inter 标题</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/hashicorp/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/clickhouse/design-md" target="_blank" class="site-card">
+          <div class="site-letter">C</div>
+          <div class="site-info"><div class="site-name">ClickHouse</div><div class="site-desc">快速分析数据库。黄色强调，技术文档风格</div></div>
+        </a>
+        <a href="https://getdesign.md/composio/design-md" target="_blank" class="site-card">
+          <div class="site-letter">C</div>
+          <div class="site-info"><div class="site-name">Composio</div><div class="site-desc">工具集成平台。现代深色，带有彩色集成图标</div></div>
+        </a>
+        <a href="https://getdesign.md/databricks/design-md" target="_blank" class="site-card">
+          <div class="site-letter">D</div>
+          <div class="site-info"><div class="site-name">Databricks</div><div class="site-desc">数据与 AI 平台。白色与暖石色带，深海军蓝绿区块，DM Sans 与 DM Mono</div></div>
+        </a>
+        <a href="https://getdesign.md/docker/design-md" target="_blank" class="site-card">
+          <div class="site-letter">D</div>
+          <div class="site-info"><div class="site-name">Docker</div><div class="site-desc">容器平台。暖米白配近黑与电蓝色带，GT Planar 字体</div></div>
+        </a>
+        <a href="https://getdesign.md/hashicorp/design-md" target="_blank" class="site-card">
           <div class="site-letter">H</div>
-          <div class="site-info"><div class="site-name">HashiCorp</div><div class="site-desc">企业级干净，黑白</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">HashiCorp</div><div class="site-desc">基础设施自动化。企业级干净，黑白</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/mongodb/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/mixpanel/design-md" target="_blank" class="site-card">
           <div class="site-letter">M</div>
-          <div class="site-info"><div class="site-name">MongoDB</div><div class="site-desc">绿叶品牌，开发者文档焦点</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Mixpanel</div><div class="site-desc">产品分析。淡色发丝线页面，Garnett 字体，紫到珊瑚的棱镜光晕</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/sanity/" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Sanity</div><div class="site-desc">红色强调，内容优先的编辑布局</div></div>
-          <span class="site-arrow">→</span>
+        <a href="https://getdesign.md/mongodb/design-md" target="_blank" class="site-card">
+          <div class="site-letter">M</div>
+          <div class="site-info"><div class="site-name">MongoDB</div><div class="site-desc">文档数据库。绿叶品牌，开发者文档焦点</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/stripe/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/netlify/design-md" target="_blank" class="site-card">
+          <div class="site-letter">N</div>
+          <div class="site-info"><div class="site-name">Netlify</div><div class="site-desc">Web 部署平台。大型圆角白色舞台，紧致 Systemia 标题，电青胶囊</div></div>
+        </a>
+        <a href="https://getdesign.md/oracle/design-md" target="_blank" class="site-card">
+          <div class="site-letter">O</div>
+          <div class="site-info"><div class="site-name">Oracle</div><div class="site-desc">企业云与数据库软件。暖中性阶梯，仅炭灰操作，红色只留给字标</div></div>
+        </a>
+        <a href="https://getdesign.md/planetscale/design-md" target="_blank" class="site-card">
+          <div class="site-letter">P</div>
+          <div class="site-info"><div class="site-name">PlanetScale</div><div class="site-desc">无服务器数据库。纯文本手册外观，单一 16px 等宽字号，ASCII 图表</div></div>
+        </a>
+        <a href="https://getdesign.md/posthog/design-md" target="_blank" class="site-card">
+          <div class="site-letter">P</div>
+          <div class="site-info"><div class="site-name">PostHog</div><div class="site-desc">产品分析。俏皮的刺猬品牌，开发者友好的深色 UI</div></div>
+        </a>
+        <a href="https://getdesign.md/prisma/design-md" target="_blank" class="site-card">
+          <div class="site-letter">P</div>
+          <div class="site-info"><div class="site-name">Prisma</div><div class="site-desc">TypeScript ORM 与数据库。纸纹上的柔白卡片，近黑胶囊，Sora 展示字体</div></div>
+        </a>
+        <a href="https://getdesign.md/sanity/design-md" target="_blank" class="site-card">
           <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Stripe</div><div class="site-desc">标志性紫色渐变，weight-300 优雅</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Sanity</div><div class="site-desc">无头内容平台，深色优先的编辑式营销界面——112px 展示字，IBM Plex Mono 技术眉题，单一珊瑚红强调留给最高优先级 CTA</div></div>
+        </a>
+        <a href="https://getdesign.md/sentry/design-md" target="_blank" class="site-card">
+          <div class="site-letter">S</div>
+          <div class="site-info"><div class="site-name">Sentry</div><div class="site-desc">错误监控。深色仪表板，数据密集，粉紫色强调</div></div>
+        </a>
+        <a href="https://getdesign.md/snowflake/design-md" target="_blank" class="site-card">
+          <div class="site-letter">S</div>
+          <div class="site-info"><div class="site-name">Snowflake</div><div class="site-desc">数据云。白色与冷灰色带，一种天蓝操作色，厚重 Texta 展示字体</div></div>
+        </a>
+        <a href="https://getdesign.md/supabase/design-md" target="_blank" class="site-card">
+          <div class="site-letter">S</div>
+          <div class="site-info"><div class="site-name">Supabase</div><div class="site-desc">开源 Firebase 替代品。深祖母绿主题，代码优先</div></div>
         </a>
       </div>
     </div>
 
-    <!-- 设计与生产力 -->
+    <!-- 生产力与 SaaS -->
+    <div class="category cat-productivity">
+      <div class="category-header">
+        <div class="category-icon">▤</div>
+        <div class="category-title">生产力与 SaaS</div>
+        <div class="category-count">16 个</div>
+      </div>
+      <div class="site-grid">
+        <a href="https://getdesign.md/arc/design-md" target="_blank" class="site-card">
+          <div class="site-letter">A</div>
+          <div class="site-info"><div class="site-name">Arc</div><div class="site-desc">Web 浏览器。单页告别信，手写签名带，柔和 Exposure 衬线</div></div>
+        </a>
+        <a href="https://getdesign.md/basecamp/design-md" target="_blank" class="site-card">
+          <div class="site-letter">B</div>
+          <div class="site-info"><div class="site-name">Basecamp</div><div class="site-desc">项目管理。旋转粉彩画布上的文档式页面，黄色马克笔高亮</div></div>
+        </a>
+        <a href="https://getdesign.md/cal/design-md" target="_blank" class="site-card">
+          <div class="site-letter">C</div>
+          <div class="site-info"><div class="site-name">Cal.com</div><div class="site-desc">开源调度。干净的中性 UI，面向开发的简约性</div></div>
+        </a>
+        <a href="https://getdesign.md/gamma/design-md" target="_blank" class="site-card">
+          <div class="site-letter">G</div>
+          <div class="site-info"><div class="site-name">Gamma</div><div class="site-desc">AI 演示文稿。从星空海军蓝到明亮天空的渐变，圆润 ES Build 展示字体</div></div>
+        </a>
+        <a href="https://getdesign.md/gitbook/design-md" target="_blank" class="site-card">
+          <div class="site-letter">G</div>
+          <div class="site-info"><div class="site-name">GitBook</div><div class="site-desc">文档平台。纸白页面，温暖近黑胶囊，热橙标题高亮</div></div>
+        </a>
+        <a href="https://getdesign.md/intercom/design-md" target="_blank" class="site-card">
+          <div class="site-letter">I</div>
+          <div class="site-info"><div class="site-name">Intercom</div><div class="site-desc">客户消息传递。友好的蓝色调色板，对话式 UI 模式</div></div>
+        </a>
+        <a href="https://getdesign.md/linear.app/design-md" target="_blank" class="site-card">
+          <div class="site-letter">L</div>
+          <div class="site-info"><div class="site-name">Linear</div><div class="site-desc">面向工程师的项目管理。超极简，精确，紫色强调</div></div>
+        </a>
+        <a href="https://getdesign.md/loom/design-md" target="_blank" class="site-card">
+          <div class="site-letter">L</div>
+          <div class="site-info"><div class="site-name">Loom</div><div class="site-desc">异步视频消息。清脆白纸，自信钴蓝，枕状圆润表面</div></div>
+        </a>
+        <a href="https://getdesign.md/mintlify/design-md" target="_blank" class="site-card">
+          <div class="site-letter">M</div>
+          <div class="site-info"><div class="site-name">Mintlify</div><div class="site-desc">文档平台。干净，绿色强调，阅读优化</div></div>
+        </a>
+        <a href="https://getdesign.md/monday/design-md" target="_blank" class="site-card">
+          <div class="site-letter">M</div>
+          <div class="site-info"><div class="site-name">monday.com</div><div class="site-desc">工作 OS。厚重 Poppins 展示字体，电靛蓝 CTA，多状态强调色板</div></div>
+        </a>
+        <a href="https://getdesign.md/notion/design-md" target="_blank" class="site-card">
+          <div class="site-letter">N</div>
+          <div class="site-info"><div class="site-name">Notion</div><div class="site-desc">一体化工作区。温暖的极简主义，衬线标题，柔和表面</div></div>
+        </a>
+        <a href="https://getdesign.md/resend/design-md" target="_blank" class="site-card">
+          <div class="site-letter">R</div>
+          <div class="site-info"><div class="site-name">Resend</div><div class="site-desc">面向开发者的邮件 API。极简深色主题，等宽字体强调</div></div>
+        </a>
+        <a href="https://getdesign.md/sap/design-md" target="_blank" class="site-card">
+          <div class="site-letter">S</div>
+          <div class="site-info"><div class="site-name">SAP</div><div class="site-desc">企业业务软件。白色画布，扁平蓝色带，应用框架式 chrome</div></div>
+        </a>
+        <a href="https://getdesign.md/slack/design-md" target="_blank" class="site-card">
+          <div class="site-letter">S</div>
+          <div class="site-info"><div class="site-name">Slack</div><div class="site-desc">工作场所消息平台。深茄紫主色，奶油薰衣草渐变，蓝色内联链接，胶囊 CTA</div></div>
+        </a>
+        <a href="https://getdesign.md/todoist/design-md" target="_blank" class="site-card">
+          <div class="site-letter">T</div>
+          <div class="site-info"><div class="site-name">Todoist</div><div class="site-desc">任务管理器。暖米白页面，Graphik 标题，单一触感红色操作</div></div>
+        </a>
+        <a href="https://getdesign.md/zapier/design-md" target="_blank" class="site-card">
+          <div class="site-letter">Z</div>
+          <div class="site-info"><div class="site-name">Zapier</div><div class="site-desc">自动化平台。温暖的橙色，友好的插图驱动</div></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 设计与创意工具 -->
     <div class="category cat-design">
       <div class="category-header">
         <div class="category-icon">◎</div>
-        <div class="category-title">设计与生产力</div>
-        <div class="category-count">10 个</div>
+        <div class="category-title">设计与创意工具</div>
+        <div class="category-count">8 个</div>
       </div>
       <div class="site-grid">
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/airtable/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/airtable/design-md" target="_blank" class="site-card">
           <div class="site-letter">A</div>
-          <div class="site-info"><div class="site-name">Airtable</div><div class="site-desc">多彩，友好，结构化数据美学</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Airtable</div><div class="site-desc">电子表格-数据库混合体。多彩，友好，结构化数据美学</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/cal/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/clay/design-md" target="_blank" class="site-card">
           <div class="site-letter">C</div>
-          <div class="site-info"><div class="site-name">Cal.com</div><div class="site-desc">干净的中性 UI，面向开发的简约性</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Clay</div><div class="site-desc">创意机构。有机形状，柔和渐变，艺术导向布局</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/clay/" target="_blank" class="site-card">
-          <div class="site-letter">C</div>
-          <div class="site-info"><div class="site-name">Clay</div><div class="site-desc">有机形状，柔和渐变，艺术导向</div></div>
-          <span class="site-arrow">→</span>
+        <a href="https://getdesign.md/dribbble/design-md" target="_blank" class="site-card">
+          <div class="site-letter">D</div>
+          <div class="site-info"><div class="site-name">Dribbble</div><div class="site-desc">设计师展示与招聘。画廊优先的白色页面，Mona Sans，近黑胶囊，粉色强调</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/figma/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/figma/design-md" target="_blank" class="site-card">
           <div class="site-letter">F</div>
-          <div class="site-info"><div class="site-name">Figma</div><div class="site-desc">充满活力的多色，有趣而专业</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Figma</div><div class="site-desc">协作设计工具。充满活力的多色，有趣而专业</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/framer/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/framer/design-md" target="_blank" class="site-card">
           <div class="site-letter">F</div>
-          <div class="site-info"><div class="site-name">Framer</div><div class="site-desc">大胆的黑蓝，动效优先，设计前卫</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Framer</div><div class="site-desc">网站构建器。大胆的黑蓝，动效优先，设计前卫</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/intercom/" target="_blank" class="site-card">
-          <div class="site-letter">I</div>
-          <div class="site-info"><div class="site-name">Intercom</div><div class="site-desc">友好的蓝色调色板，对话式 UI</div></div>
-          <span class="site-arrow">→</span>
-        </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/miro/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/miro/design-md" target="_blank" class="site-card">
           <div class="site-letter">M</div>
-          <div class="site-info"><div class="site-name">Miro</div><div class="site-desc">明亮的黄色强调，无限画布美学</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Miro</div><div class="site-desc">视觉协作。明亮的黄色强调，无限画布美学</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/notion/" target="_blank" class="site-card">
-          <div class="site-letter">N</div>
-          <div class="site-info"><div class="site-name">Notion</div><div class="site-desc">温暖的极简主义，衬线标题，柔和表面</div></div>
-          <span class="site-arrow">→</span>
+        <a href="https://getdesign.md/sketch/design-md" target="_blank" class="site-card">
+          <div class="site-letter">S</div>
+          <div class="site-info"><div class="site-name">Sketch</div><div class="site-desc">Mac 设计工具。不羁的衬线叠在 Inter 上，柔和灰色画布，带粉彩光晕的光泽黑胶囊</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/pinterest/" target="_blank" class="site-card">
-          <div class="site-letter">P</div>
-          <div class="site-info"><div class="site-name">Pinterest</div><div class="site-desc">红色强调，砌体网格，图像优先</div></div>
-          <span class="site-arrow">→</span>
-        </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/webflow/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/webflow/design-md" target="_blank" class="site-card">
           <div class="site-letter">W</div>
-          <div class="site-info"><div class="site-name">Webflow</div><div class="site-desc">蓝色强调，精致的营销网站美学</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Webflow</div><div class="site-desc">可视化网站构建器。蓝色强调，精致的营销网站美学</div></div>
         </a>
       </div>
     </div>
 
-    <!-- 金融科技 -->
+    <!-- 金融科技与加密货币 -->
     <div class="category cat-fintech">
       <div class="category-header">
         <div class="category-icon">◈</div>
         <div class="category-title">金融科技与加密货币</div>
-        <div class="category-count">4 个</div>
+        <div class="category-count">13 个</div>
       </div>
       <div class="site-grid">
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/coinbase/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/binance/design-md" target="_blank" class="site-card">
+          <div class="site-letter">B</div>
+          <div class="site-info"><div class="site-name">Binance</div><div class="site-desc">加密货币交易所。单色背景上的大胆币安黄，交易大厅般的紧迫感</div></div>
+        </a>
+        <a href="https://getdesign.md/chase/design-md" target="_blank" class="site-card">
           <div class="site-letter">C</div>
-          <div class="site-info"><div class="site-name">Coinbase</div><div class="site-desc">干净的蓝色身份，以信任为中心</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Chase</div><div class="site-desc">消费银行。饱和 Chase 蓝，独立的开户绿，全站 Open Sans</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/kraken/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/coinbase/design-md" target="_blank" class="site-card">
+          <div class="site-letter">C</div>
+          <div class="site-info"><div class="site-name">Coinbase</div><div class="site-desc">加密货币交易所。干净的蓝色身份，以信任为中心，机构感</div></div>
+        </a>
+        <a href="https://getdesign.md/kraken/design-md" target="_blank" class="site-card">
           <div class="site-letter">K</div>
-          <div class="site-info"><div class="site-name">Kraken</div><div class="site-desc">紫色强调深色 UI，数据密集仪表板</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Kraken</div><div class="site-desc">加密货币交易平台。紫色强调深色 UI，数据密集的仪表板</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/revolut/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/mastercard/design-md" target="_blank" class="site-card">
+          <div class="site-letter">M</div>
+          <div class="site-info"><div class="site-name">Mastercard</div><div class="site-desc">全球支付网络。暖奶油画布，轨道胶囊形状，编辑式温度</div></div>
+        </a>
+        <a href="https://getdesign.md/mercury/design-md" target="_blank" class="site-card">
+          <div class="site-letter">M</div>
+          <div class="site-info"><div class="site-name">Mercury</div><div class="site-desc">初创企业银行平台。墨紫夜色世界，靛蓝操作胶囊，轻盈定制无衬线</div></div>
+        </a>
+        <a href="https://getdesign.md/nerdwallet/design-md" target="_blank" class="site-card">
+          <div class="site-letter">N</div>
+          <div class="site-info"><div class="site-name">NerdWallet</div><div class="site-desc">个人理财比较平台。深云杉绿，薄荷水洗，近直角</div></div>
+        </a>
+        <a href="https://getdesign.md/paypal/design-md" target="_blank" class="site-card">
+          <div class="site-letter">P</div>
+          <div class="site-info"><div class="site-name">PayPal</div><div class="site-desc">数字支付。单色优先，巨大 900 字重标题，全出血色彩时刻</div></div>
+        </a>
+        <a href="https://getdesign.md/ramp/design-md" target="_blank" class="site-card">
           <div class="site-letter">R</div>
-          <div class="site-info"><div class="site-name">Revolut</div><div class="site-desc">流畅的深色界面，渐变卡片，金融精度</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Ramp</div><div class="site-desc">支出管理。近单色白与石色，单一 grotesque 字体，酸性青柠主色</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/wise/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/revolut/design-md" target="_blank" class="site-card">
+          <div class="site-letter">R</div>
+          <div class="site-info"><div class="site-name">Revolut</div><div class="site-desc">数字银行。流畅的深色界面，渐变卡片，金融科技精度</div></div>
+        </a>
+        <a href="https://getdesign.md/squareup/design-md" target="_blank" class="site-card">
+          <div class="site-letter">S</div>
+          <div class="site-info"><div class="site-name">Square</div><div class="site-desc">商业平台。高对比展示衬线，几何无衬线，Square 蓝胶囊 CTA</div></div>
+        </a>
+        <a href="https://getdesign.md/stripe/design-md" target="_blank" class="site-card">
+          <div class="site-letter">S</div>
+          <div class="site-info"><div class="site-name">Stripe</div><div class="site-desc">支付基础设施。标志性紫色渐变，weight-300 优雅</div></div>
+        </a>
+        <a href="https://getdesign.md/wise/design-md" target="_blank" class="site-card">
           <div class="site-letter">W</div>
-          <div class="site-info"><div class="site-name">Wise</div><div class="site-desc">明亮的绿色强调，友好而清晰</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Wise</div><div class="site-desc">国际汇款。明亮的绿色强调，友好而清晰</div></div>
         </a>
       </div>
     </div>
 
-    <!-- 企业与消费者 -->
+    <!-- 电商与零售 -->
+    <div class="category cat-ecommerce">
+      <div class="category-header">
+        <div class="category-icon">▦</div>
+        <div class="category-title">电商与零售</div>
+        <div class="category-count">7 个</div>
+      </div>
+      <div class="site-grid">
+        <a href="https://getdesign.md/airbnb/design-md" target="_blank" class="site-card">
+          <div class="site-letter">A</div>
+          <div class="site-info"><div class="site-name">Airbnb</div><div class="site-desc">旅游市场。温暖的珊瑚强调色，摄影驱动，圆角 UI</div></div>
+        </a>
+        <a href="https://getdesign.md/meta/design-md" target="_blank" class="site-card">
+          <div class="site-letter">M</div>
+          <div class="site-info"><div class="site-name">Meta</div><div class="site-desc">科技零售店。摄影优先，二元明暗表面，Meta 蓝 CTA</div></div>
+        </a>
+        <a href="https://getdesign.md/mydealz/design-md" target="_blank" class="site-card">
+          <div class="site-letter">M</div>
+          <div class="site-info"><div class="site-name">mydealz</div><div class="site-desc">德国优惠社区。密集白卡信息流，冷热投票胶囊，品牌绿</div></div>
+        </a>
+        <a href="https://getdesign.md/nike/design-md" target="_blank" class="site-card">
+          <div class="site-letter">N</div>
+          <div class="site-info"><div class="site-name">Nike</div><div class="site-desc">运动零售。单色 UI，巨大大写 Futura，全出血摄影</div></div>
+        </a>
+        <a href="https://getdesign.md/ysl/design-md" target="_blank" class="site-card">
+          <div class="site-letter">S</div>
+          <div class="site-info"><div class="site-name">Saint Laurent</div><div class="site-desc">奢侈时尚品牌。严峻的黑白店面，小号大写 Helvetica，直角</div></div>
+        </a>
+        <a href="https://getdesign.md/shopify/design-md" target="_blank" class="site-card">
+          <div class="site-letter">S</div>
+          <div class="site-info"><div class="site-name">Shopify</div><div class="site-desc">电商平台。深色优先的电影感，霓虹绿强调，超轻展示字体</div></div>
+        </a>
+        <a href="https://getdesign.md/starbucks/design-md" target="_blank" class="site-card">
+          <div class="site-letter">S</div>
+          <div class="site-info"><div class="site-name">Starbucks</div><div class="site-desc">咖啡零售旗舰。四层大地绿系统，温暖奶油画布，专有 SoDoSans 字体</div></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 媒体与消费科技 -->
+    <div class="category cat-media">
+      <div class="category-header">
+        <div class="category-icon">◉</div>
+        <div class="category-title">媒体与消费科技</div>
+        <div class="category-count">19 个</div>
+      </div>
+      <div class="site-grid">
+        <a href="https://getdesign.md/1win/design-md" target="_blank" class="site-card">
+          <div class="site-letter">1</div>
+          <div class="site-info"><div class="site-name">1win</div><div class="site-desc">加密赌场与体育博彩。近黑画布，鲜绿操作色，密集游戏瓦片轨道</div></div>
+        </a>
+        <a href="https://getdesign.md/aljazeera/design-md" target="_blank" class="site-card">
+          <div class="site-letter">A</div>
+          <div class="site-info"><div class="site-name">Al Jazeera</div><div class="site-desc">全球新闻网络。扁平白纸，密集 Roboto 标题，橙色签名与直播红</div></div>
+        </a>
+        <a href="https://getdesign.md/apple/design-md" target="_blank" class="site-card">
+          <div class="site-letter">A</div>
+          <div class="site-info"><div class="site-name">Apple</div><div class="site-desc">消费电子。高级留白，SF Pro，电影感图像</div></div>
+        </a>
+        <a href="https://getdesign.md/dji/design-md" target="_blank" class="site-card">
+          <div class="site-letter">D</div>
+          <div class="site-info"><div class="site-name">DJI</div><div class="site-desc">无人机与相机厂商。影棚产品瓦片，工程蓝胶囊，紧凑 Open Sans</div></div>
+        </a>
+        <a href="https://getdesign.md/ghost/design-md" target="_blank" class="site-card">
+          <div class="site-letter">G</div>
+          <div class="site-info"><div class="site-name">Ghost</div><div class="site-desc">开源出版。大胆 Inter，白、石板与海军蓝色带，小号黑色 6px 按钮</div></div>
+        </a>
+        <a href="https://getdesign.md/hp/design-md" target="_blank" class="site-card">
+          <div class="site-letter">H</div>
+          <div class="site-info"><div class="site-name">HP</div><div class="site-desc">PC 与打印机厂商。纯白画布，HP Electric Blue 信号 CTA，几何 Forma DJR Micro，蓝色人字形装饰</div></div>
+        </a>
+        <a href="https://getdesign.md/ibm/design-md" target="_blank" class="site-card">
+          <div class="site-letter">I</div>
+          <div class="site-info"><div class="site-name">IBM</div><div class="site-desc">企业技术。Carbon 设计系统，结构化蓝色调色板</div></div>
+        </a>
+        <a href="https://getdesign.md/nvidia/design-md" target="_blank" class="site-card">
+          <div class="site-letter">N</div>
+          <div class="site-info"><div class="site-name">NVIDIA</div><div class="site-desc">GPU 计算。绿黑能量，技术力量美学</div></div>
+        </a>
+        <a href="https://getdesign.md/oura/design-md" target="_blank" class="site-card">
+          <div class="site-letter">O</div>
+          <div class="site-info"><div class="site-name">Oura</div><div class="site-desc">智能戒指健康品牌。暖纸奶油，编辑式衬线，大地色强调</div></div>
+        </a>
+        <a href="https://getdesign.md/pinterest/design-md" target="_blank" class="site-card">
+          <div class="site-letter">P</div>
+          <div class="site-info"><div class="site-name">Pinterest</div><div class="site-desc">视觉发现平台。红色强调，砌体网格，图像优先</div></div>
+        </a>
+        <a href="https://getdesign.md/playstation/design-md" target="_blank" class="site-card">
+          <div class="site-letter">P</div>
+          <div class="site-info"><div class="site-name">PlayStation</div><div class="site-desc">游戏主机零售。三层表面渠道布局，青色悬停缩放交互</div></div>
+        </a>
+        <a href="https://getdesign.md/spacex/design-md" target="_blank" class="site-card">
+          <div class="site-letter">S</div>
+          <div class="site-info"><div class="site-name">SpaceX</div><div class="site-desc">航天技术。鲜明的黑白，全出血图像，未来主义</div></div>
+        </a>
+        <a href="https://getdesign.md/spotify/design-md" target="_blank" class="site-card">
+          <div class="site-letter">S</div>
+          <div class="site-info"><div class="site-name">Spotify</div><div class="site-desc">音乐流媒体。深色背景上的活力绿，大胆字体，专辑艺术驱动</div></div>
+        </a>
+        <a href="https://getdesign.md/suno/design-md" target="_blank" class="site-card">
+          <div class="site-letter">S</div>
+          <div class="site-info"><div class="site-name">Suno</div><div class="site-desc">AI 音乐创作。近黑聆听室，象牙胶囊按钮，Editorial New 衬线</div></div>
+        </a>
+        <a href="https://getdesign.md/theverge/design-md" target="_blank" class="site-card">
+          <div class="site-letter">T</div>
+          <div class="site-info"><div class="site-name">The Verge</div><div class="site-desc">科技编辑媒体。酸性薄荷与紫外强调，Manuka 展示字体</div></div>
+        </a>
+        <a href="https://getdesign.md/threads/design-md" target="_blank" class="site-card">
+          <div class="site-letter">T</div>
+          <div class="site-info"><div class="site-name">Threads</div><div class="site-desc">Meta 的社交应用。单色内容优先外壳，黑色胶囊按钮，发丝帖子行</div></div>
+        </a>
+        <a href="https://getdesign.md/uber/design-md" target="_blank" class="site-card">
+          <div class="site-letter">U</div>
+          <div class="site-info"><div class="site-name">Uber</div><div class="site-desc">移动出行平台。大胆的黑白，紧凑字体，城市能量</div></div>
+        </a>
+        <a href="https://getdesign.md/vodafone/design-md" target="_blank" class="site-card">
+          <div class="site-letter">V</div>
+          <div class="site-info"><div class="site-name">Vodafone</div><div class="site-desc">全球电信品牌。纪念碑式大写展示，Vodafone 红色章节带</div></div>
+        </a>
+        <a href="https://getdesign.md/wired/design-md" target="_blank" class="site-card">
+          <div class="site-letter">W</div>
+          <div class="site-info"><div class="site-name">WIRED</div><div class="site-desc">科技杂志。纸白大报密度，定制衬线，墨蓝链接</div></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 企业与咨询 -->
     <div class="category cat-enterprise">
       <div class="category-header">
         <div class="category-icon">▣</div>
-        <div class="category-title">企业与消费者</div>
-        <div class="category-count">8 个</div>
+        <div class="category-title">企业与咨询</div>
+        <div class="category-count">3 个</div>
       </div>
       <div class="site-grid">
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/airbnb/" target="_blank" class="site-card">
-          <div class="site-letter">A</div>
-          <div class="site-info"><div class="site-name">Airbnb</div><div class="site-desc">温暖的珊瑚强调色，摄影驱动，圆角 UI</div></div>
-          <span class="site-arrow">→</span>
+        <a href="https://getdesign.md/deloitte/design-md" target="_blank" class="site-card">
+          <div class="site-letter">D</div>
+          <div class="site-info"><div class="site-name">Deloitte</div><div class="site-desc">全球咨询。炭灰导航，摄影主视觉遮罩，果断青绿强调</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/apple/" target="_blank" class="site-card">
-          <div class="site-letter">A</div>
-          <div class="site-info"><div class="site-name">Apple</div><div class="site-desc">高级留白，SF Pro，电影感图像</div></div>
-          <span class="site-arrow">→</span>
+        <a href="https://getdesign.md/mckinsey/design-md" target="_blank" class="site-card">
+          <div class="site-letter">M</div>
+          <div class="site-info"><div class="site-name">McKinsey</div><div class="site-desc">管理咨询。轻盈超大标题，全出血摄影，零圆角</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/bmw/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/palantir/design-md" target="_blank" class="site-card">
+          <div class="site-letter">P</div>
+          <div class="site-info"><div class="site-name">Palantir</div><div class="site-desc">数据与国防软件。鲜明深色工业系统，技术等宽细节</div></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 汽车 -->
+    <div class="category cat-auto">
+      <div class="category-header">
+        <div class="category-icon">◍</div>
+        <div class="category-title">汽车</div>
+        <div class="category-count">7 个</div>
+      </div>
+      <div class="site-grid">
+        <a href="https://getdesign.md/bmw/design-md" target="_blank" class="site-card">
           <div class="site-letter">B</div>
-          <div class="site-info"><div class="site-name">BMW</div><div class="site-desc">深色高级表面，精密德国工程美学</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">BMW</div><div class="site-desc">豪华汽车。深色高级表面，精密的德国工程美学</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/ibm/" target="_blank" class="site-card">
-          <div class="site-letter">I</div>
-          <div class="site-info"><div class="site-name">IBM</div><div class="site-desc">Carbon 设计系统，结构化蓝色调色板</div></div>
-          <span class="site-arrow">→</span>
+        <a href="https://getdesign.md/bmw-m/design-md" target="_blank" class="site-card">
+          <div class="site-letter">B</div>
+          <div class="site-info"><div class="site-name">BMW M</div><div class="site-desc">性能汽车。赛车运动启发的对比，M 色强调，精度驱动布局</div></div>
         </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/nvidia/" target="_blank" class="site-card">
+        <a href="https://getdesign.md/bugatti/design-md" target="_blank" class="site-card">
+          <div class="site-letter">B</div>
+          <div class="site-info"><div class="site-name">Bugatti</div><div class="site-desc">豪华超跑。影院黑画布，单色极简，纪念碑式展示字体</div></div>
+        </a>
+        <a href="https://getdesign.md/ferrari/design-md" target="_blank" class="site-card">
+          <div class="site-letter">F</div>
+          <div class="site-info"><div class="site-name">Ferrari</div><div class="site-desc">豪华汽车。黑白明暗编辑风，极度克制的法拉利红</div></div>
+        </a>
+        <a href="https://getdesign.md/lamborghini/design-md" target="_blank" class="site-card">
+          <div class="site-letter">L</div>
+          <div class="site-info"><div class="site-name">Lamborghini</div><div class="site-desc">豪华汽车。纯黑教堂，金色强调，LamboType 定制 Neo-Grotesk</div></div>
+        </a>
+        <a href="https://getdesign.md/renault/design-md" target="_blank" class="site-card">
+          <div class="site-letter">R</div>
+          <div class="site-info"><div class="site-name">Renault</div><div class="site-desc">法国汽车。鲜艳极光渐变，NouvelR 专有字体，零圆角按钮</div></div>
+        </a>
+        <a href="https://getdesign.md/tesla/design-md" target="_blank" class="site-card">
+          <div class="site-letter">T</div>
+          <div class="site-info"><div class="site-name">Tesla</div><div class="site-desc">电动汽车。极致做减法，电影感全视口摄影，Universal Sans</div></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 复古网络 -->
+    <div class="category cat-retro">
+      <div class="category-header">
+        <div class="category-icon">✦</div>
+        <div class="category-title">复古网络</div>
+        <div class="category-count">2 个</div>
+      </div>
+      <div class="site-grid">
+        <a href="https://getdesign.md/dell-1996/design-md" target="_blank" class="site-card">
+          <div class="site-letter">D</div>
+          <div class="site-info"><div class="site-name">Dell (1996)</div><div class="site-desc">目录时代的企业网站。字面意义的黑色页面边框，扁平色块“缎带卡片”，Times Roman 正文上的粗壮 Helvetica-Black 标题，以及手工剪裁的 GIF 贴纸（NEW! 爆炸贴、奖项徽章、斜面产品照片）</div></div>
+        </a>
+        <a href="https://getdesign.md/nintendo-2001/design-md" target="_blank" class="site-card">
           <div class="site-letter">N</div>
-          <div class="site-info"><div class="site-name">NVIDIA</div><div class="site-desc">绿黑能量，技术力量美学</div></div>
-          <span class="site-arrow">→</span>
-        </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/spacex/" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">SpaceX</div><div class="site-desc">鲜明的黑白，全出血图像，未来主义</div></div>
-          <span class="site-arrow">→</span>
-        </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/spotify/" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Spotify</div><div class="site-desc">深色背景上的活力绿，大胆字体</div></div>
-          <span class="site-arrow">→</span>
-        </a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/uber/" target="_blank" class="site-card">
-          <div class="site-letter">U</div>
-          <div class="site-info"><div class="site-name">Uber</div><div class="site-desc">大胆的黑白，紧凑字体，城市能量</div></div>
-          <span class="site-arrow">→</span>
+          <div class="site-info"><div class="site-name">Nintendo.com (2001)</div><div class="site-desc">Y2K「主机铬」网络。拉丝长春花蓝斜面金属面板，半色调点状碳黑导航泛着琥珀光，电路板主视觉场上的描边 Arial-Black 盒装字标，还有像素马里奥欢迎气泡</div></div>
         </a>
       </div>
     </div>
@@ -1298,8 +1581,8 @@ footer {
       </div>
       <div class="step">
         <div class="step-num">02</div>
-        <div class="step-title">告诉 AI 代理</div>
-        <div class="step-desc">在提示中告诉你的 AI 编码代理：「请根据 DESIGN.md 构建一个看起来像这样的页面」，即可获得完美匹配的 UI。</div>
+        <div class="step-title">告诉 AI Agent</div>
+        <div class="step-desc">在提示中告诉你的 AI 编码 Agent：「请根据 DESIGN.md 构建一个看起来像这样的页面」，即可获得与设计语言一致的 UI。</div>
       </div>
     </div>
 
@@ -1307,7 +1590,7 @@ footer {
       <span style="color:var(--accent);font-size:1.2rem">✦</span>
       <span style="color:var(--text-dim);font-size:0.9rem">想请求为某个网站生成 DESIGN.md？</span>
       <a href="https://github.com/VoltAgent/awesome-design-md/issues/new?template=design-md-request.yml" target="_blank" class="btn-primary" style="margin-left:auto;padding:0.6rem 1.2rem;font-size:0.85rem">
-        提交 Issue →
+        提交 Issue
       </a>
     </div>
   </div>
