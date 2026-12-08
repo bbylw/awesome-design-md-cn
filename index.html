@@ -1,1615 +1,2100 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Awesome DESIGN.md — 精选设计系统合集</title>
+<meta name="description" content="134 份从真实网站提取的 DESIGN.md 设计系统文档，覆盖 AI、开发者工具、后端、生产力、金融、汽车等 11 个分类。复制到项目，让 AI Agent 生成风格一致的 UI。">
+<meta name="theme-color" content="#0b0b0e" id="theme-color">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Awesome DESIGN.md — 精选设计系统合集">
+<meta property="og:description" content="134 份从真实网站提取的 DESIGN.md 设计系统文档，覆盖 11 个分类。复制到项目，让 AI Agent 生成风格一致的 UI。">
+<meta property="og:url" content="https://design.furr.you/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0e'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%2334d399'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    try {
+      var params = new URLSearchParams(location.search);
+      var query = params.get('theme');
+      var stored = localStorage.getItem('theme');
+      var theme = query === 'light' || query === 'dark' ? query
+        : stored === 'light' || stored === 'dark' ? stored
+        : window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+    } catch (error) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  })();
+</script>
 <style>
 :root {
-  --bg: #0c0c0f;
-  --bg-card: #16161a;
-  --bg-card-hover: #1c1c22;
-  --surface: #22222a;
-  --border: #2a2a35;
-  --border-hover: #3a3a48;
-  --text: #e8e6e3;
-  --text-dim: #8a8a95;
-  --text-muted: #5a5a68;
-  --accent: #10b981;
-  --accent-dim: rgba(16, 185, 129, 0.12);
-  --accent-glow: rgba(16, 185, 129, 0.25);
-  --purple: #a78bfa;
-  --purple-dim: rgba(167, 139, 250, 0.12);
-  --orange: #f59e0b;
-  --orange-dim: rgba(245, 158, 11, 0.12);
-  --blue: #60a5fa;
-  --blue-dim: rgba(96, 165, 250, 0.12);
-  --pink: #f472b6;
-  --pink-dim: rgba(244, 114, 182, 0.12);
-  --cyan: #22d3ee;
-  --cyan-dim: rgba(34, 211, 238, 0.12);
-  --red: #f87171;
-  --red-dim: rgba(248, 113, 113, 0.12);
-  --radius: 16px;
-  --radius-sm: 10px;
-  --radius-xs: 6px;
+  color-scheme: dark;
+  --bg: #0b0b0e;
+  --bg-soft: #101014;
+  --card: #15151a;
+  --card-hover: #1b1b22;
+  --border: #26262f;
+  --border-strong: #3a3a46;
+  --text: #ecebe7;
+  --text-dim: #a6a6b0;
+  --text-muted: #8a8a96;
+  --accent: #34d399;
+  --accent-strong: #6ee7b7;
+  --accent-soft: rgba(52, 211, 153, 0.12);
+  --on-accent: #052e22;
+  --focus: #6ee7b7;
+  --header-bg: rgba(11, 11, 14, 0.8);
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-display: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --bg-soft: #efeee9;
+  --card: #ffffff;
+  --card-hover: #fdfcfa;
+  --border: #e2e0d9;
+  --border-strong: #c9c6bd;
+  --text: #1a1a1e;
+  --text-dim: #54545e;
+  --text-muted: #6e6e79;
+  --accent: #047857;
+  --accent-strong: #065f46;
+  --accent-soft: rgba(4, 120, 87, 0.1);
+  --on-accent: #ffffff;
+  --focus: #047857;
+  --header-bg: rgba(246, 245, 241, 0.86);
+  --shadow: 0 18px 45px rgba(24, 24, 28, 0.12);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
 body {
-  font-family: 'Noto Sans SC', 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
   overflow-x: hidden;
 }
 
-/* Noise overlay */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 9999;
-}
-
-a { color: inherit; text-decoration: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 .container {
-  max-w: 1400px;
-  max-width: 1400px;
+  width: 100%;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 3rem);
+  padding: 0 24px;
 }
 
-/* ─── NAV ─── */
-nav {
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 12px; }
+
+/* ─── HEADER ─── */
+.site-header {
   position: sticky;
   top: 0;
-  z-index: 100;
-  padding: 1rem 0;
-  background: rgba(12, 12, 15, 0.8);
-  backdrop-filter: blur(20px) saturate(1.6);
+  z-index: 50;
+  background: var(--header-bg);
   border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
-nav .container {
+.header-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 20px;
+  height: 64px;
 }
 
-.nav-brand {
-  display: flex;
+.brand {
+  display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  font-family: 'Space Grotesk', sans-serif;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1rem;
   font-weight: 700;
-  font-size: 1.15rem;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.nav-brand .dot {
-  width: 10px;
-  height: 10px;
+.dot {
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 12px var(--accent-glow);
-  animation: pulse-dot 2s ease-in-out infinite;
-}
-
-@keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 12px var(--accent-glow); }
-  50% { box-shadow: 0 0 24px var(--accent-glow), 0 0 48px rgba(16, 185, 129, 0.1); }
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 .nav-links {
   display: flex;
-  gap: 0.25rem;
+  align-items: center;
+  gap: 22px;
+  margin-left: auto;
 }
 
 .nav-links a {
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius-xs);
-  font-size: 0.875rem;
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
   color: var(--text-dim);
-  transition: all 0.2s;
-  font-weight: 500;
+  font-size: 0.86rem;
+  text-decoration: none;
+  transition: color 0.18s, border-color 0.18s;
 }
+.nav-links a:hover { color: var(--text); border-color: var(--accent); }
 
-.nav-links a:hover {
-  color: var(--text);
-  background: var(--surface);
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
 }
+.nav-links + .header-actions { margin-left: 0; }
 
-.nav-badge {
-  background: var(--accent-dim);
-  color: var(--accent);
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  font-family: 'JetBrains Mono', monospace;
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color 0.18s, border-color 0.18s, background 0.18s;
 }
+.theme-toggle:hover { color: var(--text); border-color: var(--border-strong); background: var(--card-hover); }
+.theme-toggle svg { width: 18px; height: 18px; }
+html[data-theme="dark"] .icon-sun { display: block; }
+html[data-theme="dark"] .icon-moon { display: none; }
+html[data-theme="light"] .icon-sun { display: none; }
+html[data-theme="light"] .icon-moon { display: block; }
+
+.mobile-menu { display: none; position: relative; }
+.mobile-menu summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text-dim);
+  cursor: pointer;
+  list-style: none;
+}
+.mobile-menu summary::-webkit-details-marker { display: none; }
+.mobile-menu summary:hover { color: var(--text); border-color: var(--border-strong); }
+.menu-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.menu-panel a {
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: var(--text-dim);
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+.menu-panel a:hover { background: var(--card-hover); color: var(--text); }
 
 /* ─── HERO ─── */
 .hero {
-  padding: clamp(4rem, 12vh, 8rem) 0 clamp(3rem, 8vh, 6rem);
   position: relative;
+  padding: clamp(44px, 8vw, 84px) 0 clamp(28px, 5vw, 52px);
+  overflow: hidden;
 }
-
 .hero::before {
   content: '';
   position: absolute;
-  top: -40%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 800px;
-  height: 800px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, transparent 65%);
+  inset: -30% -10% auto;
+  height: 520px;
+  background:
+    radial-gradient(480px 260px at 18% 30%, var(--accent-soft), transparent 70%),
+    radial-gradient(420px 240px at 78% 10%, rgba(129, 140, 248, 0.1), transparent 70%);
   pointer-events: none;
 }
+.hero .container { position: relative; }
 
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 1rem;
-  border-radius: 999px;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 6px 12px;
   border: 1px solid var(--border);
-  background: var(--bg-card);
-  font-size: 0.8rem;
+  border-radius: 999px;
+  background: var(--card);
   color: var(--text-dim);
-  margin-bottom: 2rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
 }
-
-.hero-eyebrow .icon {
-  color: var(--accent);
-}
+.hero-eyebrow .icon { color: var(--accent); }
 
 .hero h1 {
-  font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
-  font-size: clamp(2.8rem, 7vw, 5.5rem);
-  font-weight: 900;
+  max-width: 920px;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5.6vw, 3.7rem);
+  font-weight: 700;
   letter-spacing: -0.04em;
-  line-height: 1.05;
-  margin-bottom: 1.5rem;
-  max-width: 900px;
+  line-height: 1.08;
 }
 
-.hero h1 .gradient {
-  background: linear-gradient(135deg, var(--accent), #34d399, #6ee7b7);
+.gradient {
+  background: linear-gradient(120deg, var(--accent), var(--accent-strong));
   -webkit-background-clip: text;
   background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
 .hero-desc {
-  font-size: clamp(1rem, 2vw, 1.25rem);
+  max-width: 700px;
+  margin-top: 20px;
   color: var(--text-dim);
-  max-width: 640px;
-  line-height: 1.8;
-  margin-bottom: 2.5rem;
-  font-weight: 300;
+  font-size: clamp(0.96rem, 1.4vw, 1.06rem);
 }
 
 .hero-actions {
   display: flex;
-  gap: 1rem;
   flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
 }
 
-.btn-primary {
+.btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.85rem 1.75rem;
-  background: var(--accent);
-  color: #0c0c0f;
-  border-radius: var(--radius-sm);
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 0.9rem;
   font-weight: 600;
-  font-size: 0.95rem;
-  transition: all 0.2s;
-  border: none;
+  text-decoration: none;
   cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
 }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-strong); }
+.btn-secondary { background: var(--card); border-color: var(--border); color: var(--text); }
+.btn-secondary:hover { border-color: var(--border-strong); background: var(--card-hover); }
 
-.btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 32px var(--accent-glow);
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.85rem 1.75rem;
-  background: var(--bg-card);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-weight: 500;
-  font-size: 0.95rem;
-  transition: all 0.2s;
-  cursor: pointer;
-}
-
-.btn-secondary:hover {
-  border-color: var(--border-hover);
-  background: var(--bg-card-hover);
-}
-
-/* ─── STATS ─── */
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  margin-bottom: clamp(4rem, 10vh, 7rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 760px;
+  margin-top: 40px;
 }
-
 .stat {
-  background: var(--bg-card);
-  padding: 2rem;
-  text-align: center;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
 }
-
 .stat-number {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 2.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: var(--accent);
+  line-height: 1.1;
 }
+.stat-label { margin-top: 4px; color: var(--text-muted); font-size: 0.76rem; }
 
-.stat-label {
-  font-size: 0.85rem;
-  color: var(--text-dim);
-  margin-top: 0.25rem;
-}
-
-/* ─── WHAT IS ─── */
-.what-is {
-  padding: clamp(3rem, 8vh, 6rem) 0;
-}
+/* ─── SECTIONS ─── */
+.section { padding: clamp(40px, 7vw, 68px) 0; }
+section[id] { scroll-margin-top: 84px; }
 
 .section-label {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  gap: 6px;
+  margin-bottom: 12px;
   color: var(--accent);
-  margin-bottom: 1.5rem;
-  padding: 0.35rem 0.85rem;
-  background: var(--accent-dim);
-  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.what-is h2 {
-  font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
+h2 {
+  margin-bottom: 24px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.6vw, 2.35rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  margin-bottom: 1.5rem;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .what-is-content {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 3rem;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 32px;
   align-items: start;
 }
+.what-is-text p { margin-bottom: 14px; color: var(--text-dim); }
+.what-is-text strong { color: var(--text); }
+.what-is-text a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+.what-is-text a:hover { border-color: var(--accent); }
 
-.what-is-text {
-  color: var(--text-dim);
-  font-size: 1.05rem;
-  line-height: 1.9;
-}
-
-.what-is-text p + p { margin-top: 1rem; }
-
-.compare-table {
-  background: var(--bg-card);
+.table-wrap {
+  overflow-x: auto;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
+  border-radius: 12px;
+  background: var(--card);
 }
-
-.compare-table table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.compare-table th {
-  padding: 1rem 1.25rem;
-  text-align: left;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 16px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.86rem; }
+tr:last-child td { border-bottom: 0; }
+th {
+  background: var(--bg-soft);
   color: var(--text-muted);
-  border-bottom: 1px solid var(--border);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
-
-.compare-table td {
-  padding: 0.85rem 1.25rem;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.9rem;
-}
-
-.compare-table tr:last-child td { border-bottom: none; }
-
-.compare-table code {
-  font-family: 'JetBrains Mono', monospace;
-  background: var(--accent-dim);
+td { color: var(--text-dim); }
+td code, code {
+  padding: 0.12em 0.42em;
+  border-radius: 5px;
+  background: var(--accent-soft);
   color: var(--accent);
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-xs);
-  font-size: 0.85rem;
-}
-
-/* ─── SECTIONS TABLE ─── */
-.sections-grid {
-  padding: clamp(3rem, 8vh, 6rem) 0;
-}
-
-.sections-grid h2 {
-  font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  margin-bottom: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
 }
 
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 10px;
 }
-
 .feature-card {
-  background: var(--bg-card);
+  padding: 18px;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  transition: all 0.25s ease;
-  position: relative;
-  overflow: hidden;
+  border-radius: 12px;
+  background: var(--card);
 }
+.feature-num { color: var(--accent); font-family: var(--font-mono); font-size: 0.72rem; }
+.feature-title { margin-top: 6px; font-size: 0.95rem; font-weight: 600; }
+.feature-desc { margin-top: 4px; color: var(--text-dim); font-size: 0.8rem; }
 
-.feature-card:hover {
-  border-color: var(--border-hover);
-  background: var(--bg-card-hover);
-  transform: translateY(-2px);
-}
-
-.feature-num {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: var(--surface);
-  position: absolute;
-  top: 0.5rem;
-  right: 1rem;
-  line-height: 1;
-}
-
-.feature-title {
-  font-weight: 600;
-  font-size: 0.95rem;
-  margin-bottom: 0.35rem;
-  color: var(--text);
-}
-
-.feature-desc {
-  font-size: 0.85rem;
-  color: var(--text-dim);
-  line-height: 1.6;
-}
+.files-info { margin-top: 28px; }
 
 /* ─── COLLECTION ─── */
-.collection {
-  padding: clamp(3rem, 8vh, 6rem) 0;
+.collection-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.collection-head h2 { margin-bottom: 6px; }
+.collection-sub { color: var(--text-dim); font-size: 0.9rem; }
+
+.collection-tools {
+  position: sticky;
+  top: 64px;
+  z-index: 30;
+  margin-bottom: 28px;
+  padding: 16px 0 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
 }
 
-.collection h2 {
-  font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  margin-bottom: 2.5rem;
+.search-field {
+  display: flex;
+  align-items: center;
+  max-width: 580px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.search-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.search-field > svg { flex: none; width: 17px; height: 17px; color: var(--text-muted); }
+#search {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+}
+#search::placeholder { color: var(--text-muted); }
+#search::-webkit-search-cancel-button { display: none; }
+
+.search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  color: var(--text-dim);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.search-clear:hover { background: var(--border); color: var(--text); }
+
+.filter-chips {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filter-chips::-webkit-scrollbar { display: none; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text-dim);
+  font-size: 0.79rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+.chip:hover { border-color: var(--border-strong); color: var(--text); }
+.chip.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.chip-count { font-family: var(--font-mono); font-size: 0.67rem; }
+.chip:not(.is-active) .chip-count { color: var(--text-muted); }
+
+.result-status {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
 }
 
-.category {
-  margin-bottom: 3rem;
-}
+.category { margin-bottom: 36px; scroll-margin-top: 150px; }
+.category:last-child { margin-bottom: 0; }
 
 .category-header {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.75rem;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
 }
-
 .category-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-xs);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--cat-soft);
+  color: var(--cat);
+  font-size: 0.95rem;
 }
-
-.cat-ai .category-icon { background: var(--purple-dim); color: var(--purple); }
-.cat-dev .category-icon { background: var(--blue-dim); color: var(--blue); }
-.cat-infra .category-icon { background: var(--orange-dim); color: var(--orange); }
-.cat-design .category-icon { background: var(--pink-dim); color: var(--pink); }
-.cat-fintech .category-icon { background: var(--cyan-dim); color: var(--cyan); }
-.cat-enterprise .category-icon { background: var(--red-dim); color: var(--red); }
-.cat-productivity .category-icon { background: var(--accent-dim); color: var(--accent); }
-.cat-ecommerce .category-icon { background: var(--orange-dim); color: var(--orange); }
-.cat-media .category-icon { background: var(--red-dim); color: var(--red); }
-.cat-auto .category-icon { background: var(--blue-dim); color: var(--blue); }
-.cat-retro .category-icon { background: var(--purple-dim); color: var(--purple); }
-
 .category-title {
-  font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
   font-weight: 600;
-  font-size: 1.15rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
-
-.category-count {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  margin-left: auto;
-}
+.category-count { margin-left: auto; color: var(--text-muted); font-family: var(--font-mono); font-size: 0.72rem; }
 
 .site-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 10px;
 }
 
 .site-card {
   display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  background: var(--bg-card);
+  gap: 12px;
+  min-height: 76px;
+  padding: 14px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  transition: all 0.2s;
-  cursor: pointer;
+  border-radius: 12px;
+  background: var(--card);
+  text-decoration: none;
+  transition: background 0.18s, border-color 0.18s, transform 0.18s;
 }
-
 .site-card:hover {
-  border-color: var(--border-hover);
-  background: var(--bg-card-hover);
-  transform: translateX(4px);
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+  background: var(--card-hover);
 }
-
 .site-letter {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-xs);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Space Grotesk', sans-serif;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--cat-soft);
+  color: var(--cat);
+  font-family: var(--font-display);
+  font-size: 1rem;
   font-weight: 700;
-  font-size: 1.1rem;
-  flex-shrink: 0;
 }
-
-.cat-ai .site-letter { background: var(--purple-dim); color: var(--purple); }
-.cat-dev .site-letter { background: var(--blue-dim); color: var(--blue); }
-.cat-infra .site-letter { background: var(--orange-dim); color: var(--orange); }
-.cat-design .site-letter { background: var(--pink-dim); color: var(--pink); }
-.cat-fintech .site-letter { background: var(--cyan-dim); color: var(--cyan); }
-.cat-enterprise .site-letter { background: var(--red-dim); color: var(--red); }
-.cat-productivity .site-letter { background: var(--accent-dim); color: var(--accent); }
-.cat-ecommerce .site-letter { background: var(--orange-dim); color: var(--orange); }
-.cat-media .site-letter { background: var(--red-dim); color: var(--red); }
-.cat-auto .site-letter { background: var(--blue-dim); color: var(--blue); }
-.cat-retro .site-letter { background: var(--purple-dim); color: var(--purple); }
-
-.site-info { flex: 1; min-width: 0; }
-
-.site-name {
-  font-weight: 600;
-  font-size: 0.95rem;
-  margin-bottom: 0.15rem;
-}
-
+.site-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.site-name { font-size: 0.92rem; font-weight: 600; line-height: 1.4; }
 .site-desc {
-  font-size: 0.8rem;
-  color: var(--text-dim);
-  white-space: nowrap;
+  display: -webkit-box;
   overflow: hidden;
-  text-overflow: ellipsis;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
-/* ─── HOW TO USE ─── */
-.how-to {
-  padding: clamp(3rem, 8vh, 6rem) 0;
-}
+/* Category accents */
+.cat-ai { --cat: #a78bfa; --cat-soft: rgba(167, 139, 250, 0.14); }
+.cat-dev { --cat: #60a5fa; --cat-soft: rgba(96, 165, 250, 0.14); }
+.cat-infra { --cat: #f59e0b; --cat-soft: rgba(245, 158, 11, 0.14); }
+.cat-productivity { --cat: #34d399; --cat-soft: rgba(52, 211, 153, 0.14); }
+.cat-design { --cat: #f472b6; --cat-soft: rgba(244, 114, 182, 0.14); }
+.cat-fintech { --cat: #22d3ee; --cat-soft: rgba(34, 211, 238, 0.14); }
+.cat-ecommerce { --cat: #fbbf24; --cat-soft: rgba(251, 191, 36, 0.14); }
+.cat-media { --cat: #f87171; --cat-soft: rgba(248, 113, 113, 0.14); }
+.cat-enterprise { --cat: #94a3b8; --cat-soft: rgba(148, 163, 184, 0.16); }
+.cat-auto { --cat: #818cf8; --cat-soft: rgba(129, 140, 248, 0.14); }
+.cat-retro { --cat: #a3e635; --cat-soft: rgba(163, 230, 53, 0.14); }
 
-.how-to h2 {
-  font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  margin-bottom: 2rem;
-}
+html[data-theme="light"] .cat-ai { --cat: #6d28d9; --cat-soft: rgba(109, 40, 217, 0.1); }
+html[data-theme="light"] .cat-dev { --cat: #1d4ed8; --cat-soft: rgba(29, 78, 216, 0.09); }
+html[data-theme="light"] .cat-infra { --cat: #b45309; --cat-soft: rgba(180, 83, 9, 0.09); }
+html[data-theme="light"] .cat-productivity { --cat: #047857; --cat-soft: rgba(4, 120, 87, 0.09); }
+html[data-theme="light"] .cat-design { --cat: #be185d; --cat-soft: rgba(190, 24, 93, 0.09); }
+html[data-theme="light"] .cat-fintech { --cat: #0e7490; --cat-soft: rgba(14, 116, 144, 0.09); }
+html[data-theme="light"] .cat-ecommerce { --cat: #a16207; --cat-soft: rgba(161, 98, 7, 0.09); }
+html[data-theme="light"] .cat-media { --cat: #b91c1c; --cat-soft: rgba(185, 28, 28, 0.09); }
+html[data-theme="light"] .cat-enterprise { --cat: #475569; --cat-soft: rgba(71, 85, 105, 0.1); }
+html[data-theme="light"] .cat-auto { --cat: #4338ca; --cat-soft: rgba(67, 56, 202, 0.09); }
+html[data-theme="light"] .cat-retro { --cat: #4d7c0f; --cat-soft: rgba(77, 124, 15, 0.1); }
 
+.empty-state {
+  padding: 56px 20px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  color: var(--text-dim);
+  text-align: center;
+}
+.empty-state strong { display: block; margin-bottom: 4px; color: var(--text); font-size: 1.02rem; }
+.empty-state .btn { margin-top: 16px; }
+
+/* ─── HOW TO ─── */
 .steps {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
-
 .step {
-  background: var(--bg-card);
+  padding: 22px;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 2rem;
-  position: relative;
+  border-radius: 14px;
+  background: var(--card);
 }
-
 .step-num {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 4rem;
-  font-weight: 900;
-  color: var(--surface);
+  color: var(--border-strong);
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 700;
   line-height: 1;
-  margin-bottom: 1rem;
 }
+.step-title { margin: 8px 0 4px; font-size: 1.02rem; font-weight: 600; }
+.step-desc { color: var(--text-dim); font-size: 0.86rem; }
 
-.step-title {
-  font-weight: 600;
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
-}
-
-.step-desc {
-  color: var(--text-dim);
-  font-size: 0.9rem;
-  line-height: 1.7;
-}
-
-.step code {
-  font-family: 'JetBrains Mono', monospace;
-  background: var(--accent-dim);
-  color: var(--accent);
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-xs);
-  font-size: 0.85rem;
-}
-
-/* ─── FILES TABLE ─── */
-.files-info {
-  padding: clamp(2rem, 4vh, 3rem) 0;
-}
-
-.files-table {
-  background: var(--bg-card);
+.request-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 18px 20px;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
+  border-radius: 14px;
+  background: var(--card);
 }
-
-.files-table table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.files-table th {
-  padding: 1rem 1.5rem;
-  text-align: left;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  border-bottom: 1px solid var(--border);
-  font-family: 'JetBrains Mono', monospace;
-}
-
-.files-table td {
-  padding: 0.85rem 1.5rem;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.9rem;
-}
-
-.files-table tr:last-child td { border-bottom: none; }
-
-.files-table code {
-  font-family: 'JetBrains Mono', monospace;
-  background: var(--accent-dim);
-  color: var(--accent);
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-xs);
-  font-size: 0.85rem;
-}
+.request-cta .icon { color: var(--accent); }
+.request-cta p { flex: 1; min-width: 200px; color: var(--text-dim); font-size: 0.88rem; }
 
 /* ─── FOOTER ─── */
-footer {
-  padding: 3rem 0;
-  border-top: 1px solid var(--border);
-  margin-top: clamp(3rem, 8vh, 6rem);
-}
-
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.footer-brand {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--text-dim);
-}
-
-.footer-links {
-  display: flex;
-  gap: 1.5rem;
-}
-
-.footer-links a {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  transition: color 0.2s;
-}
-
+footer { margin-top: 24px; padding: 32px 0; border-top: 1px solid var(--border); }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.footer-brand { font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; }
+.footer-brand span { display: block; margin-top: 2px; color: var(--text-muted); font-family: var(--font-sans); font-size: 0.78rem; font-weight: 400; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+.footer-links a { color: var(--text-muted); font-size: 0.82rem; text-decoration: none; }
 .footer-links a:hover { color: var(--accent); }
 
 /* ─── RESPONSIVE ─── */
-@media (max-width: 768px) {
+@media (min-width: 900px) {
+  .filter-chips { flex-wrap: wrap; overflow: visible; }
+}
+
+@media (max-width: 1024px) {
+  .what-is-content { grid-template-columns: 1fr; gap: 24px; }
+}
+
+@media (max-width: 820px) {
   .nav-links { display: none; }
-  .stats { grid-template-columns: 1fr; }
-  .what-is-content { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr; }
+  .mobile-menu { display: block; }
+  .header-actions { margin-left: auto; }
+  .header-inner { height: 56px; }
+  .collection-tools { position: static; top: auto; }
+  .category { scroll-margin-top: 84px; }
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0 18px; }
+  .hero h1 { font-size: clamp(2rem, 9vw, 2.6rem); }
+  .hero-actions .btn { flex: 1; }
+  .stat { padding: 12px; }
+  .stat-label { font-size: 0.7rem; }
   .site-grid { grid-template-columns: 1fr; }
-  .feature-grid { grid-template-columns: 1fr; }
-  .footer-inner { flex-direction: column; gap: 1rem; text-align: center; }
-  .hero h1 { font-size: 2.2rem; }
+  .steps { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
 }
 
-/* ─── ANIMATIONS ─── */
-@media (prefers-reduced-motion: no-preference) {
-  .fade-up {
-    opacity: 0;
-    transform: translateY(24px);
-    animation: fadeUp 0.6s ease forwards;
-  }
-
-  @keyframes fadeUp {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .delay-1 { animation-delay: 0.1s; }
-  .delay-2 { animation-delay: 0.2s; }
-  .delay-3 { animation-delay: 0.3s; }
-  .delay-4 { animation-delay: 0.4s; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-
-/* Scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 
-<!-- NAV -->
-<nav>
-  <div class="container">
-    <div class="nav-brand">
-      <span class="dot"></span>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Awesome DESIGN.md 首页">
+      <span class="dot" aria-hidden="true"></span>
       Awesome DESIGN.md
-    </div>
-    <div class="nav-links">
+    </a>
+    <nav class="nav-links" aria-label="主导航">
       <a href="#what-is">什么是 DESIGN.md</a>
       <a href="#contents">包含内容</a>
       <a href="#collection">合集</a>
       <a href="#how-to">如何使用</a>
-    </div>
-    <span class="nav-badge">134 个设计系统</span>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-eyebrow fade-up">
-      <span class="icon">◆</span> 灵感来源于 Google Stitch
-    </div>
-    <h1 class="fade-up delay-1">精选 <span class="gradient">DESIGN.md</span><br>设计系统合集</h1>
-    <p class="hero-desc fade-up delay-2">
-      从真实网站中提取的设计系统文档。复制到你的项目中，告诉 AI Agent「构建一个看起来像这样的页面」，即可获得与设计语言保持视觉一致的 UI。
-    </p>
-    <div class="hero-actions fade-up delay-3">
-      <a href="https://github.com/VoltAgent/awesome-design-md" class="btn-primary" target="_blank">
-        前往 GitHub
-      </a>
-      <a href="#collection" class="btn-secondary">
-        浏览合集
-      </a>
+    </nav>
+    <div class="header-actions">
+      <details class="mobile-menu">
+        <summary aria-label="打开导航菜单">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </summary>
+        <div class="menu-panel">
+          <a href="#what-is">什么是 DESIGN.md</a>
+          <a href="#contents">包含内容</a>
+          <a href="#collection">合集</a>
+          <a href="#how-to">如何使用</a>
+        </div>
+      </details>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到浅色主题" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+      </button>
     </div>
   </div>
-</section>
+</header>
 
-<!-- STATS -->
-<div class="container">
-  <div class="stats fade-up delay-4">
-    <div class="stat">
-      <div class="stat-number">134</div>
-      <div class="stat-label">DESIGN.md 文件数</div>
-    </div>
-    <div class="stat">
-      <div class="stat-number">11</div>
-      <div class="stat-label">分类类别</div>
-    </div>
-    <div class="stat">
-      <div class="stat-number">9</div>
-      <div class="stat-label">标准章节</div>
-    </div>
-  </div>
-</div>
-
-<!-- WHAT IS -->
-<section class="what-is" id="what-is">
-  <div class="container">
-    <span class="section-label">◇ 概念介绍</span>
-    <h2>什么是 DESIGN.md？</h2>
-    <div class="what-is-content">
-      <div class="what-is-text">
-        <p><strong>DESIGN.md</strong> 是 <a href="https://stitch.withgoogle.com/docs/design-md/overview/" target="_blank" style="color:var(--accent);border-bottom:1px dashed var(--accent)">Google Stitch</a> 引入的全新概念 —— 一个纯文本的设计系统文档，AI Agent 通过阅读它来生成一致的 UI。</p>
-        <p>它只是一个 Markdown 文件。无需导出 Figma，无需 JSON Schema，无需特殊工具。将它放入项目根目录，任何 AI 编码 Agent 或 Google Stitch 都能立即理解你的 UI 应该如何呈现。</p>
-        <p>Markdown 是 LLM 最擅长阅读的格式，因此无需解析或配置。</p>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-eyebrow"><span class="icon" aria-hidden="true">◆</span> 灵感来源于 Google Stitch</div>
+      <h1>精选 <span class="gradient">DESIGN.md</span><br>设计系统合集</h1>
+      <p class="hero-desc">
+        从真实网站中提取的设计系统文档。复制到你的项目中，告诉 AI Agent「构建一个看起来像这样的页面」，即可获得与设计语言保持视觉一致的 UI。
+      </p>
+      <div class="hero-actions">
+        <a href="https://github.com/VoltAgent/awesome-design-md" class="btn btn-primary" target="_blank" rel="noopener noreferrer">前往 GitHub</a>
+        <a href="#collection" class="btn btn-secondary">浏览合集</a>
       </div>
-      <div class="compare-table">
-        <table>
-          <thead>
-            <tr>
-              <th>文件</th>
-              <th>谁读取它</th>
-              <th>它定义了什么</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>AGENTS.md</code></td>
-              <td>编码 Agent</td>
-              <td>如何构建项目</td>
-            </tr>
-            <tr>
-              <td><code>DESIGN.md</code></td>
-              <td>设计 Agent</td>
-              <td>项目的外观和感觉</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-number">134</div>
+          <div class="stat-label">DESIGN.md 文件数</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">11</div>
+          <div class="stat-label">分类类别</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">9</div>
+          <div class="stat-label">标准章节</div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- SECTIONS -->
-<section class="sections-grid" id="contents">
-  <div class="container">
-    <span class="section-label">◇ 文件结构</span>
-    <h2>每个 DESIGN.md 包含什么</h2>
-    <div class="feature-grid">
-      <div class="feature-card">
-        <div class="feature-num">01</div>
-        <div class="feature-title">视觉主题与氛围</div>
-        <div class="feature-desc">情绪、密度、设计哲学</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-num">02</div>
-        <div class="feature-title">调色板与角色</div>
-        <div class="feature-desc">语义名称 + 十六进制值 + 功能角色</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-num">03</div>
-        <div class="feature-title">字体规则</div>
-        <div class="feature-desc">字体系列、完整层级表</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-num">04</div>
-        <div class="feature-title">组件样式</div>
-        <div class="feature-desc">按钮、卡片、输入框、导航及其状态</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-num">05</div>
-        <div class="feature-title">布局原则</div>
-        <div class="feature-desc">间距刻度、网格、留白哲学</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-num">06</div>
-        <div class="feature-title">深度与高程</div>
-        <div class="feature-desc">阴影系统、表面层级</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-num">07</div>
-        <div class="feature-title">应该与不应该</div>
-        <div class="feature-desc">设计护栏和反模式</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-num">08</div>
-        <div class="feature-title">响应式行为</div>
-        <div class="feature-desc">断点、触摸目标、折叠策略</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-num">09</div>
-        <div class="feature-title">Agent 提示指南</div>
-        <div class="feature-desc">快速颜色参考、即用型提示</div>
+  <section class="section what-is" id="what-is">
+    <div class="container">
+      <span class="section-label">◇ 概念介绍</span>
+      <h2>什么是 DESIGN.md？</h2>
+      <div class="what-is-content">
+        <div class="what-is-text">
+          <p><strong>DESIGN.md</strong> 是 <a href="https://stitch.withgoogle.com/docs/design-md/overview/" target="_blank" rel="noopener noreferrer">Google Stitch</a> 引入的设计系统文档概念：一个纯文本文件，AI Agent 通过阅读它来生成一致的 UI。</p>
+          <p>它只是一个 Markdown 文件。无需导出 Figma，无需 JSON Schema，无需特殊工具。将它放入项目根目录，任何 AI 编码 Agent 或 Google Stitch 都能立即理解你的 UI 应该如何呈现。</p>
+          <p>Markdown 是 LLM 最擅长阅读的格式，因此无需解析或配置。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>文件</th><th>谁读取它</th><th>它定义了什么</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>AGENTS.md</code></td><td>编码 Agent</td><td>如何构建项目</td></tr>
+              <tr><td><code>DESIGN.md</code></td><td>设计 Agent</td><td>项目的外观和感觉</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- FILES TABLE -->
-    <div class="files-info" style="margin-top:2rem">
-      <div class="files-table">
-        <table>
-          <thead>
-            <tr>
-              <th>文件</th>
-              <th>用途</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>DESIGN.md</code></td>
-              <td>设计系统（Agent 读取的内容）</td>
-            </tr>
-            <tr>
-              <td><code>preview.html</code></td>
-              <td>视觉目录，展示色板、字体比例、按钮、卡片</td>
-            </tr>
-            <tr>
-              <td><code>preview-dark.html</code></td>
-              <td>相同的目录，但使用深色表面</td>
-            </tr>
-          </tbody>
-        </table>
+  <section class="section sections-grid" id="contents">
+    <div class="container">
+      <span class="section-label">◇ 文件结构</span>
+      <h2>每个 DESIGN.md 包含什么</h2>
+      <div class="feature-grid">
+        <div class="feature-card"><div class="feature-num">01</div><div class="feature-title">视觉主题与氛围</div><div class="feature-desc">情绪、密度、设计哲学</div></div>
+        <div class="feature-card"><div class="feature-num">02</div><div class="feature-title">调色板与角色</div><div class="feature-desc">语义名称 + 十六进制值 + 功能角色</div></div>
+        <div class="feature-card"><div class="feature-num">03</div><div class="feature-title">字体规则</div><div class="feature-desc">字体系列、完整层级表</div></div>
+        <div class="feature-card"><div class="feature-num">04</div><div class="feature-title">组件样式</div><div class="feature-desc">按钮、卡片、输入框、导航及其状态</div></div>
+        <div class="feature-card"><div class="feature-num">05</div><div class="feature-title">布局原则</div><div class="feature-desc">间距刻度、网格、留白哲学</div></div>
+        <div class="feature-card"><div class="feature-num">06</div><div class="feature-title">深度与高程</div><div class="feature-desc">阴影系统、表面层级</div></div>
+        <div class="feature-card"><div class="feature-num">07</div><div class="feature-title">应该与不应该</div><div class="feature-desc">设计护栏和反模式</div></div>
+        <div class="feature-card"><div class="feature-num">08</div><div class="feature-title">响应式行为</div><div class="feature-desc">断点、触摸目标、折叠策略</div></div>
+        <div class="feature-card"><div class="feature-num">09</div><div class="feature-title">Agent 提示指南</div><div class="feature-desc">快速颜色参考、即用型提示</div></div>
+      </div>
+
+      <div class="files-info">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>文件</th><th>用途</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>DESIGN.md</code></td><td>设计系统（Agent 读取的内容）</td></tr>
+              <tr><td><code>preview.html</code></td><td>视觉目录，展示色板、字体比例、按钮、卡片</td></tr>
+              <tr><td><code>preview-dark.html</code></td><td>相同的目录，但使用深色表面</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- COLLECTION -->
-<section class="collection" id="collection">
-  <div class="container">
-    <span class="section-label">◇ 完整合集</span>
-    <h2>134 个可直接使用的设计系统</h2>
-
-    <!-- AI 与 LLM 平台 -->
-    <div class="category cat-ai">
-      <div class="category-header">
-        <div class="category-icon">⬡</div>
-        <div class="category-title">AI 与 LLM 平台</div>
-        <div class="category-count">23 个</div>
+  <section class="section collection" id="collection">
+    <div class="container">
+      <div class="collection-head">
+        <div>
+          <span class="section-label">◇ 完整合集</span>
+          <h2>134 个可直接使用的设计系统</h2>
+          <p class="collection-sub">按分类浏览，或直接搜索名称与描述关键词。</p>
+        </div>
       </div>
-      <div class="site-grid">
-        <a href="https://getdesign.md/anthropic/design-md" target="_blank" class="site-card">
-          <div class="site-letter">A</div>
-          <div class="site-info"><div class="site-name">Anthropic</div><div class="site-desc">AI 安全实验室。温暖的象牙纸色，无衬线引导句衔接衬线正文，燕麦色胶囊按钮</div></div>
+
+      <div class="collection-tools">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <label for="search" class="sr-only">搜索设计系统</label>
+          <input id="search" type="search" placeholder="搜索名称或描述，例如 Figma、深色、渐变" autocomplete="off" spellcheck="false">
+          <button class="search-clear" id="search-clear" type="button" aria-label="清空搜索" hidden>×</button>
+        </div>
+        <div class="filter-chips" role="group" aria-label="按分类筛选">
+        <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">全部 <span class="chip-count">134</span></button>
+        <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI 与 LLM 平台 <span class="chip-count">23</span></button>
+        <button class="chip" type="button" data-filter="dev" aria-pressed="false">开发者工具与 IDE <span class="chip-count">18</span></button>
+        <button class="chip" type="button" data-filter="infra" aria-pressed="false">后端、数据库与 DevOps <span class="chip-count">18</span></button>
+        <button class="chip" type="button" data-filter="productivity" aria-pressed="false">生产力与 SaaS <span class="chip-count">16</span></button>
+        <button class="chip" type="button" data-filter="design" aria-pressed="false">设计与创意工具 <span class="chip-count">8</span></button>
+        <button class="chip" type="button" data-filter="fintech" aria-pressed="false">金融科技与加密货币 <span class="chip-count">13</span></button>
+        <button class="chip" type="button" data-filter="ecommerce" aria-pressed="false">电商与零售 <span class="chip-count">7</span></button>
+        <button class="chip" type="button" data-filter="media" aria-pressed="false">媒体与消费科技 <span class="chip-count">19</span></button>
+        <button class="chip" type="button" data-filter="enterprise" aria-pressed="false">企业与咨询 <span class="chip-count">3</span></button>
+        <button class="chip" type="button" data-filter="auto" aria-pressed="false">汽车 <span class="chip-count">7</span></button>
+        <button class="chip" type="button" data-filter="retro" aria-pressed="false">复古网络 <span class="chip-count">2</span></button>
+        </div>
+        <p class="result-status" id="result-status" role="status" aria-live="polite">显示全部 134 个设计系统</p>
+      </div>
+
+      <div class="collection-body">
+      <section class="category cat-ai" data-category="ai" aria-labelledby="cat-ai-title">
+        <div class="category-header">
+          <span class="category-icon" aria-hidden="true">⬡</span>
+          <h3 class="category-title" id="cat-ai-title">AI 与 LLM 平台</h3>
+          <span class="category-count">23 个</span>
+        </div>
+        <div class="site-grid">
+        <a class="site-card" href="https://getdesign.md/anthropic/design-md" target="_blank" rel="noopener noreferrer" data-search="anthropic ai 安全实验室。温暖的象牙纸色，无衬线引导句衔接衬线正文，燕麦色胶囊按钮">
+          <span class="site-letter" aria-hidden="true">A</span>
+          <span class="site-copy">
+            <span class="site-name">Anthropic</span>
+            <span class="site-desc">AI 安全实验室。温暖的象牙纸色，无衬线引导句衔接衬线正文，燕麦色胶囊按钮</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/character/design-md" target="_blank" class="site-card">
-          <div class="site-letter">C</div>
-          <div class="site-info"><div class="site-name">Character.AI</div><div class="site-desc">AI 伴侣聊天。安静的锌灰外壳，单一近黑胶囊 CTA，悬浮注册卡片</div></div>
+        <a class="site-card" href="https://getdesign.md/character/design-md" target="_blank" rel="noopener noreferrer" data-search="character.ai ai 伴侣聊天。安静的锌灰外壳，单一近黑胶囊 cta，悬浮注册卡片">
+          <span class="site-letter" aria-hidden="true">C</span>
+          <span class="site-copy">
+            <span class="site-name">Character.AI</span>
+            <span class="site-desc">AI 伴侣聊天。安静的锌灰外壳，单一近黑胶囊 CTA，悬浮注册卡片</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/claude/design-md" target="_blank" class="site-card">
-          <div class="site-letter">C</div>
-          <div class="site-info"><div class="site-name">Claude</div><div class="site-desc">Anthropic 的 AI 助手。温暖的赤陶强调色，干净的编辑布局</div></div>
+        <a class="site-card" href="https://getdesign.md/claude/design-md" target="_blank" rel="noopener noreferrer" data-search="claude anthropic 的 ai 助手。温暖的赤陶强调色，干净的编辑布局">
+          <span class="site-letter" aria-hidden="true">C</span>
+          <span class="site-copy">
+            <span class="site-name">Claude</span>
+            <span class="site-desc">Anthropic 的 AI 助手。温暖的赤陶强调色，干净的编辑布局</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/cohere/design-md" target="_blank" class="site-card">
-          <div class="site-letter">C</div>
-          <div class="site-info"><div class="site-name">Cohere</div><div class="site-desc">企业级 AI 平台。充满活力的渐变，数据丰富的仪表板美学</div></div>
+        <a class="site-card" href="https://getdesign.md/cohere/design-md" target="_blank" rel="noopener noreferrer" data-search="cohere 企业级 ai 平台。充满活力的渐变，数据丰富的仪表板美学">
+          <span class="site-letter" aria-hidden="true">C</span>
+          <span class="site-copy">
+            <span class="site-name">Cohere</span>
+            <span class="site-desc">企业级 AI 平台。充满活力的渐变，数据丰富的仪表板美学</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/deepseek/design-md" target="_blank" class="site-card">
-          <div class="site-letter">D</div>
-          <div class="site-info"><div class="site-name">DeepSeek</div><div class="site-desc">开放权重 LLM 实验室。淡蓝天空下的玻璃提示框，纤细 Montserrat 标题</div></div>
+        <a class="site-card" href="https://getdesign.md/deepseek/design-md" target="_blank" rel="noopener noreferrer" data-search="deepseek 开放权重 llm 实验室。淡蓝天空下的玻璃提示框，纤细 montserrat 标题">
+          <span class="site-letter" aria-hidden="true">D</span>
+          <span class="site-copy">
+            <span class="site-name">DeepSeek</span>
+            <span class="site-desc">开放权重 LLM 实验室。淡蓝天空下的玻璃提示框，纤细 Montserrat 标题</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/elevenlabs/design-md" target="_blank" class="site-card">
-          <div class="site-letter">E</div>
-          <div class="site-info"><div class="site-name">ElevenLabs</div><div class="site-desc">AI 语音平台。深色电影感 UI，音频波形美学</div></div>
+        <a class="site-card" href="https://getdesign.md/elevenlabs/design-md" target="_blank" rel="noopener noreferrer" data-search="elevenlabs ai 语音平台。深色电影感 ui，音频波形美学">
+          <span class="site-letter" aria-hidden="true">E</span>
+          <span class="site-copy">
+            <span class="site-name">ElevenLabs</span>
+            <span class="site-desc">AI 语音平台。深色电影感 UI，音频波形美学</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/gemini/design-md" target="_blank" class="site-card">
-          <div class="site-letter">G</div>
-          <div class="site-info"><div class="site-name">Gemini</div><div class="site-desc">Google 的 AI 助手。温暖米白聊天外壳，悬浮提示胶囊，柔和天蓝光晕</div></div>
+        <a class="site-card" href="https://getdesign.md/gemini/design-md" target="_blank" rel="noopener noreferrer" data-search="gemini google 的 ai 助手。温暖米白聊天外壳，悬浮提示胶囊，柔和天蓝光晕">
+          <span class="site-letter" aria-hidden="true">G</span>
+          <span class="site-copy">
+            <span class="site-name">Gemini</span>
+            <span class="site-desc">Google 的 AI 助手。温暖米白聊天外壳，悬浮提示胶囊，柔和天蓝光晕</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/huggingface/design-md" target="_blank" class="site-card">
-          <div class="site-letter">H</div>
-          <div class="site-info"><div class="site-name">Hugging Face</div><div class="site-desc">AI 模型中心。开发者密集的白色枢纽，黑色胶囊按钮，IBM Plex Mono 仓库名</div></div>
+        <a class="site-card" href="https://getdesign.md/huggingface/design-md" target="_blank" rel="noopener noreferrer" data-search="hugging face ai 模型中心。开发者密集的白色枢纽，黑色胶囊按钮，ibm plex mono 仓库名">
+          <span class="site-letter" aria-hidden="true">H</span>
+          <span class="site-copy">
+            <span class="site-name">Hugging Face</span>
+            <span class="site-desc">AI 模型中心。开发者密集的白色枢纽，黑色胶囊按钮，IBM Plex Mono 仓库名</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/jobright/design-md" target="_blank" class="site-card">
-          <div class="site-letter">J</div>
-          <div class="site-info"><div class="site-name">Jobright</div><div class="site-desc">AI 求职平台。春薄荷绿，黑色胶囊按钮，紧凑 Titillium 标题</div></div>
+        <a class="site-card" href="https://getdesign.md/jobright/design-md" target="_blank" rel="noopener noreferrer" data-search="jobright ai 求职平台。春薄荷绿，黑色胶囊按钮，紧凑 titillium 标题">
+          <span class="site-letter" aria-hidden="true">J</span>
+          <span class="site-copy">
+            <span class="site-name">Jobright</span>
+            <span class="site-desc">AI 求职平台。春薄荷绿，黑色胶囊按钮，紧凑 Titillium 标题</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/langchain/design-md" target="_blank" class="site-card">
-          <div class="site-letter">L</div>
-          <div class="site-info"><div class="site-name">LangChain</div><div class="site-desc">Agent 工程平台。近黑画布点缀冰蓝光，超轻标题，等宽 UI 语调</div></div>
+        <a class="site-card" href="https://getdesign.md/langchain/design-md" target="_blank" rel="noopener noreferrer" data-search="langchain agent 工程平台。近黑画布点缀冰蓝光，超轻标题，等宽 ui 语调">
+          <span class="site-letter" aria-hidden="true">L</span>
+          <span class="site-copy">
+            <span class="site-name">LangChain</span>
+            <span class="site-desc">Agent 工程平台。近黑画布点缀冰蓝光，超轻标题，等宽 UI 语调</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/midjourney/design-md" target="_blank" class="site-card">
-          <div class="site-letter">M</div>
-          <div class="site-info"><div class="site-name">Midjourney</div><div class="site-desc">AI 图像生成。午夜靛蓝落地页配 JetBrains Mono，玻璃胶囊按钮，近白应用外壳</div></div>
+        <a class="site-card" href="https://getdesign.md/midjourney/design-md" target="_blank" rel="noopener noreferrer" data-search="midjourney ai 图像生成。午夜靛蓝落地页配 jetbrains mono，玻璃胶囊按钮，近白应用外壳">
+          <span class="site-letter" aria-hidden="true">M</span>
+          <span class="site-copy">
+            <span class="site-name">Midjourney</span>
+            <span class="site-desc">AI 图像生成。午夜靛蓝落地页配 JetBrains Mono，玻璃胶囊按钮，近白应用外壳</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/minimax/design-md" target="_blank" class="site-card">
-          <div class="site-letter">M</div>
-          <div class="site-info"><div class="site-name">Minimax</div><div class="site-desc">AI 模型提供商。大胆的深色界面，霓虹强调</div></div>
+        <a class="site-card" href="https://getdesign.md/minimax/design-md" target="_blank" rel="noopener noreferrer" data-search="minimax ai 模型提供商。大胆的深色界面，霓虹强调">
+          <span class="site-letter" aria-hidden="true">M</span>
+          <span class="site-copy">
+            <span class="site-name">Minimax</span>
+            <span class="site-desc">AI 模型提供商。大胆的深色界面，霓虹强调</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/mistral.ai/design-md" target="_blank" class="site-card">
-          <div class="site-letter">M</div>
-          <div class="site-info"><div class="site-name">Mistral AI</div><div class="site-desc">开放权重 LLM 提供商。法式工程极简主义，紫色调</div></div>
+        <a class="site-card" href="https://getdesign.md/mistral.ai/design-md" target="_blank" rel="noopener noreferrer" data-search="mistral ai 开放权重 llm 提供商。法式工程极简主义，紫色调">
+          <span class="site-letter" aria-hidden="true">M</span>
+          <span class="site-copy">
+            <span class="site-name">Mistral AI</span>
+            <span class="site-desc">开放权重 LLM 提供商。法式工程极简主义，紫色调</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/ollama/design-md" target="_blank" class="site-card">
-          <div class="site-letter">O</div>
-          <div class="site-info"><div class="site-name">Ollama</div><div class="site-desc">本地运行 LLM。终端优先，单色简约</div></div>
+        <a class="site-card" href="https://getdesign.md/ollama/design-md" target="_blank" rel="noopener noreferrer" data-search="ollama 本地运行 llm。终端优先，单色简约">
+          <span class="site-letter" aria-hidden="true">O</span>
+          <span class="site-copy">
+            <span class="site-name">Ollama</span>
+            <span class="site-desc">本地运行 LLM。终端优先，单色简约</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/openai/design-md" target="_blank" class="site-card">
-          <div class="site-letter">O</div>
-          <div class="site-info"><div class="site-name">OpenAI</div><div class="site-desc">AI 研究与产品。编辑式近单色舞台，纸白上的黑墨，全出血图像</div></div>
+        <a class="site-card" href="https://getdesign.md/openai/design-md" target="_blank" rel="noopener noreferrer" data-search="openai ai 研究与产品。编辑式近单色舞台，纸白上的黑墨，全出血图像">
+          <span class="site-letter" aria-hidden="true">O</span>
+          <span class="site-copy">
+            <span class="site-name">OpenAI</span>
+            <span class="site-desc">AI 研究与产品。编辑式近单色舞台，纸白上的黑墨，全出血图像</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/opencode.ai/design-md" target="_blank" class="site-card">
-          <div class="site-letter">O</div>
-          <div class="site-info"><div class="site-name">OpenCode AI</div><div class="site-desc">AI 编码平台。开发者中心的深色主题</div></div>
+        <a class="site-card" href="https://getdesign.md/opencode.ai/design-md" target="_blank" rel="noopener noreferrer" data-search="opencode ai ai 编码平台。开发者中心的深色主题">
+          <span class="site-letter" aria-hidden="true">O</span>
+          <span class="site-copy">
+            <span class="site-name">OpenCode AI</span>
+            <span class="site-desc">AI 编码平台。开发者中心的深色主题</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/perplexity/design-md" target="_blank" class="site-card">
-          <div class="site-letter">P</div>
-          <div class="site-info"><div class="site-name">Perplexity</div><div class="site-desc">AI 答案引擎。近白应用外壳，青墨蓝替代黑色，半透明同色填充</div></div>
+        <a class="site-card" href="https://getdesign.md/perplexity/design-md" target="_blank" rel="noopener noreferrer" data-search="perplexity ai 答案引擎。近白应用外壳，青墨蓝替代黑色，半透明同色填充">
+          <span class="site-letter" aria-hidden="true">P</span>
+          <span class="site-copy">
+            <span class="site-name">Perplexity</span>
+            <span class="site-desc">AI 答案引擎。近白应用外壳，青墨蓝替代黑色，半透明同色填充</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/replicate/design-md" target="_blank" class="site-card">
-          <div class="site-letter">R</div>
-          <div class="site-info"><div class="site-name">Replicate</div><div class="site-desc">通过 API 运行 ML 模型。干净白色画布，代码优先</div></div>
+        <a class="site-card" href="https://getdesign.md/replicate/design-md" target="_blank" rel="noopener noreferrer" data-search="replicate 通过 api 运行 ml 模型。干净白色画布，代码优先">
+          <span class="site-letter" aria-hidden="true">R</span>
+          <span class="site-copy">
+            <span class="site-name">Replicate</span>
+            <span class="site-desc">通过 API 运行 ML 模型。干净白色画布，代码优先</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/runwayml/design-md" target="_blank" class="site-card">
-          <div class="site-letter">R</div>
-          <div class="site-info"><div class="site-name">Runway</div><div class="site-desc">AI 创意工具平台，编辑式电影节美学——电影感深色主视觉，纸白阅读带，单一专有无衬线字体，纯黑胶囊 CTA</div></div>
+        <a class="site-card" href="https://getdesign.md/runwayml/design-md" target="_blank" rel="noopener noreferrer" data-search="runway ai 创意工具平台，编辑式电影节美学——电影感深色主视觉，纸白阅读带，单一专有无衬线字体，纯黑胶囊 cta">
+          <span class="site-letter" aria-hidden="true">R</span>
+          <span class="site-copy">
+            <span class="site-name">Runway</span>
+            <span class="site-desc">AI 创意工具平台，编辑式电影节美学——电影感深色主视觉，纸白阅读带，单一专有无衬线字体，纯黑胶囊 CTA</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/together.ai/design-md" target="_blank" class="site-card">
-          <div class="site-letter">T</div>
-          <div class="site-info"><div class="site-name">Together AI</div><div class="site-desc">开源 AI 基础设施。技术性，蓝图式设计</div></div>
+        <a class="site-card" href="https://getdesign.md/together.ai/design-md" target="_blank" rel="noopener noreferrer" data-search="together ai 开源 ai 基础设施。技术性，蓝图式设计">
+          <span class="site-letter" aria-hidden="true">T</span>
+          <span class="site-copy">
+            <span class="site-name">Together AI</span>
+            <span class="site-desc">开源 AI 基础设施。技术性，蓝图式设计</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/v0/design-md" target="_blank" class="site-card">
-          <div class="site-letter">V</div>
-          <div class="site-info"><div class="site-name">v0</div><div class="site-desc">AI 应用构建器。近单色米白画布，单一提示框，紧字距 Geist 标题</div></div>
+        <a class="site-card" href="https://getdesign.md/v0/design-md" target="_blank" rel="noopener noreferrer" data-search="v0 ai 应用构建器。近单色米白画布，单一提示框，紧字距 geist 标题">
+          <span class="site-letter" aria-hidden="true">V</span>
+          <span class="site-copy">
+            <span class="site-name">v0</span>
+            <span class="site-desc">AI 应用构建器。近单色米白画布，单一提示框，紧字距 Geist 标题</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/voltagent/design-md" target="_blank" class="site-card">
-          <div class="site-letter">V</div>
-          <div class="site-info"><div class="site-name">VoltAgent</div><div class="site-desc">AI Agent 框架。虚空黑画布，祖母绿强调，终端原生</div></div>
+        <a class="site-card" href="https://getdesign.md/voltagent/design-md" target="_blank" rel="noopener noreferrer" data-search="voltagent ai agent 框架。虚空黑画布，祖母绿强调，终端原生">
+          <span class="site-letter" aria-hidden="true">V</span>
+          <span class="site-copy">
+            <span class="site-name">VoltAgent</span>
+            <span class="site-desc">AI Agent 框架。虚空黑画布，祖母绿强调，终端原生</span>
+          </span>
         </a>
-        <a href="https://getdesign.md/x.ai/design-md" target="_blank" class="site-card">
-          <div class="site-letter">X</div>
-          <div class="site-info"><div class="site-name">xAI</div><div class="site-desc">Elon Musk 的 AI 实验室。鲜明单色，未来主义极简主义</div></div>
+        <a class="site-card" href="https://getdesign.md/x.ai/design-md" target="_blank" rel="noopener noreferrer" data-search="xai elon musk 的 ai 实验室。鲜明单色，未来主义极简主义">
+          <span class="site-letter" aria-hidden="true">X</span>
+          <span class="site-copy">
+            <span class="site-name">xAI</span>
+            <span class="site-desc">Elon Musk 的 AI 实验室。鲜明单色，未来主义极简主义</span>
+          </span>
         </a>
+        </div>
+      </section>
+
+      <section class="category cat-dev" data-category="dev" aria-labelledby="cat-dev-title">
+        <div class="category-header">
+          <span class="category-icon" aria-hidden="true">⌘</span>
+          <h3 class="category-title" id="cat-dev-title">开发者工具与 IDE</h3>
+          <span class="category-count">18 个</span>
+        </div>
+        <div class="site-grid">
+        <a class="site-card" href="https://getdesign.md/bitbucket/design-md" target="_blank" rel="noopener noreferrer" data-search="bitbucket git 代码托管。一种饱和的 atlassian 蓝，charlie display 标题，胶囊 cta，斜角色带">
+          <span class="site-letter" aria-hidden="true">B</span>
+          <span class="site-copy">
+            <span class="site-name">Bitbucket</span>
+            <span class="site-desc">Git 代码托管。一种饱和的 Atlassian 蓝，Charlie Display 标题，胶囊 CTA，斜角色带</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/cursor/design-md" target="_blank" rel="noopener noreferrer" data-search="cursor ai 优先的代码编辑器。流畅的深色界面，渐变强调色">
+          <span class="site-letter" aria-hidden="true">C</span>
+          <span class="site-copy">
+            <span class="site-name">Cursor</span>
+            <span class="site-desc">AI 优先的代码编辑器。流畅的深色界面，渐变强调色</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/expo/design-md" target="_blank" rel="noopener noreferrer" data-search="expo react native 平台。深色主题，紧凑字间距，以代码为中心">
+          <span class="site-letter" aria-hidden="true">E</span>
+          <span class="site-copy">
+            <span class="site-name">Expo</span>
+            <span class="site-desc">React Native 平台。深色主题，紧凑字间距，以代码为中心</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/github/design-md" target="_blank" rel="noopener noreferrer" data-search="github 代码托管平台。方格纸网格框架，浅色与纯黑主题，mona sans 标题">
+          <span class="site-letter" aria-hidden="true">G</span>
+          <span class="site-copy">
+            <span class="site-name">GitHub</span>
+            <span class="site-desc">代码托管平台。方格纸网格框架，浅色与纯黑主题，Mona Sans 标题</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/gitlab/design-md" target="_blank" rel="noopener noreferrer" data-search="gitlab devsecops 平台。直角石墨与纸白色带，gitlab sans，渐变强调">
+          <span class="site-letter" aria-hidden="true">G</span>
+          <span class="site-copy">
+            <span class="site-name">GitLab</span>
+            <span class="site-desc">DevSecOps 平台。直角石墨与纸白色带，GitLab Sans，渐变强调</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/jenkins/design-md" target="_blank" rel="noopener noreferrer" data-search="jenkins 开源自动化服务器。文档优先的白色页面，炭灰顶栏，天青页脚">
+          <span class="site-letter" aria-hidden="true">J</span>
+          <span class="site-copy">
+            <span class="site-name">Jenkins</span>
+            <span class="site-desc">开源自动化服务器。文档优先的白色页面，炭灰顶栏，天青页脚</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/lovable/design-md" target="_blank" rel="noopener noreferrer" data-search="lovable ai 全栈构建器。俏皮的渐变，友好的开发者美学">
+          <span class="site-letter" aria-hidden="true">L</span>
+          <span class="site-copy">
+            <span class="site-name">Lovable</span>
+            <span class="site-desc">AI 全栈构建器。俏皮的渐变，友好的开发者美学</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/nuxt/design-md" target="_blank" rel="noopener noreferrer" data-search="nuxt vue 框架。深色原生中性色，outfit 展示字体，单一薄荷绿强调">
+          <span class="site-letter" aria-hidden="true">N</span>
+          <span class="site-copy">
+            <span class="site-name">Nuxt</span>
+            <span class="site-desc">Vue 框架。深色原生中性色，Outfit 展示字体，单一薄荷绿强调</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/raycast/design-md" target="_blank" rel="noopener noreferrer" data-search="raycast 生产力启动器。流畅的深色 chrome，充满活力的渐变强调">
+          <span class="site-letter" aria-hidden="true">R</span>
+          <span class="site-copy">
+            <span class="site-name">Raycast</span>
+            <span class="site-desc">生产力启动器。流畅的深色 chrome，充满活力的渐变强调</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/replit/design-md" target="_blank" rel="noopener noreferrer" data-search="replit ai 应用构建器与 ide。温暖奶油画布，发光提示框，橙色操作，蜜桃便当格">
+          <span class="site-letter" aria-hidden="true">R</span>
+          <span class="site-copy">
+            <span class="site-name">Replit</span>
+            <span class="site-desc">AI 应用构建器与 IDE。温暖奶油画布，发光提示框，橙色操作，蜜桃便当格</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/retool/design-md" target="_blank" rel="noopener noreferrer" data-search="retool 内部工具构建器。暖炭灰与骨白，轻盈 saans 标题，骨白胶囊按钮，发丝网格">
+          <span class="site-letter" aria-hidden="true">R</span>
+          <span class="site-copy">
+            <span class="site-name">Retool</span>
+            <span class="site-desc">内部工具构建器。暖炭灰与骨白，轻盈 Saans 标题，骨白胶囊按钮，发丝网格</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/storybook/design-md" target="_blank" rel="noopener noreferrer" data-search="storybook ui 组件工作坊。午夜海军蓝首页配粉蓝光晕，明亮白色目录页">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">Storybook</span>
+            <span class="site-desc">UI 组件工作坊。午夜海军蓝首页配粉蓝光晕，明亮白色目录页</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/superhuman/design-md" target="_blank" rel="noopener noreferrer" data-search="superhuman 快速邮件客户端。高级深色 ui，键盘优先，紫色光晕">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">Superhuman</span>
+            <span class="site-desc">快速邮件客户端。高级深色 UI，键盘优先，紫色光晕</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/svelte/design-md" target="_blank" rel="noopener noreferrer" data-search="svelte web 框架。编辑式近白纸张，dm serif display 标题，手册般阅读页面">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">Svelte</span>
+            <span class="site-desc">Web 框架。编辑式近白纸张，DM Serif Display 标题，手册般阅读页面</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/tailwindcss/design-md" target="_blank" rel="noopener noreferrer" data-search="tailwind css 实用优先的 css 框架。带淡淡横线的白色制图纸，巨大紧致 inter 标题">
+          <span class="site-letter" aria-hidden="true">T</span>
+          <span class="site-copy">
+            <span class="site-name">Tailwind CSS</span>
+            <span class="site-desc">实用优先的 CSS 框架。带淡淡横线的白色制图纸，巨大紧致 Inter 标题</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/vercel/design-md" target="_blank" rel="noopener noreferrer" data-search="vercel 前端部署平台。黑白精确，geist 字体">
+          <span class="site-letter" aria-hidden="true">V</span>
+          <span class="site-copy">
+            <span class="site-name">Vercel</span>
+            <span class="site-desc">前端部署平台。黑白精确，Geist 字体</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/vite/design-md" target="_blank" rel="noopener noreferrer" data-search="vite 前端构建工具。深色发丝线格，颗粒感电紫纹理">
+          <span class="site-letter" aria-hidden="true">V</span>
+          <span class="site-copy">
+            <span class="site-name">Vite</span>
+            <span class="site-desc">前端构建工具。深色发丝线格，颗粒感电紫纹理</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/warp/design-md" target="_blank" rel="noopener noreferrer" data-search="warp 现代终端。深色 ide 类界面，基于块的命令 ui">
+          <span class="site-letter" aria-hidden="true">W</span>
+          <span class="site-copy">
+            <span class="site-name">Warp</span>
+            <span class="site-desc">现代终端。深色 IDE 类界面，基于块的命令 UI</span>
+          </span>
+        </a>
+        </div>
+      </section>
+
+      <section class="category cat-infra" data-category="infra" aria-labelledby="cat-infra-title">
+        <div class="category-header">
+          <span class="category-icon" aria-hidden="true">⛁</span>
+          <h3 class="category-title" id="cat-infra-title">后端、数据库与 DevOps</h3>
+          <span class="category-count">18 个</span>
+        </div>
+        <div class="site-grid">
+        <a class="site-card" href="https://getdesign.md/algolia/design-md" target="_blank" rel="noopener noreferrer" data-search="algolia 搜索与发现 api。午夜海军蓝色带，紧字距 sora 标题，电蓝渐变 cta">
+          <span class="site-letter" aria-hidden="true">A</span>
+          <span class="site-copy">
+            <span class="site-name">Algolia</span>
+            <span class="site-desc">搜索与发现 API。午夜海军蓝色带，紧字距 Sora 标题，电蓝渐变 CTA</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/circleci/design-md" target="_blank" rel="noopener noreferrer" data-search="circleci ci/cd 平台。冷灰色带配深海军蓝面板，轻盈 inter 标题">
+          <span class="site-letter" aria-hidden="true">C</span>
+          <span class="site-copy">
+            <span class="site-name">CircleCI</span>
+            <span class="site-desc">CI/CD 平台。冷灰色带配深海军蓝面板，轻盈 Inter 标题</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/clickhouse/design-md" target="_blank" rel="noopener noreferrer" data-search="clickhouse 快速分析数据库。黄色强调，技术文档风格">
+          <span class="site-letter" aria-hidden="true">C</span>
+          <span class="site-copy">
+            <span class="site-name">ClickHouse</span>
+            <span class="site-desc">快速分析数据库。黄色强调，技术文档风格</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/composio/design-md" target="_blank" rel="noopener noreferrer" data-search="composio 工具集成平台。现代深色，带有彩色集成图标">
+          <span class="site-letter" aria-hidden="true">C</span>
+          <span class="site-copy">
+            <span class="site-name">Composio</span>
+            <span class="site-desc">工具集成平台。现代深色，带有彩色集成图标</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/databricks/design-md" target="_blank" rel="noopener noreferrer" data-search="databricks 数据与 ai 平台。白色与暖石色带，深海军蓝绿区块，dm sans 与 dm mono">
+          <span class="site-letter" aria-hidden="true">D</span>
+          <span class="site-copy">
+            <span class="site-name">Databricks</span>
+            <span class="site-desc">数据与 AI 平台。白色与暖石色带，深海军蓝绿区块，DM Sans 与 DM Mono</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/docker/design-md" target="_blank" rel="noopener noreferrer" data-search="docker 容器平台。暖米白配近黑与电蓝色带，gt planar 字体">
+          <span class="site-letter" aria-hidden="true">D</span>
+          <span class="site-copy">
+            <span class="site-name">Docker</span>
+            <span class="site-desc">容器平台。暖米白配近黑与电蓝色带，GT Planar 字体</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/hashicorp/design-md" target="_blank" rel="noopener noreferrer" data-search="hashicorp 基础设施自动化。企业级干净，黑白">
+          <span class="site-letter" aria-hidden="true">H</span>
+          <span class="site-copy">
+            <span class="site-name">HashiCorp</span>
+            <span class="site-desc">基础设施自动化。企业级干净，黑白</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/mixpanel/design-md" target="_blank" rel="noopener noreferrer" data-search="mixpanel 产品分析。淡色发丝线页面，garnett 字体，紫到珊瑚的棱镜光晕">
+          <span class="site-letter" aria-hidden="true">M</span>
+          <span class="site-copy">
+            <span class="site-name">Mixpanel</span>
+            <span class="site-desc">产品分析。淡色发丝线页面，Garnett 字体，紫到珊瑚的棱镜光晕</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/mongodb/design-md" target="_blank" rel="noopener noreferrer" data-search="mongodb 文档数据库。绿叶品牌，开发者文档焦点">
+          <span class="site-letter" aria-hidden="true">M</span>
+          <span class="site-copy">
+            <span class="site-name">MongoDB</span>
+            <span class="site-desc">文档数据库。绿叶品牌，开发者文档焦点</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/netlify/design-md" target="_blank" rel="noopener noreferrer" data-search="netlify web 部署平台。大型圆角白色舞台，紧致 systemia 标题，电青胶囊">
+          <span class="site-letter" aria-hidden="true">N</span>
+          <span class="site-copy">
+            <span class="site-name">Netlify</span>
+            <span class="site-desc">Web 部署平台。大型圆角白色舞台，紧致 Systemia 标题，电青胶囊</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/oracle/design-md" target="_blank" rel="noopener noreferrer" data-search="oracle 企业云与数据库软件。暖中性阶梯，仅炭灰操作，红色只留给字标">
+          <span class="site-letter" aria-hidden="true">O</span>
+          <span class="site-copy">
+            <span class="site-name">Oracle</span>
+            <span class="site-desc">企业云与数据库软件。暖中性阶梯，仅炭灰操作，红色只留给字标</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/planetscale/design-md" target="_blank" rel="noopener noreferrer" data-search="planetscale 无服务器数据库。纯文本手册外观，单一 16px 等宽字号，ascii 图表">
+          <span class="site-letter" aria-hidden="true">P</span>
+          <span class="site-copy">
+            <span class="site-name">PlanetScale</span>
+            <span class="site-desc">无服务器数据库。纯文本手册外观，单一 16px 等宽字号，ASCII 图表</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/posthog/design-md" target="_blank" rel="noopener noreferrer" data-search="posthog 产品分析。俏皮的刺猬品牌，开发者友好的深色 ui">
+          <span class="site-letter" aria-hidden="true">P</span>
+          <span class="site-copy">
+            <span class="site-name">PostHog</span>
+            <span class="site-desc">产品分析。俏皮的刺猬品牌，开发者友好的深色 UI</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/prisma/design-md" target="_blank" rel="noopener noreferrer" data-search="prisma typescript orm 与数据库。纸纹上的柔白卡片，近黑胶囊，sora 展示字体">
+          <span class="site-letter" aria-hidden="true">P</span>
+          <span class="site-copy">
+            <span class="site-name">Prisma</span>
+            <span class="site-desc">TypeScript ORM 与数据库。纸纹上的柔白卡片，近黑胶囊，Sora 展示字体</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/sanity/design-md" target="_blank" rel="noopener noreferrer" data-search="sanity 无头内容平台，深色优先的编辑式营销界面——112px 展示字，ibm plex mono 技术眉题，单一珊瑚红强调留给最高优先级 cta">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">Sanity</span>
+            <span class="site-desc">无头内容平台，深色优先的编辑式营销界面——112px 展示字，IBM Plex Mono 技术眉题，单一珊瑚红强调留给最高优先级 CTA</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/sentry/design-md" target="_blank" rel="noopener noreferrer" data-search="sentry 错误监控。深色仪表板，数据密集，粉紫色强调">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">Sentry</span>
+            <span class="site-desc">错误监控。深色仪表板，数据密集，粉紫色强调</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/snowflake/design-md" target="_blank" rel="noopener noreferrer" data-search="snowflake 数据云。白色与冷灰色带，一种天蓝操作色，厚重 texta 展示字体">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">Snowflake</span>
+            <span class="site-desc">数据云。白色与冷灰色带，一种天蓝操作色，厚重 Texta 展示字体</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/supabase/design-md" target="_blank" rel="noopener noreferrer" data-search="supabase 开源 firebase 替代品。深祖母绿主题，代码优先">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">Supabase</span>
+            <span class="site-desc">开源 Firebase 替代品。深祖母绿主题，代码优先</span>
+          </span>
+        </a>
+        </div>
+      </section>
+
+      <section class="category cat-productivity" data-category="productivity" aria-labelledby="cat-productivity-title">
+        <div class="category-header">
+          <span class="category-icon" aria-hidden="true">▤</span>
+          <h3 class="category-title" id="cat-productivity-title">生产力与 SaaS</h3>
+          <span class="category-count">16 个</span>
+        </div>
+        <div class="site-grid">
+        <a class="site-card" href="https://getdesign.md/arc/design-md" target="_blank" rel="noopener noreferrer" data-search="arc web 浏览器。单页告别信，手写签名带，柔和 exposure 衬线">
+          <span class="site-letter" aria-hidden="true">A</span>
+          <span class="site-copy">
+            <span class="site-name">Arc</span>
+            <span class="site-desc">Web 浏览器。单页告别信，手写签名带，柔和 Exposure 衬线</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/basecamp/design-md" target="_blank" rel="noopener noreferrer" data-search="basecamp 项目管理。旋转粉彩画布上的文档式页面，黄色马克笔高亮">
+          <span class="site-letter" aria-hidden="true">B</span>
+          <span class="site-copy">
+            <span class="site-name">Basecamp</span>
+            <span class="site-desc">项目管理。旋转粉彩画布上的文档式页面，黄色马克笔高亮</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/cal/design-md" target="_blank" rel="noopener noreferrer" data-search="cal.com 开源调度。干净的中性 ui，面向开发的简约性">
+          <span class="site-letter" aria-hidden="true">C</span>
+          <span class="site-copy">
+            <span class="site-name">Cal.com</span>
+            <span class="site-desc">开源调度。干净的中性 UI，面向开发的简约性</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/gamma/design-md" target="_blank" rel="noopener noreferrer" data-search="gamma ai 演示文稿。从星空海军蓝到明亮天空的渐变，圆润 es build 展示字体">
+          <span class="site-letter" aria-hidden="true">G</span>
+          <span class="site-copy">
+            <span class="site-name">Gamma</span>
+            <span class="site-desc">AI 演示文稿。从星空海军蓝到明亮天空的渐变，圆润 ES Build 展示字体</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/gitbook/design-md" target="_blank" rel="noopener noreferrer" data-search="gitbook 文档平台。纸白页面，温暖近黑胶囊，热橙标题高亮">
+          <span class="site-letter" aria-hidden="true">G</span>
+          <span class="site-copy">
+            <span class="site-name">GitBook</span>
+            <span class="site-desc">文档平台。纸白页面，温暖近黑胶囊，热橙标题高亮</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/intercom/design-md" target="_blank" rel="noopener noreferrer" data-search="intercom 客户消息传递。友好的蓝色调色板，对话式 ui 模式">
+          <span class="site-letter" aria-hidden="true">I</span>
+          <span class="site-copy">
+            <span class="site-name">Intercom</span>
+            <span class="site-desc">客户消息传递。友好的蓝色调色板，对话式 UI 模式</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/linear.app/design-md" target="_blank" rel="noopener noreferrer" data-search="linear 面向工程师的项目管理。超极简，精确，紫色强调">
+          <span class="site-letter" aria-hidden="true">L</span>
+          <span class="site-copy">
+            <span class="site-name">Linear</span>
+            <span class="site-desc">面向工程师的项目管理。超极简，精确，紫色强调</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/loom/design-md" target="_blank" rel="noopener noreferrer" data-search="loom 异步视频消息。清脆白纸，自信钴蓝，枕状圆润表面">
+          <span class="site-letter" aria-hidden="true">L</span>
+          <span class="site-copy">
+            <span class="site-name">Loom</span>
+            <span class="site-desc">异步视频消息。清脆白纸，自信钴蓝，枕状圆润表面</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/mintlify/design-md" target="_blank" rel="noopener noreferrer" data-search="mintlify 文档平台。干净，绿色强调，阅读优化">
+          <span class="site-letter" aria-hidden="true">M</span>
+          <span class="site-copy">
+            <span class="site-name">Mintlify</span>
+            <span class="site-desc">文档平台。干净，绿色强调，阅读优化</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/monday/design-md" target="_blank" rel="noopener noreferrer" data-search="monday.com 工作 os。厚重 poppins 展示字体，电靛蓝 cta，多状态强调色板">
+          <span class="site-letter" aria-hidden="true">M</span>
+          <span class="site-copy">
+            <span class="site-name">monday.com</span>
+            <span class="site-desc">工作 OS。厚重 Poppins 展示字体，电靛蓝 CTA，多状态强调色板</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/notion/design-md" target="_blank" rel="noopener noreferrer" data-search="notion 一体化工作区。温暖的极简主义，衬线标题，柔和表面">
+          <span class="site-letter" aria-hidden="true">N</span>
+          <span class="site-copy">
+            <span class="site-name">Notion</span>
+            <span class="site-desc">一体化工作区。温暖的极简主义，衬线标题，柔和表面</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/resend/design-md" target="_blank" rel="noopener noreferrer" data-search="resend 面向开发者的邮件 api。极简深色主题，等宽字体强调">
+          <span class="site-letter" aria-hidden="true">R</span>
+          <span class="site-copy">
+            <span class="site-name">Resend</span>
+            <span class="site-desc">面向开发者的邮件 API。极简深色主题，等宽字体强调</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/sap/design-md" target="_blank" rel="noopener noreferrer" data-search="sap 企业业务软件。白色画布，扁平蓝色带，应用框架式 chrome">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">SAP</span>
+            <span class="site-desc">企业业务软件。白色画布，扁平蓝色带，应用框架式 chrome</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/slack/design-md" target="_blank" rel="noopener noreferrer" data-search="slack 工作场所消息平台。深茄紫主色，奶油薰衣草渐变，蓝色内联链接，胶囊 cta">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">Slack</span>
+            <span class="site-desc">工作场所消息平台。深茄紫主色，奶油薰衣草渐变，蓝色内联链接，胶囊 CTA</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/todoist/design-md" target="_blank" rel="noopener noreferrer" data-search="todoist 任务管理器。暖米白页面，graphik 标题，单一触感红色操作">
+          <span class="site-letter" aria-hidden="true">T</span>
+          <span class="site-copy">
+            <span class="site-name">Todoist</span>
+            <span class="site-desc">任务管理器。暖米白页面，Graphik 标题，单一触感红色操作</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/zapier/design-md" target="_blank" rel="noopener noreferrer" data-search="zapier 自动化平台。温暖的橙色，友好的插图驱动">
+          <span class="site-letter" aria-hidden="true">Z</span>
+          <span class="site-copy">
+            <span class="site-name">Zapier</span>
+            <span class="site-desc">自动化平台。温暖的橙色，友好的插图驱动</span>
+          </span>
+        </a>
+        </div>
+      </section>
+
+      <section class="category cat-design" data-category="design" aria-labelledby="cat-design-title">
+        <div class="category-header">
+          <span class="category-icon" aria-hidden="true">◎</span>
+          <h3 class="category-title" id="cat-design-title">设计与创意工具</h3>
+          <span class="category-count">8 个</span>
+        </div>
+        <div class="site-grid">
+        <a class="site-card" href="https://getdesign.md/airtable/design-md" target="_blank" rel="noopener noreferrer" data-search="airtable 电子表格-数据库混合体。多彩，友好，结构化数据美学">
+          <span class="site-letter" aria-hidden="true">A</span>
+          <span class="site-copy">
+            <span class="site-name">Airtable</span>
+            <span class="site-desc">电子表格-数据库混合体。多彩，友好，结构化数据美学</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/clay/design-md" target="_blank" rel="noopener noreferrer" data-search="clay 创意机构。有机形状，柔和渐变，艺术导向布局">
+          <span class="site-letter" aria-hidden="true">C</span>
+          <span class="site-copy">
+            <span class="site-name">Clay</span>
+            <span class="site-desc">创意机构。有机形状，柔和渐变，艺术导向布局</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/dribbble/design-md" target="_blank" rel="noopener noreferrer" data-search="dribbble 设计师展示与招聘。画廊优先的白色页面，mona sans，近黑胶囊，粉色强调">
+          <span class="site-letter" aria-hidden="true">D</span>
+          <span class="site-copy">
+            <span class="site-name">Dribbble</span>
+            <span class="site-desc">设计师展示与招聘。画廊优先的白色页面，Mona Sans，近黑胶囊，粉色强调</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/figma/design-md" target="_blank" rel="noopener noreferrer" data-search="figma 协作设计工具。充满活力的多色，有趣而专业">
+          <span class="site-letter" aria-hidden="true">F</span>
+          <span class="site-copy">
+            <span class="site-name">Figma</span>
+            <span class="site-desc">协作设计工具。充满活力的多色，有趣而专业</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/framer/design-md" target="_blank" rel="noopener noreferrer" data-search="framer 网站构建器。大胆的黑蓝，动效优先，设计前卫">
+          <span class="site-letter" aria-hidden="true">F</span>
+          <span class="site-copy">
+            <span class="site-name">Framer</span>
+            <span class="site-desc">网站构建器。大胆的黑蓝，动效优先，设计前卫</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/miro/design-md" target="_blank" rel="noopener noreferrer" data-search="miro 视觉协作。明亮的黄色强调，无限画布美学">
+          <span class="site-letter" aria-hidden="true">M</span>
+          <span class="site-copy">
+            <span class="site-name">Miro</span>
+            <span class="site-desc">视觉协作。明亮的黄色强调，无限画布美学</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/sketch/design-md" target="_blank" rel="noopener noreferrer" data-search="sketch mac 设计工具。不羁的衬线叠在 inter 上，柔和灰色画布，带粉彩光晕的光泽黑胶囊">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">Sketch</span>
+            <span class="site-desc">Mac 设计工具。不羁的衬线叠在 Inter 上，柔和灰色画布，带粉彩光晕的光泽黑胶囊</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/webflow/design-md" target="_blank" rel="noopener noreferrer" data-search="webflow 可视化网站构建器。蓝色强调，精致的营销网站美学">
+          <span class="site-letter" aria-hidden="true">W</span>
+          <span class="site-copy">
+            <span class="site-name">Webflow</span>
+            <span class="site-desc">可视化网站构建器。蓝色强调，精致的营销网站美学</span>
+          </span>
+        </a>
+        </div>
+      </section>
+
+      <section class="category cat-fintech" data-category="fintech" aria-labelledby="cat-fintech-title">
+        <div class="category-header">
+          <span class="category-icon" aria-hidden="true">◈</span>
+          <h3 class="category-title" id="cat-fintech-title">金融科技与加密货币</h3>
+          <span class="category-count">13 个</span>
+        </div>
+        <div class="site-grid">
+        <a class="site-card" href="https://getdesign.md/binance/design-md" target="_blank" rel="noopener noreferrer" data-search="binance 加密货币交易所。单色背景上的大胆币安黄，交易大厅般的紧迫感">
+          <span class="site-letter" aria-hidden="true">B</span>
+          <span class="site-copy">
+            <span class="site-name">Binance</span>
+            <span class="site-desc">加密货币交易所。单色背景上的大胆币安黄，交易大厅般的紧迫感</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/chase/design-md" target="_blank" rel="noopener noreferrer" data-search="chase 消费银行。饱和 chase 蓝，独立的开户绿，全站 open sans">
+          <span class="site-letter" aria-hidden="true">C</span>
+          <span class="site-copy">
+            <span class="site-name">Chase</span>
+            <span class="site-desc">消费银行。饱和 Chase 蓝，独立的开户绿，全站 Open Sans</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/coinbase/design-md" target="_blank" rel="noopener noreferrer" data-search="coinbase 加密货币交易所。干净的蓝色身份，以信任为中心，机构感">
+          <span class="site-letter" aria-hidden="true">C</span>
+          <span class="site-copy">
+            <span class="site-name">Coinbase</span>
+            <span class="site-desc">加密货币交易所。干净的蓝色身份，以信任为中心，机构感</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/kraken/design-md" target="_blank" rel="noopener noreferrer" data-search="kraken 加密货币交易平台。紫色强调深色 ui，数据密集的仪表板">
+          <span class="site-letter" aria-hidden="true">K</span>
+          <span class="site-copy">
+            <span class="site-name">Kraken</span>
+            <span class="site-desc">加密货币交易平台。紫色强调深色 UI，数据密集的仪表板</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/mastercard/design-md" target="_blank" rel="noopener noreferrer" data-search="mastercard 全球支付网络。暖奶油画布，轨道胶囊形状，编辑式温度">
+          <span class="site-letter" aria-hidden="true">M</span>
+          <span class="site-copy">
+            <span class="site-name">Mastercard</span>
+            <span class="site-desc">全球支付网络。暖奶油画布，轨道胶囊形状，编辑式温度</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/mercury/design-md" target="_blank" rel="noopener noreferrer" data-search="mercury 初创企业银行平台。墨紫夜色世界，靛蓝操作胶囊，轻盈定制无衬线">
+          <span class="site-letter" aria-hidden="true">M</span>
+          <span class="site-copy">
+            <span class="site-name">Mercury</span>
+            <span class="site-desc">初创企业银行平台。墨紫夜色世界，靛蓝操作胶囊，轻盈定制无衬线</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/nerdwallet/design-md" target="_blank" rel="noopener noreferrer" data-search="nerdwallet 个人理财比较平台。深云杉绿，薄荷水洗，近直角">
+          <span class="site-letter" aria-hidden="true">N</span>
+          <span class="site-copy">
+            <span class="site-name">NerdWallet</span>
+            <span class="site-desc">个人理财比较平台。深云杉绿，薄荷水洗，近直角</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/paypal/design-md" target="_blank" rel="noopener noreferrer" data-search="paypal 数字支付。单色优先，巨大 900 字重标题，全出血色彩时刻">
+          <span class="site-letter" aria-hidden="true">P</span>
+          <span class="site-copy">
+            <span class="site-name">PayPal</span>
+            <span class="site-desc">数字支付。单色优先，巨大 900 字重标题，全出血色彩时刻</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/ramp/design-md" target="_blank" rel="noopener noreferrer" data-search="ramp 支出管理。近单色白与石色，单一 grotesque 字体，酸性青柠主色">
+          <span class="site-letter" aria-hidden="true">R</span>
+          <span class="site-copy">
+            <span class="site-name">Ramp</span>
+            <span class="site-desc">支出管理。近单色白与石色，单一 grotesque 字体，酸性青柠主色</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/revolut/design-md" target="_blank" rel="noopener noreferrer" data-search="revolut 数字银行。流畅的深色界面，渐变卡片，金融科技精度">
+          <span class="site-letter" aria-hidden="true">R</span>
+          <span class="site-copy">
+            <span class="site-name">Revolut</span>
+            <span class="site-desc">数字银行。流畅的深色界面，渐变卡片，金融科技精度</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/squareup/design-md" target="_blank" rel="noopener noreferrer" data-search="square 商业平台。高对比展示衬线，几何无衬线，square 蓝胶囊 cta">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">Square</span>
+            <span class="site-desc">商业平台。高对比展示衬线，几何无衬线，Square 蓝胶囊 CTA</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/stripe/design-md" target="_blank" rel="noopener noreferrer" data-search="stripe 支付基础设施。标志性紫色渐变，weight-300 优雅">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">Stripe</span>
+            <span class="site-desc">支付基础设施。标志性紫色渐变，weight-300 优雅</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/wise/design-md" target="_blank" rel="noopener noreferrer" data-search="wise 国际汇款。明亮的绿色强调，友好而清晰">
+          <span class="site-letter" aria-hidden="true">W</span>
+          <span class="site-copy">
+            <span class="site-name">Wise</span>
+            <span class="site-desc">国际汇款。明亮的绿色强调，友好而清晰</span>
+          </span>
+        </a>
+        </div>
+      </section>
+
+      <section class="category cat-ecommerce" data-category="ecommerce" aria-labelledby="cat-ecommerce-title">
+        <div class="category-header">
+          <span class="category-icon" aria-hidden="true">▦</span>
+          <h3 class="category-title" id="cat-ecommerce-title">电商与零售</h3>
+          <span class="category-count">7 个</span>
+        </div>
+        <div class="site-grid">
+        <a class="site-card" href="https://getdesign.md/airbnb/design-md" target="_blank" rel="noopener noreferrer" data-search="airbnb 旅游市场。温暖的珊瑚强调色，摄影驱动，圆角 ui">
+          <span class="site-letter" aria-hidden="true">A</span>
+          <span class="site-copy">
+            <span class="site-name">Airbnb</span>
+            <span class="site-desc">旅游市场。温暖的珊瑚强调色，摄影驱动，圆角 UI</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/meta/design-md" target="_blank" rel="noopener noreferrer" data-search="meta 科技零售店。摄影优先，二元明暗表面，meta 蓝 cta">
+          <span class="site-letter" aria-hidden="true">M</span>
+          <span class="site-copy">
+            <span class="site-name">Meta</span>
+            <span class="site-desc">科技零售店。摄影优先，二元明暗表面，Meta 蓝 CTA</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/mydealz/design-md" target="_blank" rel="noopener noreferrer" data-search="mydealz 德国优惠社区。密集白卡信息流，冷热投票胶囊，品牌绿">
+          <span class="site-letter" aria-hidden="true">M</span>
+          <span class="site-copy">
+            <span class="site-name">mydealz</span>
+            <span class="site-desc">德国优惠社区。密集白卡信息流，冷热投票胶囊，品牌绿</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/nike/design-md" target="_blank" rel="noopener noreferrer" data-search="nike 运动零售。单色 ui，巨大大写 futura，全出血摄影">
+          <span class="site-letter" aria-hidden="true">N</span>
+          <span class="site-copy">
+            <span class="site-name">Nike</span>
+            <span class="site-desc">运动零售。单色 UI，巨大大写 Futura，全出血摄影</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/ysl/design-md" target="_blank" rel="noopener noreferrer" data-search="saint laurent 奢侈时尚品牌。严峻的黑白店面，小号大写 helvetica，直角">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">Saint Laurent</span>
+            <span class="site-desc">奢侈时尚品牌。严峻的黑白店面，小号大写 Helvetica，直角</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/shopify/design-md" target="_blank" rel="noopener noreferrer" data-search="shopify 电商平台。深色优先的电影感，霓虹绿强调，超轻展示字体">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">Shopify</span>
+            <span class="site-desc">电商平台。深色优先的电影感，霓虹绿强调，超轻展示字体</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/starbucks/design-md" target="_blank" rel="noopener noreferrer" data-search="starbucks 咖啡零售旗舰。四层大地绿系统，温暖奶油画布，专有 sodosans 字体">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">Starbucks</span>
+            <span class="site-desc">咖啡零售旗舰。四层大地绿系统，温暖奶油画布，专有 SoDoSans 字体</span>
+          </span>
+        </a>
+        </div>
+      </section>
+
+      <section class="category cat-media" data-category="media" aria-labelledby="cat-media-title">
+        <div class="category-header">
+          <span class="category-icon" aria-hidden="true">◉</span>
+          <h3 class="category-title" id="cat-media-title">媒体与消费科技</h3>
+          <span class="category-count">19 个</span>
+        </div>
+        <div class="site-grid">
+        <a class="site-card" href="https://getdesign.md/1win/design-md" target="_blank" rel="noopener noreferrer" data-search="1win 加密赌场与体育博彩。近黑画布，鲜绿操作色，密集游戏瓦片轨道">
+          <span class="site-letter" aria-hidden="true">1</span>
+          <span class="site-copy">
+            <span class="site-name">1win</span>
+            <span class="site-desc">加密赌场与体育博彩。近黑画布，鲜绿操作色，密集游戏瓦片轨道</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/aljazeera/design-md" target="_blank" rel="noopener noreferrer" data-search="al jazeera 全球新闻网络。扁平白纸，密集 roboto 标题，橙色签名与直播红">
+          <span class="site-letter" aria-hidden="true">A</span>
+          <span class="site-copy">
+            <span class="site-name">Al Jazeera</span>
+            <span class="site-desc">全球新闻网络。扁平白纸，密集 Roboto 标题，橙色签名与直播红</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/apple/design-md" target="_blank" rel="noopener noreferrer" data-search="apple 消费电子。高级留白，sf pro，电影感图像">
+          <span class="site-letter" aria-hidden="true">A</span>
+          <span class="site-copy">
+            <span class="site-name">Apple</span>
+            <span class="site-desc">消费电子。高级留白，SF Pro，电影感图像</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/dji/design-md" target="_blank" rel="noopener noreferrer" data-search="dji 无人机与相机厂商。影棚产品瓦片，工程蓝胶囊，紧凑 open sans">
+          <span class="site-letter" aria-hidden="true">D</span>
+          <span class="site-copy">
+            <span class="site-name">DJI</span>
+            <span class="site-desc">无人机与相机厂商。影棚产品瓦片，工程蓝胶囊，紧凑 Open Sans</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/ghost/design-md" target="_blank" rel="noopener noreferrer" data-search="ghost 开源出版。大胆 inter，白、石板与海军蓝色带，小号黑色 6px 按钮">
+          <span class="site-letter" aria-hidden="true">G</span>
+          <span class="site-copy">
+            <span class="site-name">Ghost</span>
+            <span class="site-desc">开源出版。大胆 Inter，白、石板与海军蓝色带，小号黑色 6px 按钮</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/hp/design-md" target="_blank" rel="noopener noreferrer" data-search="hp pc 与打印机厂商。纯白画布，hp electric blue 信号 cta，几何 forma djr micro，蓝色人字形装饰">
+          <span class="site-letter" aria-hidden="true">H</span>
+          <span class="site-copy">
+            <span class="site-name">HP</span>
+            <span class="site-desc">PC 与打印机厂商。纯白画布，HP Electric Blue 信号 CTA，几何 Forma DJR Micro，蓝色人字形装饰</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/ibm/design-md" target="_blank" rel="noopener noreferrer" data-search="ibm 企业技术。carbon 设计系统，结构化蓝色调色板">
+          <span class="site-letter" aria-hidden="true">I</span>
+          <span class="site-copy">
+            <span class="site-name">IBM</span>
+            <span class="site-desc">企业技术。Carbon 设计系统，结构化蓝色调色板</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/nvidia/design-md" target="_blank" rel="noopener noreferrer" data-search="nvidia gpu 计算。绿黑能量，技术力量美学">
+          <span class="site-letter" aria-hidden="true">N</span>
+          <span class="site-copy">
+            <span class="site-name">NVIDIA</span>
+            <span class="site-desc">GPU 计算。绿黑能量，技术力量美学</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/oura/design-md" target="_blank" rel="noopener noreferrer" data-search="oura 智能戒指健康品牌。暖纸奶油，编辑式衬线，大地色强调">
+          <span class="site-letter" aria-hidden="true">O</span>
+          <span class="site-copy">
+            <span class="site-name">Oura</span>
+            <span class="site-desc">智能戒指健康品牌。暖纸奶油，编辑式衬线，大地色强调</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/pinterest/design-md" target="_blank" rel="noopener noreferrer" data-search="pinterest 视觉发现平台。红色强调，砌体网格，图像优先">
+          <span class="site-letter" aria-hidden="true">P</span>
+          <span class="site-copy">
+            <span class="site-name">Pinterest</span>
+            <span class="site-desc">视觉发现平台。红色强调，砌体网格，图像优先</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/playstation/design-md" target="_blank" rel="noopener noreferrer" data-search="playstation 游戏主机零售。三层表面渠道布局，青色悬停缩放交互">
+          <span class="site-letter" aria-hidden="true">P</span>
+          <span class="site-copy">
+            <span class="site-name">PlayStation</span>
+            <span class="site-desc">游戏主机零售。三层表面渠道布局，青色悬停缩放交互</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/spacex/design-md" target="_blank" rel="noopener noreferrer" data-search="spacex 航天技术。鲜明的黑白，全出血图像，未来主义">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">SpaceX</span>
+            <span class="site-desc">航天技术。鲜明的黑白，全出血图像，未来主义</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/spotify/design-md" target="_blank" rel="noopener noreferrer" data-search="spotify 音乐流媒体。深色背景上的活力绿，大胆字体，专辑艺术驱动">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">Spotify</span>
+            <span class="site-desc">音乐流媒体。深色背景上的活力绿，大胆字体，专辑艺术驱动</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/suno/design-md" target="_blank" rel="noopener noreferrer" data-search="suno ai 音乐创作。近黑聆听室，象牙胶囊按钮，editorial new 衬线">
+          <span class="site-letter" aria-hidden="true">S</span>
+          <span class="site-copy">
+            <span class="site-name">Suno</span>
+            <span class="site-desc">AI 音乐创作。近黑聆听室，象牙胶囊按钮，Editorial New 衬线</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/theverge/design-md" target="_blank" rel="noopener noreferrer" data-search="the verge 科技编辑媒体。酸性薄荷与紫外强调，manuka 展示字体">
+          <span class="site-letter" aria-hidden="true">T</span>
+          <span class="site-copy">
+            <span class="site-name">The Verge</span>
+            <span class="site-desc">科技编辑媒体。酸性薄荷与紫外强调，Manuka 展示字体</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/threads/design-md" target="_blank" rel="noopener noreferrer" data-search="threads meta 的社交应用。单色内容优先外壳，黑色胶囊按钮，发丝帖子行">
+          <span class="site-letter" aria-hidden="true">T</span>
+          <span class="site-copy">
+            <span class="site-name">Threads</span>
+            <span class="site-desc">Meta 的社交应用。单色内容优先外壳，黑色胶囊按钮，发丝帖子行</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/uber/design-md" target="_blank" rel="noopener noreferrer" data-search="uber 移动出行平台。大胆的黑白，紧凑字体，城市能量">
+          <span class="site-letter" aria-hidden="true">U</span>
+          <span class="site-copy">
+            <span class="site-name">Uber</span>
+            <span class="site-desc">移动出行平台。大胆的黑白，紧凑字体，城市能量</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/vodafone/design-md" target="_blank" rel="noopener noreferrer" data-search="vodafone 全球电信品牌。纪念碑式大写展示，vodafone 红色章节带">
+          <span class="site-letter" aria-hidden="true">V</span>
+          <span class="site-copy">
+            <span class="site-name">Vodafone</span>
+            <span class="site-desc">全球电信品牌。纪念碑式大写展示，Vodafone 红色章节带</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/wired/design-md" target="_blank" rel="noopener noreferrer" data-search="wired 科技杂志。纸白大报密度，定制衬线，墨蓝链接">
+          <span class="site-letter" aria-hidden="true">W</span>
+          <span class="site-copy">
+            <span class="site-name">WIRED</span>
+            <span class="site-desc">科技杂志。纸白大报密度，定制衬线，墨蓝链接</span>
+          </span>
+        </a>
+        </div>
+      </section>
+
+      <section class="category cat-enterprise" data-category="enterprise" aria-labelledby="cat-enterprise-title">
+        <div class="category-header">
+          <span class="category-icon" aria-hidden="true">▣</span>
+          <h3 class="category-title" id="cat-enterprise-title">企业与咨询</h3>
+          <span class="category-count">3 个</span>
+        </div>
+        <div class="site-grid">
+        <a class="site-card" href="https://getdesign.md/deloitte/design-md" target="_blank" rel="noopener noreferrer" data-search="deloitte 全球咨询。炭灰导航，摄影主视觉遮罩，果断青绿强调">
+          <span class="site-letter" aria-hidden="true">D</span>
+          <span class="site-copy">
+            <span class="site-name">Deloitte</span>
+            <span class="site-desc">全球咨询。炭灰导航，摄影主视觉遮罩，果断青绿强调</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/mckinsey/design-md" target="_blank" rel="noopener noreferrer" data-search="mckinsey 管理咨询。轻盈超大标题，全出血摄影，零圆角">
+          <span class="site-letter" aria-hidden="true">M</span>
+          <span class="site-copy">
+            <span class="site-name">McKinsey</span>
+            <span class="site-desc">管理咨询。轻盈超大标题，全出血摄影，零圆角</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/palantir/design-md" target="_blank" rel="noopener noreferrer" data-search="palantir 数据与国防软件。鲜明深色工业系统，技术等宽细节">
+          <span class="site-letter" aria-hidden="true">P</span>
+          <span class="site-copy">
+            <span class="site-name">Palantir</span>
+            <span class="site-desc">数据与国防软件。鲜明深色工业系统，技术等宽细节</span>
+          </span>
+        </a>
+        </div>
+      </section>
+
+      <section class="category cat-auto" data-category="auto" aria-labelledby="cat-auto-title">
+        <div class="category-header">
+          <span class="category-icon" aria-hidden="true">◍</span>
+          <h3 class="category-title" id="cat-auto-title">汽车</h3>
+          <span class="category-count">7 个</span>
+        </div>
+        <div class="site-grid">
+        <a class="site-card" href="https://getdesign.md/bmw/design-md" target="_blank" rel="noopener noreferrer" data-search="bmw 豪华汽车。深色高级表面，精密的德国工程美学">
+          <span class="site-letter" aria-hidden="true">B</span>
+          <span class="site-copy">
+            <span class="site-name">BMW</span>
+            <span class="site-desc">豪华汽车。深色高级表面，精密的德国工程美学</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/bmw-m/design-md" target="_blank" rel="noopener noreferrer" data-search="bmw m 性能汽车。赛车运动启发的对比，m 色强调，精度驱动布局">
+          <span class="site-letter" aria-hidden="true">B</span>
+          <span class="site-copy">
+            <span class="site-name">BMW M</span>
+            <span class="site-desc">性能汽车。赛车运动启发的对比，M 色强调，精度驱动布局</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/bugatti/design-md" target="_blank" rel="noopener noreferrer" data-search="bugatti 豪华超跑。影院黑画布，单色极简，纪念碑式展示字体">
+          <span class="site-letter" aria-hidden="true">B</span>
+          <span class="site-copy">
+            <span class="site-name">Bugatti</span>
+            <span class="site-desc">豪华超跑。影院黑画布，单色极简，纪念碑式展示字体</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/ferrari/design-md" target="_blank" rel="noopener noreferrer" data-search="ferrari 豪华汽车。黑白明暗编辑风，极度克制的法拉利红">
+          <span class="site-letter" aria-hidden="true">F</span>
+          <span class="site-copy">
+            <span class="site-name">Ferrari</span>
+            <span class="site-desc">豪华汽车。黑白明暗编辑风，极度克制的法拉利红</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/lamborghini/design-md" target="_blank" rel="noopener noreferrer" data-search="lamborghini 豪华汽车。纯黑教堂，金色强调，lambotype 定制 neo-grotesk">
+          <span class="site-letter" aria-hidden="true">L</span>
+          <span class="site-copy">
+            <span class="site-name">Lamborghini</span>
+            <span class="site-desc">豪华汽车。纯黑教堂，金色强调，LamboType 定制 Neo-Grotesk</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/renault/design-md" target="_blank" rel="noopener noreferrer" data-search="renault 法国汽车。鲜艳极光渐变，nouvelr 专有字体，零圆角按钮">
+          <span class="site-letter" aria-hidden="true">R</span>
+          <span class="site-copy">
+            <span class="site-name">Renault</span>
+            <span class="site-desc">法国汽车。鲜艳极光渐变，NouvelR 专有字体，零圆角按钮</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/tesla/design-md" target="_blank" rel="noopener noreferrer" data-search="tesla 电动汽车。极致做减法，电影感全视口摄影，universal sans">
+          <span class="site-letter" aria-hidden="true">T</span>
+          <span class="site-copy">
+            <span class="site-name">Tesla</span>
+            <span class="site-desc">电动汽车。极致做减法，电影感全视口摄影，Universal Sans</span>
+          </span>
+        </a>
+        </div>
+      </section>
+
+      <section class="category cat-retro" data-category="retro" aria-labelledby="cat-retro-title">
+        <div class="category-header">
+          <span class="category-icon" aria-hidden="true">✦</span>
+          <h3 class="category-title" id="cat-retro-title">复古网络</h3>
+          <span class="category-count">2 个</span>
+        </div>
+        <div class="site-grid">
+        <a class="site-card" href="https://getdesign.md/dell-1996/design-md" target="_blank" rel="noopener noreferrer" data-search="dell (1996) 目录时代的企业网站。字面意义的黑色页面边框，扁平色块“缎带卡片”，times roman 正文上的粗壮 helvetica-black 标题，以及手工剪裁的 gif 贴纸（new! 爆炸贴、奖项徽章、斜面产品照片）">
+          <span class="site-letter" aria-hidden="true">D</span>
+          <span class="site-copy">
+            <span class="site-name">Dell (1996)</span>
+            <span class="site-desc">目录时代的企业网站。字面意义的黑色页面边框，扁平色块“缎带卡片”，Times Roman 正文上的粗壮 Helvetica-Black 标题，以及手工剪裁的 GIF 贴纸（NEW! 爆炸贴、奖项徽章、斜面产品照片）</span>
+          </span>
+        </a>
+        <a class="site-card" href="https://getdesign.md/nintendo-2001/design-md" target="_blank" rel="noopener noreferrer" data-search="nintendo.com (2001) y2k「主机铬」网络。拉丝长春花蓝斜面金属面板，半色调点状碳黑导航泛着琥珀光，电路板主视觉场上的描边 arial-black 盒装字标，还有像素马里奥欢迎气泡">
+          <span class="site-letter" aria-hidden="true">N</span>
+          <span class="site-copy">
+            <span class="site-name">Nintendo.com (2001)</span>
+            <span class="site-desc">Y2K「主机铬」网络。拉丝长春花蓝斜面金属面板，半色调点状碳黑导航泛着琥珀光，电路板主视觉场上的描边 Arial-Black 盒装字标，还有像素马里奥欢迎气泡</span>
+          </span>
+        </a>
+        </div>
+      </section>
+        <div class="empty-state" id="empty-state" hidden>
+          <strong>没有找到匹配的设计系统</strong>
+          <span>试试更短的关键词，或清除当前筛选。</span>
+          <div><button class="btn btn-secondary" id="empty-reset" type="button">清除筛选</button></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section how-to" id="how-to">
+    <div class="container">
+      <span class="section-label">◇ 快速开始</span>
+      <h2>如何使用</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-title">复制 DESIGN.md</div>
+          <div class="step-desc">将目标站点的 <code>DESIGN.md</code> 文件复制到你的项目根目录。</div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-title">告诉 AI Agent</div>
+          <div class="step-desc">在提示中告诉你的 AI 编码 Agent：「请根据 DESIGN.md 构建一个看起来像这样的页面」，即可获得与设计语言一致的 UI。</div>
+        </div>
+      </div>
+
+      <div class="request-cta">
+        <span class="icon" aria-hidden="true">✦</span>
+        <p>想请求为某个网站生成 DESIGN.md？</p>
+        <a href="https://github.com/VoltAgent/awesome-design-md/issues/new?template=design-md-request.yml" class="btn btn-primary" target="_blank" rel="noopener noreferrer">提交 Issue</a>
       </div>
     </div>
+  </section>
+</main>
 
-    <!-- 开发者工具与 IDE -->
-    <div class="category cat-dev">
-      <div class="category-header">
-        <div class="category-icon">⌘</div>
-        <div class="category-title">开发者工具与 IDE</div>
-        <div class="category-count">18 个</div>
-      </div>
-      <div class="site-grid">
-        <a href="https://getdesign.md/bitbucket/design-md" target="_blank" class="site-card">
-          <div class="site-letter">B</div>
-          <div class="site-info"><div class="site-name">Bitbucket</div><div class="site-desc">Git 代码托管。一种饱和的 Atlassian 蓝，Charlie Display 标题，胶囊 CTA，斜角色带</div></div>
-        </a>
-        <a href="https://getdesign.md/cursor/design-md" target="_blank" class="site-card">
-          <div class="site-letter">C</div>
-          <div class="site-info"><div class="site-name">Cursor</div><div class="site-desc">AI 优先的代码编辑器。流畅的深色界面，渐变强调色</div></div>
-        </a>
-        <a href="https://getdesign.md/expo/design-md" target="_blank" class="site-card">
-          <div class="site-letter">E</div>
-          <div class="site-info"><div class="site-name">Expo</div><div class="site-desc">React Native 平台。深色主题，紧凑字间距，以代码为中心</div></div>
-        </a>
-        <a href="https://getdesign.md/github/design-md" target="_blank" class="site-card">
-          <div class="site-letter">G</div>
-          <div class="site-info"><div class="site-name">GitHub</div><div class="site-desc">代码托管平台。方格纸网格框架，浅色与纯黑主题，Mona Sans 标题</div></div>
-        </a>
-        <a href="https://getdesign.md/gitlab/design-md" target="_blank" class="site-card">
-          <div class="site-letter">G</div>
-          <div class="site-info"><div class="site-name">GitLab</div><div class="site-desc">DevSecOps 平台。直角石墨与纸白色带，GitLab Sans，渐变强调</div></div>
-        </a>
-        <a href="https://getdesign.md/jenkins/design-md" target="_blank" class="site-card">
-          <div class="site-letter">J</div>
-          <div class="site-info"><div class="site-name">Jenkins</div><div class="site-desc">开源自动化服务器。文档优先的白色页面，炭灰顶栏，天青页脚</div></div>
-        </a>
-        <a href="https://getdesign.md/lovable/design-md" target="_blank" class="site-card">
-          <div class="site-letter">L</div>
-          <div class="site-info"><div class="site-name">Lovable</div><div class="site-desc">AI 全栈构建器。俏皮的渐变，友好的开发者美学</div></div>
-        </a>
-        <a href="https://getdesign.md/nuxt/design-md" target="_blank" class="site-card">
-          <div class="site-letter">N</div>
-          <div class="site-info"><div class="site-name">Nuxt</div><div class="site-desc">Vue 框架。深色原生中性色，Outfit 展示字体，单一薄荷绿强调</div></div>
-        </a>
-        <a href="https://getdesign.md/raycast/design-md" target="_blank" class="site-card">
-          <div class="site-letter">R</div>
-          <div class="site-info"><div class="site-name">Raycast</div><div class="site-desc">生产力启动器。流畅的深色 chrome，充满活力的渐变强调</div></div>
-        </a>
-        <a href="https://getdesign.md/replit/design-md" target="_blank" class="site-card">
-          <div class="site-letter">R</div>
-          <div class="site-info"><div class="site-name">Replit</div><div class="site-desc">AI 应用构建器与 IDE。温暖奶油画布，发光提示框，橙色操作，蜜桃便当格</div></div>
-        </a>
-        <a href="https://getdesign.md/retool/design-md" target="_blank" class="site-card">
-          <div class="site-letter">R</div>
-          <div class="site-info"><div class="site-name">Retool</div><div class="site-desc">内部工具构建器。暖炭灰与骨白，轻盈 Saans 标题，骨白胶囊按钮，发丝网格</div></div>
-        </a>
-        <a href="https://getdesign.md/storybook/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Storybook</div><div class="site-desc">UI 组件工作坊。午夜海军蓝首页配粉蓝光晕，明亮白色目录页</div></div>
-        </a>
-        <a href="https://getdesign.md/superhuman/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Superhuman</div><div class="site-desc">快速邮件客户端。高级深色 UI，键盘优先，紫色光晕</div></div>
-        </a>
-        <a href="https://getdesign.md/svelte/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Svelte</div><div class="site-desc">Web 框架。编辑式近白纸张，DM Serif Display 标题，手册般阅读页面</div></div>
-        </a>
-        <a href="https://getdesign.md/tailwindcss/design-md" target="_blank" class="site-card">
-          <div class="site-letter">T</div>
-          <div class="site-info"><div class="site-name">Tailwind CSS</div><div class="site-desc">实用优先的 CSS 框架。带淡淡横线的白色制图纸，巨大紧致 Inter 标题</div></div>
-        </a>
-        <a href="https://getdesign.md/vercel/design-md" target="_blank" class="site-card">
-          <div class="site-letter">V</div>
-          <div class="site-info"><div class="site-name">Vercel</div><div class="site-desc">前端部署平台。黑白精确，Geist 字体</div></div>
-        </a>
-        <a href="https://getdesign.md/vite/design-md" target="_blank" class="site-card">
-          <div class="site-letter">V</div>
-          <div class="site-info"><div class="site-name">Vite</div><div class="site-desc">前端构建工具。深色发丝线格，颗粒感电紫纹理</div></div>
-        </a>
-        <a href="https://getdesign.md/warp/design-md" target="_blank" class="site-card">
-          <div class="site-letter">W</div>
-          <div class="site-info"><div class="site-name">Warp</div><div class="site-desc">现代终端。深色 IDE 类界面，基于块的命令 UI</div></div>
-        </a>
-      </div>
-    </div>
-
-    <!-- 后端、数据库与 DevOps -->
-    <div class="category cat-infra">
-      <div class="category-header">
-        <div class="category-icon">⛁</div>
-        <div class="category-title">后端、数据库与 DevOps</div>
-        <div class="category-count">18 个</div>
-      </div>
-      <div class="site-grid">
-        <a href="https://getdesign.md/algolia/design-md" target="_blank" class="site-card">
-          <div class="site-letter">A</div>
-          <div class="site-info"><div class="site-name">Algolia</div><div class="site-desc">搜索与发现 API。午夜海军蓝色带，紧字距 Sora 标题，电蓝渐变 CTA</div></div>
-        </a>
-        <a href="https://getdesign.md/circleci/design-md" target="_blank" class="site-card">
-          <div class="site-letter">C</div>
-          <div class="site-info"><div class="site-name">CircleCI</div><div class="site-desc">CI/CD 平台。冷灰色带配深海军蓝面板，轻盈 Inter 标题</div></div>
-        </a>
-        <a href="https://getdesign.md/clickhouse/design-md" target="_blank" class="site-card">
-          <div class="site-letter">C</div>
-          <div class="site-info"><div class="site-name">ClickHouse</div><div class="site-desc">快速分析数据库。黄色强调，技术文档风格</div></div>
-        </a>
-        <a href="https://getdesign.md/composio/design-md" target="_blank" class="site-card">
-          <div class="site-letter">C</div>
-          <div class="site-info"><div class="site-name">Composio</div><div class="site-desc">工具集成平台。现代深色，带有彩色集成图标</div></div>
-        </a>
-        <a href="https://getdesign.md/databricks/design-md" target="_blank" class="site-card">
-          <div class="site-letter">D</div>
-          <div class="site-info"><div class="site-name">Databricks</div><div class="site-desc">数据与 AI 平台。白色与暖石色带，深海军蓝绿区块，DM Sans 与 DM Mono</div></div>
-        </a>
-        <a href="https://getdesign.md/docker/design-md" target="_blank" class="site-card">
-          <div class="site-letter">D</div>
-          <div class="site-info"><div class="site-name">Docker</div><div class="site-desc">容器平台。暖米白配近黑与电蓝色带，GT Planar 字体</div></div>
-        </a>
-        <a href="https://getdesign.md/hashicorp/design-md" target="_blank" class="site-card">
-          <div class="site-letter">H</div>
-          <div class="site-info"><div class="site-name">HashiCorp</div><div class="site-desc">基础设施自动化。企业级干净，黑白</div></div>
-        </a>
-        <a href="https://getdesign.md/mixpanel/design-md" target="_blank" class="site-card">
-          <div class="site-letter">M</div>
-          <div class="site-info"><div class="site-name">Mixpanel</div><div class="site-desc">产品分析。淡色发丝线页面，Garnett 字体，紫到珊瑚的棱镜光晕</div></div>
-        </a>
-        <a href="https://getdesign.md/mongodb/design-md" target="_blank" class="site-card">
-          <div class="site-letter">M</div>
-          <div class="site-info"><div class="site-name">MongoDB</div><div class="site-desc">文档数据库。绿叶品牌，开发者文档焦点</div></div>
-        </a>
-        <a href="https://getdesign.md/netlify/design-md" target="_blank" class="site-card">
-          <div class="site-letter">N</div>
-          <div class="site-info"><div class="site-name">Netlify</div><div class="site-desc">Web 部署平台。大型圆角白色舞台，紧致 Systemia 标题，电青胶囊</div></div>
-        </a>
-        <a href="https://getdesign.md/oracle/design-md" target="_blank" class="site-card">
-          <div class="site-letter">O</div>
-          <div class="site-info"><div class="site-name">Oracle</div><div class="site-desc">企业云与数据库软件。暖中性阶梯，仅炭灰操作，红色只留给字标</div></div>
-        </a>
-        <a href="https://getdesign.md/planetscale/design-md" target="_blank" class="site-card">
-          <div class="site-letter">P</div>
-          <div class="site-info"><div class="site-name">PlanetScale</div><div class="site-desc">无服务器数据库。纯文本手册外观，单一 16px 等宽字号，ASCII 图表</div></div>
-        </a>
-        <a href="https://getdesign.md/posthog/design-md" target="_blank" class="site-card">
-          <div class="site-letter">P</div>
-          <div class="site-info"><div class="site-name">PostHog</div><div class="site-desc">产品分析。俏皮的刺猬品牌，开发者友好的深色 UI</div></div>
-        </a>
-        <a href="https://getdesign.md/prisma/design-md" target="_blank" class="site-card">
-          <div class="site-letter">P</div>
-          <div class="site-info"><div class="site-name">Prisma</div><div class="site-desc">TypeScript ORM 与数据库。纸纹上的柔白卡片，近黑胶囊，Sora 展示字体</div></div>
-        </a>
-        <a href="https://getdesign.md/sanity/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Sanity</div><div class="site-desc">无头内容平台，深色优先的编辑式营销界面——112px 展示字，IBM Plex Mono 技术眉题，单一珊瑚红强调留给最高优先级 CTA</div></div>
-        </a>
-        <a href="https://getdesign.md/sentry/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Sentry</div><div class="site-desc">错误监控。深色仪表板，数据密集，粉紫色强调</div></div>
-        </a>
-        <a href="https://getdesign.md/snowflake/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Snowflake</div><div class="site-desc">数据云。白色与冷灰色带，一种天蓝操作色，厚重 Texta 展示字体</div></div>
-        </a>
-        <a href="https://getdesign.md/supabase/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Supabase</div><div class="site-desc">开源 Firebase 替代品。深祖母绿主题，代码优先</div></div>
-        </a>
-      </div>
-    </div>
-
-    <!-- 生产力与 SaaS -->
-    <div class="category cat-productivity">
-      <div class="category-header">
-        <div class="category-icon">▤</div>
-        <div class="category-title">生产力与 SaaS</div>
-        <div class="category-count">16 个</div>
-      </div>
-      <div class="site-grid">
-        <a href="https://getdesign.md/arc/design-md" target="_blank" class="site-card">
-          <div class="site-letter">A</div>
-          <div class="site-info"><div class="site-name">Arc</div><div class="site-desc">Web 浏览器。单页告别信，手写签名带，柔和 Exposure 衬线</div></div>
-        </a>
-        <a href="https://getdesign.md/basecamp/design-md" target="_blank" class="site-card">
-          <div class="site-letter">B</div>
-          <div class="site-info"><div class="site-name">Basecamp</div><div class="site-desc">项目管理。旋转粉彩画布上的文档式页面，黄色马克笔高亮</div></div>
-        </a>
-        <a href="https://getdesign.md/cal/design-md" target="_blank" class="site-card">
-          <div class="site-letter">C</div>
-          <div class="site-info"><div class="site-name">Cal.com</div><div class="site-desc">开源调度。干净的中性 UI，面向开发的简约性</div></div>
-        </a>
-        <a href="https://getdesign.md/gamma/design-md" target="_blank" class="site-card">
-          <div class="site-letter">G</div>
-          <div class="site-info"><div class="site-name">Gamma</div><div class="site-desc">AI 演示文稿。从星空海军蓝到明亮天空的渐变，圆润 ES Build 展示字体</div></div>
-        </a>
-        <a href="https://getdesign.md/gitbook/design-md" target="_blank" class="site-card">
-          <div class="site-letter">G</div>
-          <div class="site-info"><div class="site-name">GitBook</div><div class="site-desc">文档平台。纸白页面，温暖近黑胶囊，热橙标题高亮</div></div>
-        </a>
-        <a href="https://getdesign.md/intercom/design-md" target="_blank" class="site-card">
-          <div class="site-letter">I</div>
-          <div class="site-info"><div class="site-name">Intercom</div><div class="site-desc">客户消息传递。友好的蓝色调色板，对话式 UI 模式</div></div>
-        </a>
-        <a href="https://getdesign.md/linear.app/design-md" target="_blank" class="site-card">
-          <div class="site-letter">L</div>
-          <div class="site-info"><div class="site-name">Linear</div><div class="site-desc">面向工程师的项目管理。超极简，精确，紫色强调</div></div>
-        </a>
-        <a href="https://getdesign.md/loom/design-md" target="_blank" class="site-card">
-          <div class="site-letter">L</div>
-          <div class="site-info"><div class="site-name">Loom</div><div class="site-desc">异步视频消息。清脆白纸，自信钴蓝，枕状圆润表面</div></div>
-        </a>
-        <a href="https://getdesign.md/mintlify/design-md" target="_blank" class="site-card">
-          <div class="site-letter">M</div>
-          <div class="site-info"><div class="site-name">Mintlify</div><div class="site-desc">文档平台。干净，绿色强调，阅读优化</div></div>
-        </a>
-        <a href="https://getdesign.md/monday/design-md" target="_blank" class="site-card">
-          <div class="site-letter">M</div>
-          <div class="site-info"><div class="site-name">monday.com</div><div class="site-desc">工作 OS。厚重 Poppins 展示字体，电靛蓝 CTA，多状态强调色板</div></div>
-        </a>
-        <a href="https://getdesign.md/notion/design-md" target="_blank" class="site-card">
-          <div class="site-letter">N</div>
-          <div class="site-info"><div class="site-name">Notion</div><div class="site-desc">一体化工作区。温暖的极简主义，衬线标题，柔和表面</div></div>
-        </a>
-        <a href="https://getdesign.md/resend/design-md" target="_blank" class="site-card">
-          <div class="site-letter">R</div>
-          <div class="site-info"><div class="site-name">Resend</div><div class="site-desc">面向开发者的邮件 API。极简深色主题，等宽字体强调</div></div>
-        </a>
-        <a href="https://getdesign.md/sap/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">SAP</div><div class="site-desc">企业业务软件。白色画布，扁平蓝色带，应用框架式 chrome</div></div>
-        </a>
-        <a href="https://getdesign.md/slack/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Slack</div><div class="site-desc">工作场所消息平台。深茄紫主色，奶油薰衣草渐变，蓝色内联链接，胶囊 CTA</div></div>
-        </a>
-        <a href="https://getdesign.md/todoist/design-md" target="_blank" class="site-card">
-          <div class="site-letter">T</div>
-          <div class="site-info"><div class="site-name">Todoist</div><div class="site-desc">任务管理器。暖米白页面，Graphik 标题，单一触感红色操作</div></div>
-        </a>
-        <a href="https://getdesign.md/zapier/design-md" target="_blank" class="site-card">
-          <div class="site-letter">Z</div>
-          <div class="site-info"><div class="site-name">Zapier</div><div class="site-desc">自动化平台。温暖的橙色，友好的插图驱动</div></div>
-        </a>
-      </div>
-    </div>
-
-    <!-- 设计与创意工具 -->
-    <div class="category cat-design">
-      <div class="category-header">
-        <div class="category-icon">◎</div>
-        <div class="category-title">设计与创意工具</div>
-        <div class="category-count">8 个</div>
-      </div>
-      <div class="site-grid">
-        <a href="https://getdesign.md/airtable/design-md" target="_blank" class="site-card">
-          <div class="site-letter">A</div>
-          <div class="site-info"><div class="site-name">Airtable</div><div class="site-desc">电子表格-数据库混合体。多彩，友好，结构化数据美学</div></div>
-        </a>
-        <a href="https://getdesign.md/clay/design-md" target="_blank" class="site-card">
-          <div class="site-letter">C</div>
-          <div class="site-info"><div class="site-name">Clay</div><div class="site-desc">创意机构。有机形状，柔和渐变，艺术导向布局</div></div>
-        </a>
-        <a href="https://getdesign.md/dribbble/design-md" target="_blank" class="site-card">
-          <div class="site-letter">D</div>
-          <div class="site-info"><div class="site-name">Dribbble</div><div class="site-desc">设计师展示与招聘。画廊优先的白色页面，Mona Sans，近黑胶囊，粉色强调</div></div>
-        </a>
-        <a href="https://getdesign.md/figma/design-md" target="_blank" class="site-card">
-          <div class="site-letter">F</div>
-          <div class="site-info"><div class="site-name">Figma</div><div class="site-desc">协作设计工具。充满活力的多色，有趣而专业</div></div>
-        </a>
-        <a href="https://getdesign.md/framer/design-md" target="_blank" class="site-card">
-          <div class="site-letter">F</div>
-          <div class="site-info"><div class="site-name">Framer</div><div class="site-desc">网站构建器。大胆的黑蓝，动效优先，设计前卫</div></div>
-        </a>
-        <a href="https://getdesign.md/miro/design-md" target="_blank" class="site-card">
-          <div class="site-letter">M</div>
-          <div class="site-info"><div class="site-name">Miro</div><div class="site-desc">视觉协作。明亮的黄色强调，无限画布美学</div></div>
-        </a>
-        <a href="https://getdesign.md/sketch/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Sketch</div><div class="site-desc">Mac 设计工具。不羁的衬线叠在 Inter 上，柔和灰色画布，带粉彩光晕的光泽黑胶囊</div></div>
-        </a>
-        <a href="https://getdesign.md/webflow/design-md" target="_blank" class="site-card">
-          <div class="site-letter">W</div>
-          <div class="site-info"><div class="site-name">Webflow</div><div class="site-desc">可视化网站构建器。蓝色强调，精致的营销网站美学</div></div>
-        </a>
-      </div>
-    </div>
-
-    <!-- 金融科技与加密货币 -->
-    <div class="category cat-fintech">
-      <div class="category-header">
-        <div class="category-icon">◈</div>
-        <div class="category-title">金融科技与加密货币</div>
-        <div class="category-count">13 个</div>
-      </div>
-      <div class="site-grid">
-        <a href="https://getdesign.md/binance/design-md" target="_blank" class="site-card">
-          <div class="site-letter">B</div>
-          <div class="site-info"><div class="site-name">Binance</div><div class="site-desc">加密货币交易所。单色背景上的大胆币安黄，交易大厅般的紧迫感</div></div>
-        </a>
-        <a href="https://getdesign.md/chase/design-md" target="_blank" class="site-card">
-          <div class="site-letter">C</div>
-          <div class="site-info"><div class="site-name">Chase</div><div class="site-desc">消费银行。饱和 Chase 蓝，独立的开户绿，全站 Open Sans</div></div>
-        </a>
-        <a href="https://getdesign.md/coinbase/design-md" target="_blank" class="site-card">
-          <div class="site-letter">C</div>
-          <div class="site-info"><div class="site-name">Coinbase</div><div class="site-desc">加密货币交易所。干净的蓝色身份，以信任为中心，机构感</div></div>
-        </a>
-        <a href="https://getdesign.md/kraken/design-md" target="_blank" class="site-card">
-          <div class="site-letter">K</div>
-          <div class="site-info"><div class="site-name">Kraken</div><div class="site-desc">加密货币交易平台。紫色强调深色 UI，数据密集的仪表板</div></div>
-        </a>
-        <a href="https://getdesign.md/mastercard/design-md" target="_blank" class="site-card">
-          <div class="site-letter">M</div>
-          <div class="site-info"><div class="site-name">Mastercard</div><div class="site-desc">全球支付网络。暖奶油画布，轨道胶囊形状，编辑式温度</div></div>
-        </a>
-        <a href="https://getdesign.md/mercury/design-md" target="_blank" class="site-card">
-          <div class="site-letter">M</div>
-          <div class="site-info"><div class="site-name">Mercury</div><div class="site-desc">初创企业银行平台。墨紫夜色世界，靛蓝操作胶囊，轻盈定制无衬线</div></div>
-        </a>
-        <a href="https://getdesign.md/nerdwallet/design-md" target="_blank" class="site-card">
-          <div class="site-letter">N</div>
-          <div class="site-info"><div class="site-name">NerdWallet</div><div class="site-desc">个人理财比较平台。深云杉绿，薄荷水洗，近直角</div></div>
-        </a>
-        <a href="https://getdesign.md/paypal/design-md" target="_blank" class="site-card">
-          <div class="site-letter">P</div>
-          <div class="site-info"><div class="site-name">PayPal</div><div class="site-desc">数字支付。单色优先，巨大 900 字重标题，全出血色彩时刻</div></div>
-        </a>
-        <a href="https://getdesign.md/ramp/design-md" target="_blank" class="site-card">
-          <div class="site-letter">R</div>
-          <div class="site-info"><div class="site-name">Ramp</div><div class="site-desc">支出管理。近单色白与石色，单一 grotesque 字体，酸性青柠主色</div></div>
-        </a>
-        <a href="https://getdesign.md/revolut/design-md" target="_blank" class="site-card">
-          <div class="site-letter">R</div>
-          <div class="site-info"><div class="site-name">Revolut</div><div class="site-desc">数字银行。流畅的深色界面，渐变卡片，金融科技精度</div></div>
-        </a>
-        <a href="https://getdesign.md/squareup/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Square</div><div class="site-desc">商业平台。高对比展示衬线，几何无衬线，Square 蓝胶囊 CTA</div></div>
-        </a>
-        <a href="https://getdesign.md/stripe/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Stripe</div><div class="site-desc">支付基础设施。标志性紫色渐变，weight-300 优雅</div></div>
-        </a>
-        <a href="https://getdesign.md/wise/design-md" target="_blank" class="site-card">
-          <div class="site-letter">W</div>
-          <div class="site-info"><div class="site-name">Wise</div><div class="site-desc">国际汇款。明亮的绿色强调，友好而清晰</div></div>
-        </a>
-      </div>
-    </div>
-
-    <!-- 电商与零售 -->
-    <div class="category cat-ecommerce">
-      <div class="category-header">
-        <div class="category-icon">▦</div>
-        <div class="category-title">电商与零售</div>
-        <div class="category-count">7 个</div>
-      </div>
-      <div class="site-grid">
-        <a href="https://getdesign.md/airbnb/design-md" target="_blank" class="site-card">
-          <div class="site-letter">A</div>
-          <div class="site-info"><div class="site-name">Airbnb</div><div class="site-desc">旅游市场。温暖的珊瑚强调色，摄影驱动，圆角 UI</div></div>
-        </a>
-        <a href="https://getdesign.md/meta/design-md" target="_blank" class="site-card">
-          <div class="site-letter">M</div>
-          <div class="site-info"><div class="site-name">Meta</div><div class="site-desc">科技零售店。摄影优先，二元明暗表面，Meta 蓝 CTA</div></div>
-        </a>
-        <a href="https://getdesign.md/mydealz/design-md" target="_blank" class="site-card">
-          <div class="site-letter">M</div>
-          <div class="site-info"><div class="site-name">mydealz</div><div class="site-desc">德国优惠社区。密集白卡信息流，冷热投票胶囊，品牌绿</div></div>
-        </a>
-        <a href="https://getdesign.md/nike/design-md" target="_blank" class="site-card">
-          <div class="site-letter">N</div>
-          <div class="site-info"><div class="site-name">Nike</div><div class="site-desc">运动零售。单色 UI，巨大大写 Futura，全出血摄影</div></div>
-        </a>
-        <a href="https://getdesign.md/ysl/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Saint Laurent</div><div class="site-desc">奢侈时尚品牌。严峻的黑白店面，小号大写 Helvetica，直角</div></div>
-        </a>
-        <a href="https://getdesign.md/shopify/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Shopify</div><div class="site-desc">电商平台。深色优先的电影感，霓虹绿强调，超轻展示字体</div></div>
-        </a>
-        <a href="https://getdesign.md/starbucks/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Starbucks</div><div class="site-desc">咖啡零售旗舰。四层大地绿系统，温暖奶油画布，专有 SoDoSans 字体</div></div>
-        </a>
-      </div>
-    </div>
-
-    <!-- 媒体与消费科技 -->
-    <div class="category cat-media">
-      <div class="category-header">
-        <div class="category-icon">◉</div>
-        <div class="category-title">媒体与消费科技</div>
-        <div class="category-count">19 个</div>
-      </div>
-      <div class="site-grid">
-        <a href="https://getdesign.md/1win/design-md" target="_blank" class="site-card">
-          <div class="site-letter">1</div>
-          <div class="site-info"><div class="site-name">1win</div><div class="site-desc">加密赌场与体育博彩。近黑画布，鲜绿操作色，密集游戏瓦片轨道</div></div>
-        </a>
-        <a href="https://getdesign.md/aljazeera/design-md" target="_blank" class="site-card">
-          <div class="site-letter">A</div>
-          <div class="site-info"><div class="site-name">Al Jazeera</div><div class="site-desc">全球新闻网络。扁平白纸，密集 Roboto 标题，橙色签名与直播红</div></div>
-        </a>
-        <a href="https://getdesign.md/apple/design-md" target="_blank" class="site-card">
-          <div class="site-letter">A</div>
-          <div class="site-info"><div class="site-name">Apple</div><div class="site-desc">消费电子。高级留白，SF Pro，电影感图像</div></div>
-        </a>
-        <a href="https://getdesign.md/dji/design-md" target="_blank" class="site-card">
-          <div class="site-letter">D</div>
-          <div class="site-info"><div class="site-name">DJI</div><div class="site-desc">无人机与相机厂商。影棚产品瓦片，工程蓝胶囊，紧凑 Open Sans</div></div>
-        </a>
-        <a href="https://getdesign.md/ghost/design-md" target="_blank" class="site-card">
-          <div class="site-letter">G</div>
-          <div class="site-info"><div class="site-name">Ghost</div><div class="site-desc">开源出版。大胆 Inter，白、石板与海军蓝色带，小号黑色 6px 按钮</div></div>
-        </a>
-        <a href="https://getdesign.md/hp/design-md" target="_blank" class="site-card">
-          <div class="site-letter">H</div>
-          <div class="site-info"><div class="site-name">HP</div><div class="site-desc">PC 与打印机厂商。纯白画布，HP Electric Blue 信号 CTA，几何 Forma DJR Micro，蓝色人字形装饰</div></div>
-        </a>
-        <a href="https://getdesign.md/ibm/design-md" target="_blank" class="site-card">
-          <div class="site-letter">I</div>
-          <div class="site-info"><div class="site-name">IBM</div><div class="site-desc">企业技术。Carbon 设计系统，结构化蓝色调色板</div></div>
-        </a>
-        <a href="https://getdesign.md/nvidia/design-md" target="_blank" class="site-card">
-          <div class="site-letter">N</div>
-          <div class="site-info"><div class="site-name">NVIDIA</div><div class="site-desc">GPU 计算。绿黑能量，技术力量美学</div></div>
-        </a>
-        <a href="https://getdesign.md/oura/design-md" target="_blank" class="site-card">
-          <div class="site-letter">O</div>
-          <div class="site-info"><div class="site-name">Oura</div><div class="site-desc">智能戒指健康品牌。暖纸奶油，编辑式衬线，大地色强调</div></div>
-        </a>
-        <a href="https://getdesign.md/pinterest/design-md" target="_blank" class="site-card">
-          <div class="site-letter">P</div>
-          <div class="site-info"><div class="site-name">Pinterest</div><div class="site-desc">视觉发现平台。红色强调，砌体网格，图像优先</div></div>
-        </a>
-        <a href="https://getdesign.md/playstation/design-md" target="_blank" class="site-card">
-          <div class="site-letter">P</div>
-          <div class="site-info"><div class="site-name">PlayStation</div><div class="site-desc">游戏主机零售。三层表面渠道布局，青色悬停缩放交互</div></div>
-        </a>
-        <a href="https://getdesign.md/spacex/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">SpaceX</div><div class="site-desc">航天技术。鲜明的黑白，全出血图像，未来主义</div></div>
-        </a>
-        <a href="https://getdesign.md/spotify/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Spotify</div><div class="site-desc">音乐流媒体。深色背景上的活力绿，大胆字体，专辑艺术驱动</div></div>
-        </a>
-        <a href="https://getdesign.md/suno/design-md" target="_blank" class="site-card">
-          <div class="site-letter">S</div>
-          <div class="site-info"><div class="site-name">Suno</div><div class="site-desc">AI 音乐创作。近黑聆听室，象牙胶囊按钮，Editorial New 衬线</div></div>
-        </a>
-        <a href="https://getdesign.md/theverge/design-md" target="_blank" class="site-card">
-          <div class="site-letter">T</div>
-          <div class="site-info"><div class="site-name">The Verge</div><div class="site-desc">科技编辑媒体。酸性薄荷与紫外强调，Manuka 展示字体</div></div>
-        </a>
-        <a href="https://getdesign.md/threads/design-md" target="_blank" class="site-card">
-          <div class="site-letter">T</div>
-          <div class="site-info"><div class="site-name">Threads</div><div class="site-desc">Meta 的社交应用。单色内容优先外壳，黑色胶囊按钮，发丝帖子行</div></div>
-        </a>
-        <a href="https://getdesign.md/uber/design-md" target="_blank" class="site-card">
-          <div class="site-letter">U</div>
-          <div class="site-info"><div class="site-name">Uber</div><div class="site-desc">移动出行平台。大胆的黑白，紧凑字体，城市能量</div></div>
-        </a>
-        <a href="https://getdesign.md/vodafone/design-md" target="_blank" class="site-card">
-          <div class="site-letter">V</div>
-          <div class="site-info"><div class="site-name">Vodafone</div><div class="site-desc">全球电信品牌。纪念碑式大写展示，Vodafone 红色章节带</div></div>
-        </a>
-        <a href="https://getdesign.md/wired/design-md" target="_blank" class="site-card">
-          <div class="site-letter">W</div>
-          <div class="site-info"><div class="site-name">WIRED</div><div class="site-desc">科技杂志。纸白大报密度，定制衬线，墨蓝链接</div></div>
-        </a>
-      </div>
-    </div>
-
-    <!-- 企业与咨询 -->
-    <div class="category cat-enterprise">
-      <div class="category-header">
-        <div class="category-icon">▣</div>
-        <div class="category-title">企业与咨询</div>
-        <div class="category-count">3 个</div>
-      </div>
-      <div class="site-grid">
-        <a href="https://getdesign.md/deloitte/design-md" target="_blank" class="site-card">
-          <div class="site-letter">D</div>
-          <div class="site-info"><div class="site-name">Deloitte</div><div class="site-desc">全球咨询。炭灰导航，摄影主视觉遮罩，果断青绿强调</div></div>
-        </a>
-        <a href="https://getdesign.md/mckinsey/design-md" target="_blank" class="site-card">
-          <div class="site-letter">M</div>
-          <div class="site-info"><div class="site-name">McKinsey</div><div class="site-desc">管理咨询。轻盈超大标题，全出血摄影，零圆角</div></div>
-        </a>
-        <a href="https://getdesign.md/palantir/design-md" target="_blank" class="site-card">
-          <div class="site-letter">P</div>
-          <div class="site-info"><div class="site-name">Palantir</div><div class="site-desc">数据与国防软件。鲜明深色工业系统，技术等宽细节</div></div>
-        </a>
-      </div>
-    </div>
-
-    <!-- 汽车 -->
-    <div class="category cat-auto">
-      <div class="category-header">
-        <div class="category-icon">◍</div>
-        <div class="category-title">汽车</div>
-        <div class="category-count">7 个</div>
-      </div>
-      <div class="site-grid">
-        <a href="https://getdesign.md/bmw/design-md" target="_blank" class="site-card">
-          <div class="site-letter">B</div>
-          <div class="site-info"><div class="site-name">BMW</div><div class="site-desc">豪华汽车。深色高级表面，精密的德国工程美学</div></div>
-        </a>
-        <a href="https://getdesign.md/bmw-m/design-md" target="_blank" class="site-card">
-          <div class="site-letter">B</div>
-          <div class="site-info"><div class="site-name">BMW M</div><div class="site-desc">性能汽车。赛车运动启发的对比，M 色强调，精度驱动布局</div></div>
-        </a>
-        <a href="https://getdesign.md/bugatti/design-md" target="_blank" class="site-card">
-          <div class="site-letter">B</div>
-          <div class="site-info"><div class="site-name">Bugatti</div><div class="site-desc">豪华超跑。影院黑画布，单色极简，纪念碑式展示字体</div></div>
-        </a>
-        <a href="https://getdesign.md/ferrari/design-md" target="_blank" class="site-card">
-          <div class="site-letter">F</div>
-          <div class="site-info"><div class="site-name">Ferrari</div><div class="site-desc">豪华汽车。黑白明暗编辑风，极度克制的法拉利红</div></div>
-        </a>
-        <a href="https://getdesign.md/lamborghini/design-md" target="_blank" class="site-card">
-          <div class="site-letter">L</div>
-          <div class="site-info"><div class="site-name">Lamborghini</div><div class="site-desc">豪华汽车。纯黑教堂，金色强调，LamboType 定制 Neo-Grotesk</div></div>
-        </a>
-        <a href="https://getdesign.md/renault/design-md" target="_blank" class="site-card">
-          <div class="site-letter">R</div>
-          <div class="site-info"><div class="site-name">Renault</div><div class="site-desc">法国汽车。鲜艳极光渐变，NouvelR 专有字体，零圆角按钮</div></div>
-        </a>
-        <a href="https://getdesign.md/tesla/design-md" target="_blank" class="site-card">
-          <div class="site-letter">T</div>
-          <div class="site-info"><div class="site-name">Tesla</div><div class="site-desc">电动汽车。极致做减法，电影感全视口摄影，Universal Sans</div></div>
-        </a>
-      </div>
-    </div>
-
-    <!-- 复古网络 -->
-    <div class="category cat-retro">
-      <div class="category-header">
-        <div class="category-icon">✦</div>
-        <div class="category-title">复古网络</div>
-        <div class="category-count">2 个</div>
-      </div>
-      <div class="site-grid">
-        <a href="https://getdesign.md/dell-1996/design-md" target="_blank" class="site-card">
-          <div class="site-letter">D</div>
-          <div class="site-info"><div class="site-name">Dell (1996)</div><div class="site-desc">目录时代的企业网站。字面意义的黑色页面边框，扁平色块“缎带卡片”，Times Roman 正文上的粗壮 Helvetica-Black 标题，以及手工剪裁的 GIF 贴纸（NEW! 爆炸贴、奖项徽章、斜面产品照片）</div></div>
-        </a>
-        <a href="https://getdesign.md/nintendo-2001/design-md" target="_blank" class="site-card">
-          <div class="site-letter">N</div>
-          <div class="site-info"><div class="site-name">Nintendo.com (2001)</div><div class="site-desc">Y2K「主机铬」网络。拉丝长春花蓝斜面金属面板，半色调点状碳黑导航泛着琥珀光，电路板主视觉场上的描边 Arial-Black 盒装字标，还有像素马里奥欢迎气泡</div></div>
-        </a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- HOW TO -->
-<section class="how-to" id="how-to">
-  <div class="container">
-    <span class="section-label">◇ 快速开始</span>
-    <h2>如何使用</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">01</div>
-        <div class="step-title">复制 DESIGN.md</div>
-        <div class="step-desc">将目标站点的 <code>DESIGN.md</code> 文件复制到你的项目根目录。</div>
-      </div>
-      <div class="step">
-        <div class="step-num">02</div>
-        <div class="step-title">告诉 AI Agent</div>
-        <div class="step-desc">在提示中告诉你的 AI 编码 Agent：「请根据 DESIGN.md 构建一个看起来像这样的页面」，即可获得与设计语言一致的 UI。</div>
-      </div>
-    </div>
-
-    <div style="margin-top:2.5rem;padding:1.5rem 2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
-      <span style="color:var(--accent);font-size:1.2rem">✦</span>
-      <span style="color:var(--text-dim);font-size:0.9rem">想请求为某个网站生成 DESIGN.md？</span>
-      <a href="https://github.com/VoltAgent/awesome-design-md/issues/new?template=design-md-request.yml" target="_blank" class="btn-primary" style="margin-left:auto;padding:0.6rem 1.2rem;font-size:0.85rem">
-        提交 Issue
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
 <footer>
   <div class="container">
     <div class="footer-inner">
-      <div class="footer-brand">Awesome DESIGN.md © 2025</div>
+      <div class="footer-brand">Awesome DESIGN.md © 2025<span>内容来自 VoltAgent/awesome-design-md</span></div>
       <div class="footer-links">
-        <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank">GitHub</a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/blob/main/CONTRIBUTING.md" target="_blank">贡献指南</a>
-        <a href="https://github.com/VoltAgent/awesome-design-md/blob/main/LICENSE" target="_blank">MIT 许可证</a>
-        <a href="https://s.voltagent.dev/discord" target="_blank">Discord</a>
+        <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/VoltAgent/awesome-design-md/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">贡献指南</a>
+        <a href="https://github.com/VoltAgent/awesome-design-md/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可证</a>
+        <a href="https://s.voltagent.dev/discord" target="_blank" rel="noopener noreferrer">Discord</a>
       </div>
     </div>
   </div>
 </footer>
 
+<script>
+  (function () {
+    var root = document.documentElement;
+    var meta = document.getElementById('theme-color');
+    var toggle = document.getElementById('theme-toggle');
+    var search = document.getElementById('search');
+    var clearBtn = document.getElementById('search-clear');
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+    var cats = Array.prototype.slice.call(document.querySelectorAll('.category'));
+    var status = document.getElementById('result-status');
+    var empty = document.getElementById('empty-state');
+    var active = 'all';
+
+    function syncTheme() {
+      var light = root.dataset.theme === 'light';
+      toggle.setAttribute('aria-pressed', light ? 'true' : 'false');
+      toggle.setAttribute('aria-label', light ? '切换到深色主题' : '切换到浅色主题');
+      toggle.setAttribute('title', light ? '切换到深色主题' : '切换到浅色主题');
+      meta.setAttribute('content', light ? '#f6f5f1' : '#0b0b0e');
+    }
+
+    toggle.addEventListener('click', function () {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (error) {}
+      syncTheme();
+    });
+
+    function apply() {
+      var q = search.value.trim().toLowerCase();
+      var visible = 0;
+      cats.forEach(function (cat) {
+        var inCategory = active === 'all' || cat.dataset.category === active;
+        var categoryVisible = 0;
+        Array.prototype.forEach.call(cat.querySelectorAll('.site-card'), function (card) {
+          var show = inCategory && (!q || card.dataset.search.indexOf(q) !== -1);
+          card.hidden = !show;
+          if (show) categoryVisible++;
+        });
+        cat.hidden = categoryVisible === 0;
+        visible += categoryVisible;
+      });
+      empty.hidden = visible !== 0;
+      clearBtn.hidden = search.value === '';
+      if (visible === 0) {
+        status.textContent = '没有匹配的设计系统';
+      } else if (q || active !== 'all') {
+        status.textContent = '找到 ' + visible + ' 个设计系统';
+      } else {
+        status.textContent = '显示全部 ' + visible + ' 个设计系统';
+      }
+      var url = new URL(location.href);
+      if (search.value.trim()) url.searchParams.set('q', search.value.trim());
+      else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    }
+
+    function setActive(value) {
+      active = value;
+      chips.forEach(function (chip) {
+        var on = chip.dataset.filter === value;
+        chip.classList.toggle('is-active', on);
+        chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      apply();
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () { setActive(chip.dataset.filter); });
+    });
+    search.addEventListener('input', apply);
+    search.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        search.value = '';
+        apply();
+      }
+    });
+    clearBtn.addEventListener('click', function () {
+      search.value = '';
+      apply();
+      search.focus();
+    });
+    document.getElementById('empty-reset').addEventListener('click', function () {
+      search.value = '';
+      setActive('all');
+      search.focus();
+    });
+    document.addEventListener('keydown', function (event) {
+      var tag = document.activeElement && document.activeElement.tagName;
+      if (event.key === '/' && document.activeElement !== search && !/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) {
+        event.preventDefault();
+        search.focus();
+      }
+    });
+
+    var initialQuery = new URLSearchParams(location.search).get('q');
+    if (initialQuery) search.value = initialQuery;
+    apply();
+    syncTheme();
+
+    var menu = document.querySelector('.mobile-menu');
+    if (menu) {
+      menu.addEventListener('click', function (event) {
+        if (event.target.closest('a')) menu.removeAttribute('open');
+      });
+      document.addEventListener('click', function (event) {
+        if (menu.open && !menu.contains(event.target)) menu.removeAttribute('open');
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && menu.open) menu.removeAttribute('open');
+      });
+    }
+  })();
+</script>
 </body>
 </html>
