@@ -711,15 +711,38 @@ td code, code {
       color-mix(in srgb, var(--cat) 6%, var(--bg)));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cat) 34%, transparent);
 }
-.site-letter-mark {
+.icon-fallback {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   color: var(--cat);
-  fill: currentColor;
-  font-family: var(--font-display);
+  opacity: 0.55;
   transition: opacity 0.18s ease;
+}
+.icon-fallback path { fill: currentColor; }
+.site-icon.is-loaded .icon-fallback { opacity: 0; }
+.brand-mark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.site-icon.brand-binance {
+  background: radial-gradient(circle at 50% 38%, rgba(243, 186, 47, 0.16), transparent 66%), #1e2026;
+  box-shadow: inset 0 0 0 1px rgba(243, 186, 47, 0.3);
+}
+.site-icon.brand-v0 {
+  background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.08), transparent 62%), #09090c;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.site-icon.brand-bugatti {
+  background: radial-gradient(circle at 50% 34%, rgba(200, 16, 46, 0.2), transparent 68%), #0e1016;
+  box-shadow: inset 0 0 0 1px rgba(200, 16, 46, 0.34);
+}
+.site-icon.brand-vodafone {
+  background: #e60000;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
 }
 .site-icon.has-icon {
   background: var(--icon-bg);
@@ -729,7 +752,6 @@ td code, code {
   background: var(--icon-bg-dark);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
-.site-icon.is-loaded .site-letter-mark { opacity: 0; }
 .site-favicon {
   position: absolute;
   inset: 4px;
@@ -1081,7 +1103,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         <div class="site-grid">
         <a class="site-card" href="https://getdesign.md/anthropic/design-md" target="_blank" rel="noopener noreferrer" data-search="anthropic ai 安全实验室。温暖的象牙纸色，无衬线引导句衔接衬线正文，燕麦色胶囊按钮">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">A</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/anthropic.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1091,7 +1113,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/character/design-md" target="_blank" rel="noopener noreferrer" data-search="character.ai ai 伴侣聊天。安静的锌灰外壳，单一近黑胶囊 cta，悬浮注册卡片">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">C</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/character.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1101,7 +1123,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/claude/design-md" target="_blank" rel="noopener noreferrer" data-search="claude anthropic 的 ai 助手。温暖的赤陶强调色，干净的编辑布局">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">C</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/claude.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1111,7 +1133,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/cohere/design-md" target="_blank" rel="noopener noreferrer" data-search="cohere 企业级 ai 平台。充满活力的渐变，数据丰富的仪表板美学">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">C</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/cohere.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1121,7 +1143,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/deepseek/design-md" target="_blank" rel="noopener noreferrer" data-search="deepseek 开放权重 llm 实验室。淡蓝天空下的玻璃提示框，纤细 montserrat 标题">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">D</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/deepseek.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1131,7 +1153,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/elevenlabs/design-md" target="_blank" rel="noopener noreferrer" data-search="elevenlabs ai 语音平台。深色电影感 ui，音频波形美学">
           <span class="site-icon has-icon is-dark">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">E</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/elevenlabs.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1141,7 +1163,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/gemini/design-md" target="_blank" rel="noopener noreferrer" data-search="gemini google 的 ai 助手。温暖米白聊天外壳，悬浮提示胶囊，柔和天蓝光晕">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">G</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/gemini.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1151,7 +1173,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/huggingface/design-md" target="_blank" rel="noopener noreferrer" data-search="hugging face ai 模型中心。开发者密集的白色枢纽，黑色胶囊按钮，ibm plex mono 仓库名">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">H</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/huggingface.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1161,7 +1183,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/jobright/design-md" target="_blank" rel="noopener noreferrer" data-search="jobright ai 求职平台。春薄荷绿，黑色胶囊按钮，紧凑 titillium 标题">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">J</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/jobright.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1171,7 +1193,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/langchain/design-md" target="_blank" rel="noopener noreferrer" data-search="langchain agent 工程平台。近黑画布点缀冰蓝光，超轻标题，等宽 ui 语调">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">L</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/langchain.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1181,7 +1203,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/midjourney/design-md" target="_blank" rel="noopener noreferrer" data-search="midjourney ai 图像生成。午夜靛蓝落地页配 jetbrains mono，玻璃胶囊按钮，近白应用外壳">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">M</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/midjourney.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1191,7 +1213,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/minimax/design-md" target="_blank" rel="noopener noreferrer" data-search="minimax ai 模型提供商。大胆的深色界面，霓虹强调">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">M</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/minimax.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1201,7 +1223,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/mistral.ai/design-md" target="_blank" rel="noopener noreferrer" data-search="mistral ai 开放权重 llm 提供商。法式工程极简主义，紫色调">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">M</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/mistral.ai.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1211,7 +1233,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/ollama/design-md" target="_blank" rel="noopener noreferrer" data-search="ollama 本地运行 llm。终端优先，单色简约">
           <span class="site-icon has-icon is-dark">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">O</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/ollama.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1221,7 +1243,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/openai/design-md" target="_blank" rel="noopener noreferrer" data-search="openai ai 研究与产品。编辑式近单色舞台，纸白上的黑墨，全出血图像">
           <span class="site-icon has-icon is-dark">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">O</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/openai.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1231,7 +1253,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/opencode.ai/design-md" target="_blank" rel="noopener noreferrer" data-search="opencode ai ai 编码平台。开发者中心的深色主题">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">O</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/opencode.ai.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1241,7 +1263,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/perplexity/design-md" target="_blank" rel="noopener noreferrer" data-search="perplexity ai 答案引擎。近白应用外壳，青墨蓝替代黑色，半透明同色填充">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">P</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/perplexity.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1251,7 +1273,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/replicate/design-md" target="_blank" rel="noopener noreferrer" data-search="replicate 通过 api 运行 ml 模型。干净白色画布，代码优先">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">R</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/replicate.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1261,7 +1283,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/runwayml/design-md" target="_blank" rel="noopener noreferrer" data-search="runway ai 创意工具平台，编辑式电影节美学——电影感深色主视觉，纸白阅读带，单一专有无衬线字体，纯黑胶囊 cta">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">R</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/runwayml.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1271,7 +1293,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/together.ai/design-md" target="_blank" rel="noopener noreferrer" data-search="together ai 开源 ai 基础设施。技术性，蓝图式设计">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">T</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/together.ai.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1280,8 +1302,8 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
           </span>
         </a>
         <a class="site-card" href="https://getdesign.md/v0/design-md" target="_blank" rel="noopener noreferrer" data-search="v0 ai 应用构建器。近单色米白画布，单一提示框，紧字距 geist 标题">
-          <span class="site-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">V</text></svg>
+          <span class="site-icon brand brand-v0">
+            <svg class="brand-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 13L13.5 25.6L18.6 13"/><circle cx="26.6" cy="19.2" r="6"/><path d="M22.9 24.9L30.3 13.5"/></g></svg>
           </span>
           <span class="site-copy">
             <span class="site-name">v0</span>
@@ -1290,7 +1312,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/voltagent/design-md" target="_blank" rel="noopener noreferrer" data-search="voltagent ai agent 框架。虚空黑画布，祖母绿强调，终端原生">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">V</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/voltagent.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1300,7 +1322,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/x.ai/design-md" target="_blank" rel="noopener noreferrer" data-search="xai elon musk 的 ai 实验室。鲜明单色，未来主义极简主义">
           <span class="site-icon has-icon is-dark">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">X</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/x.ai.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1320,7 +1342,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         <div class="site-grid">
         <a class="site-card" href="https://getdesign.md/bitbucket/design-md" target="_blank" rel="noopener noreferrer" data-search="bitbucket git 代码托管。一种饱和的 atlassian 蓝，charlie display 标题，胶囊 cta，斜角色带">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">B</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/bitbucket.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1330,7 +1352,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/cursor/design-md" target="_blank" rel="noopener noreferrer" data-search="cursor ai 优先的代码编辑器。流畅的深色界面，渐变强调色">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">C</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/cursor.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1340,7 +1362,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/expo/design-md" target="_blank" rel="noopener noreferrer" data-search="expo react native 平台。深色主题，紧凑字间距，以代码为中心">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">E</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/expo.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1350,7 +1372,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/github/design-md" target="_blank" rel="noopener noreferrer" data-search="github 代码托管平台。方格纸网格框架，浅色与纯黑主题，mona sans 标题">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">G</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/github.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1360,7 +1382,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/gitlab/design-md" target="_blank" rel="noopener noreferrer" data-search="gitlab devsecops 平台。直角石墨与纸白色带，gitlab sans，渐变强调">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">G</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/gitlab.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1370,7 +1392,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/jenkins/design-md" target="_blank" rel="noopener noreferrer" data-search="jenkins 开源自动化服务器。文档优先的白色页面，炭灰顶栏，天青页脚">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">J</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/jenkins.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1380,7 +1402,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/lovable/design-md" target="_blank" rel="noopener noreferrer" data-search="lovable ai 全栈构建器。俏皮的渐变，友好的开发者美学">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">L</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/lovable.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1390,7 +1412,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/nuxt/design-md" target="_blank" rel="noopener noreferrer" data-search="nuxt vue 框架。深色原生中性色，outfit 展示字体，单一薄荷绿强调">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">N</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/nuxt.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1400,7 +1422,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/raycast/design-md" target="_blank" rel="noopener noreferrer" data-search="raycast 生产力启动器。流畅的深色 chrome，充满活力的渐变强调">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">R</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/raycast.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1410,7 +1432,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/replit/design-md" target="_blank" rel="noopener noreferrer" data-search="replit ai 应用构建器与 ide。温暖奶油画布，发光提示框，橙色操作，蜜桃便当格">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">R</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/replit.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1420,7 +1442,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/retool/design-md" target="_blank" rel="noopener noreferrer" data-search="retool 内部工具构建器。暖炭灰与骨白，轻盈 saans 标题，骨白胶囊按钮，发丝网格">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">R</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/retool.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1430,7 +1452,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/storybook/design-md" target="_blank" rel="noopener noreferrer" data-search="storybook ui 组件工作坊。午夜海军蓝首页配粉蓝光晕，明亮白色目录页">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/storybook.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1440,7 +1462,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/superhuman/design-md" target="_blank" rel="noopener noreferrer" data-search="superhuman 快速邮件客户端。高级深色 ui，键盘优先，紫色光晕">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/superhuman.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1450,7 +1472,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/svelte/design-md" target="_blank" rel="noopener noreferrer" data-search="svelte web 框架。编辑式近白纸张，dm serif display 标题，手册般阅读页面">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/svelte.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1460,7 +1482,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/tailwindcss/design-md" target="_blank" rel="noopener noreferrer" data-search="tailwind css 实用优先的 css 框架。带淡淡横线的白色制图纸，巨大紧致 inter 标题">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">T</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/tailwindcss.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1470,7 +1492,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/vercel/design-md" target="_blank" rel="noopener noreferrer" data-search="vercel 前端部署平台。黑白精确，geist 字体">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">V</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/vercel.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1480,7 +1502,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/vite/design-md" target="_blank" rel="noopener noreferrer" data-search="vite 前端构建工具。深色发丝线格，颗粒感电紫纹理">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">V</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/vite.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1490,7 +1512,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/warp/design-md" target="_blank" rel="noopener noreferrer" data-search="warp 现代终端。深色 ide 类界面，基于块的命令 ui">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">W</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/warp.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1510,7 +1532,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         <div class="site-grid">
         <a class="site-card" href="https://getdesign.md/algolia/design-md" target="_blank" rel="noopener noreferrer" data-search="algolia 搜索与发现 api。午夜海军蓝色带，紧字距 sora 标题，电蓝渐变 cta">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">A</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/algolia.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1520,7 +1542,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/circleci/design-md" target="_blank" rel="noopener noreferrer" data-search="circleci ci/cd 平台。冷灰色带配深海军蓝面板，轻盈 inter 标题">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">C</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/circleci.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1530,7 +1552,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/clickhouse/design-md" target="_blank" rel="noopener noreferrer" data-search="clickhouse 快速分析数据库。黄色强调，技术文档风格">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">C</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/clickhouse.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1540,7 +1562,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/composio/design-md" target="_blank" rel="noopener noreferrer" data-search="composio 工具集成平台。现代深色，带有彩色集成图标">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">C</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/composio.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1550,7 +1572,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/databricks/design-md" target="_blank" rel="noopener noreferrer" data-search="databricks 数据与 ai 平台。白色与暖石色带，深海军蓝绿区块，dm sans 与 dm mono">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">D</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/databricks.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1560,7 +1582,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/docker/design-md" target="_blank" rel="noopener noreferrer" data-search="docker 容器平台。暖米白配近黑与电蓝色带，gt planar 字体">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">D</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/docker.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1570,7 +1592,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/hashicorp/design-md" target="_blank" rel="noopener noreferrer" data-search="hashicorp 基础设施自动化。企业级干净，黑白">
           <span class="site-icon has-icon is-dark">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">H</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/hashicorp.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1580,7 +1602,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/mixpanel/design-md" target="_blank" rel="noopener noreferrer" data-search="mixpanel 产品分析。淡色发丝线页面，garnett 字体，紫到珊瑚的棱镜光晕">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">M</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/mixpanel.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1590,7 +1612,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/mongodb/design-md" target="_blank" rel="noopener noreferrer" data-search="mongodb 文档数据库。绿叶品牌，开发者文档焦点">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">M</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/mongodb.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1600,7 +1622,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/netlify/design-md" target="_blank" rel="noopener noreferrer" data-search="netlify web 部署平台。大型圆角白色舞台，紧致 systemia 标题，电青胶囊">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">N</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/netlify.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1610,7 +1632,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/oracle/design-md" target="_blank" rel="noopener noreferrer" data-search="oracle 企业云与数据库软件。暖中性阶梯，仅炭灰操作，红色只留给字标">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">O</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/oracle.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1620,7 +1642,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/planetscale/design-md" target="_blank" rel="noopener noreferrer" data-search="planetscale 无服务器数据库。纯文本手册外观，单一 16px 等宽字号，ascii 图表">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">P</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/planetscale.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1630,7 +1652,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/posthog/design-md" target="_blank" rel="noopener noreferrer" data-search="posthog 产品分析。俏皮的刺猬品牌，开发者友好的深色 ui">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">P</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/posthog.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1640,7 +1662,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/prisma/design-md" target="_blank" rel="noopener noreferrer" data-search="prisma typescript orm 与数据库。纸纹上的柔白卡片，近黑胶囊，sora 展示字体">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">P</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/prisma.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1650,7 +1672,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/sanity/design-md" target="_blank" rel="noopener noreferrer" data-search="sanity 无头内容平台，深色优先的编辑式营销界面——112px 展示字，ibm plex mono 技术眉题，单一珊瑚红强调留给最高优先级 cta">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/sanity.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1660,7 +1682,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/sentry/design-md" target="_blank" rel="noopener noreferrer" data-search="sentry 错误监控。深色仪表板，数据密集，粉紫色强调">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/sentry.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1670,7 +1692,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/snowflake/design-md" target="_blank" rel="noopener noreferrer" data-search="snowflake 数据云。白色与冷灰色带，一种天蓝操作色，厚重 texta 展示字体">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/snowflake.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1680,7 +1702,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/supabase/design-md" target="_blank" rel="noopener noreferrer" data-search="supabase 开源 firebase 替代品。深祖母绿主题，代码优先">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/supabase.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1700,7 +1722,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         <div class="site-grid">
         <a class="site-card" href="https://getdesign.md/arc/design-md" target="_blank" rel="noopener noreferrer" data-search="arc web 浏览器。单页告别信，手写签名带，柔和 exposure 衬线">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">A</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/arc.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1710,7 +1732,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/basecamp/design-md" target="_blank" rel="noopener noreferrer" data-search="basecamp 项目管理。旋转粉彩画布上的文档式页面，黄色马克笔高亮">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">B</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/basecamp.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1720,7 +1742,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/cal/design-md" target="_blank" rel="noopener noreferrer" data-search="cal.com 开源调度。干净的中性 ui，面向开发的简约性">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">C</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/cal.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1730,7 +1752,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/gamma/design-md" target="_blank" rel="noopener noreferrer" data-search="gamma ai 演示文稿。从星空海军蓝到明亮天空的渐变，圆润 es build 展示字体">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">G</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/gamma.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1740,7 +1762,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/gitbook/design-md" target="_blank" rel="noopener noreferrer" data-search="gitbook 文档平台。纸白页面，温暖近黑胶囊，热橙标题高亮">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">G</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/gitbook.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1750,7 +1772,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/intercom/design-md" target="_blank" rel="noopener noreferrer" data-search="intercom 客户消息传递。友好的蓝色调色板，对话式 ui 模式">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">I</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/intercom.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1760,7 +1782,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/linear.app/design-md" target="_blank" rel="noopener noreferrer" data-search="linear 面向工程师的项目管理。超极简，精确，紫色强调">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">L</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/linear.app.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1770,7 +1792,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/loom/design-md" target="_blank" rel="noopener noreferrer" data-search="loom 异步视频消息。清脆白纸，自信钴蓝，枕状圆润表面">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">L</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/loom.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1780,7 +1802,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/mintlify/design-md" target="_blank" rel="noopener noreferrer" data-search="mintlify 文档平台。干净，绿色强调，阅读优化">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">M</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/mintlify.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1790,7 +1812,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/monday/design-md" target="_blank" rel="noopener noreferrer" data-search="monday.com 工作 os。厚重 poppins 展示字体，电靛蓝 cta，多状态强调色板">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">M</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/monday.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1800,7 +1822,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/notion/design-md" target="_blank" rel="noopener noreferrer" data-search="notion 一体化工作区。温暖的极简主义，衬线标题，柔和表面">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">N</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/notion.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1810,7 +1832,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/resend/design-md" target="_blank" rel="noopener noreferrer" data-search="resend 面向开发者的邮件 api。极简深色主题，等宽字体强调">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">R</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/resend.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1820,7 +1842,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/sap/design-md" target="_blank" rel="noopener noreferrer" data-search="sap 企业业务软件。白色画布，扁平蓝色带，应用框架式 chrome">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/sap.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1830,7 +1852,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/slack/design-md" target="_blank" rel="noopener noreferrer" data-search="slack 工作场所消息平台。深茄紫主色，奶油薰衣草渐变，蓝色内联链接，胶囊 cta">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/slack.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1840,7 +1862,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/todoist/design-md" target="_blank" rel="noopener noreferrer" data-search="todoist 任务管理器。暖米白页面，graphik 标题，单一触感红色操作">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">T</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/todoist.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1850,7 +1872,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/zapier/design-md" target="_blank" rel="noopener noreferrer" data-search="zapier 自动化平台。温暖的橙色，友好的插图驱动">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">Z</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/zapier.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1870,7 +1892,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         <div class="site-grid">
         <a class="site-card" href="https://getdesign.md/airtable/design-md" target="_blank" rel="noopener noreferrer" data-search="airtable 电子表格-数据库混合体。多彩，友好，结构化数据美学">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">A</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/airtable.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1880,7 +1902,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/clay/design-md" target="_blank" rel="noopener noreferrer" data-search="clay 创意机构。有机形状，柔和渐变，艺术导向布局">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">C</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/clay.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1890,7 +1912,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/dribbble/design-md" target="_blank" rel="noopener noreferrer" data-search="dribbble 设计师展示与招聘。画廊优先的白色页面，mona sans，近黑胶囊，粉色强调">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">D</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/dribbble.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1900,7 +1922,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/figma/design-md" target="_blank" rel="noopener noreferrer" data-search="figma 协作设计工具。充满活力的多色，有趣而专业">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">F</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/figma.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1910,7 +1932,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/framer/design-md" target="_blank" rel="noopener noreferrer" data-search="framer 网站构建器。大胆的黑蓝，动效优先，设计前卫">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">F</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/framer.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1920,7 +1942,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/miro/design-md" target="_blank" rel="noopener noreferrer" data-search="miro 视觉协作。明亮的黄色强调，无限画布美学">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">M</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/miro.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1930,7 +1952,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/sketch/design-md" target="_blank" rel="noopener noreferrer" data-search="sketch mac 设计工具。不羁的衬线叠在 inter 上，柔和灰色画布，带粉彩光晕的光泽黑胶囊">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/sketch.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1940,7 +1962,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/webflow/design-md" target="_blank" rel="noopener noreferrer" data-search="webflow 可视化网站构建器。蓝色强调，精致的营销网站美学">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">W</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/webflow.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1959,8 +1981,8 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </div>
         <div class="site-grid">
         <a class="site-card" href="https://getdesign.md/binance/design-md" target="_blank" rel="noopener noreferrer" data-search="binance 加密货币交易所。单色背景上的大胆币安黄，交易大厅般的紧迫感">
-          <span class="site-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">B</text></svg>
+          <span class="site-icon brand brand-binance">
+            <svg class="brand-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><g fill="#F3BA2F"><path d="M19 4.8L23.2 9L19 13.2L14.8 9Z"/><path d="M19 14.8L23.2 19L19 23.2L14.8 19Z"/><path d="M9 14.8L13.2 19L9 23.2L4.8 19Z"/><path d="M29 14.8L33.2 19L29 23.2L24.8 19Z"/><path d="M19 24.8L23.2 29L19 33.2L14.8 29Z"/></g></svg>
           </span>
           <span class="site-copy">
             <span class="site-name">Binance</span>
@@ -1969,7 +1991,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/chase/design-md" target="_blank" rel="noopener noreferrer" data-search="chase 消费银行。饱和 chase 蓝，独立的开户绿，全站 open sans">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">C</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/chase.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1979,7 +2001,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/coinbase/design-md" target="_blank" rel="noopener noreferrer" data-search="coinbase 加密货币交易所。干净的蓝色身份，以信任为中心，机构感">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">C</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/coinbase.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1989,7 +2011,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/kraken/design-md" target="_blank" rel="noopener noreferrer" data-search="kraken 加密货币交易平台。紫色强调深色 ui，数据密集的仪表板">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">K</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/kraken.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -1999,7 +2021,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/mastercard/design-md" target="_blank" rel="noopener noreferrer" data-search="mastercard 全球支付网络。暖奶油画布，轨道胶囊形状，编辑式温度">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">M</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/mastercard.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2009,7 +2031,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/mercury/design-md" target="_blank" rel="noopener noreferrer" data-search="mercury 初创企业银行平台。墨紫夜色世界，靛蓝操作胶囊，轻盈定制无衬线">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">M</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/mercury.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2019,7 +2041,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/nerdwallet/design-md" target="_blank" rel="noopener noreferrer" data-search="nerdwallet 个人理财比较平台。深云杉绿，薄荷水洗，近直角">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">N</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/nerdwallet.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2029,7 +2051,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/paypal/design-md" target="_blank" rel="noopener noreferrer" data-search="paypal 数字支付。单色优先，巨大 900 字重标题，全出血色彩时刻">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">P</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/paypal.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2039,7 +2061,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/ramp/design-md" target="_blank" rel="noopener noreferrer" data-search="ramp 支出管理。近单色白与石色，单一 grotesque 字体，酸性青柠主色">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">R</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/ramp.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2049,7 +2071,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/revolut/design-md" target="_blank" rel="noopener noreferrer" data-search="revolut 数字银行。流畅的深色界面，渐变卡片，金融科技精度">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">R</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/revolut.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2059,7 +2081,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/squareup/design-md" target="_blank" rel="noopener noreferrer" data-search="square 商业平台。高对比展示衬线，几何无衬线，square 蓝胶囊 cta">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/squareup.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2069,7 +2091,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/stripe/design-md" target="_blank" rel="noopener noreferrer" data-search="stripe 支付基础设施。标志性紫色渐变，weight-300 优雅">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/stripe.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2079,7 +2101,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/wise/design-md" target="_blank" rel="noopener noreferrer" data-search="wise 国际汇款。明亮的绿色强调，友好而清晰">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">W</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/wise.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2099,7 +2121,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         <div class="site-grid">
         <a class="site-card" href="https://getdesign.md/airbnb/design-md" target="_blank" rel="noopener noreferrer" data-search="airbnb 旅游市场。温暖的珊瑚强调色，摄影驱动，圆角 ui">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">A</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/airbnb.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2109,7 +2131,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/meta/design-md" target="_blank" rel="noopener noreferrer" data-search="meta 科技零售店。摄影优先，二元明暗表面，meta 蓝 cta">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">M</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/meta.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2119,7 +2141,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/mydealz/design-md" target="_blank" rel="noopener noreferrer" data-search="mydealz 德国优惠社区。密集白卡信息流，冷热投票胶囊，品牌绿">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">M</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/mydealz.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2129,7 +2151,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/nike/design-md" target="_blank" rel="noopener noreferrer" data-search="nike 运动零售。单色 ui，巨大大写 futura，全出血摄影">
           <span class="site-icon has-icon is-dark">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">N</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/nike.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2139,7 +2161,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/ysl/design-md" target="_blank" rel="noopener noreferrer" data-search="saint laurent 奢侈时尚品牌。严峻的黑白店面，小号大写 helvetica，直角">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/ysl.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2149,7 +2171,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/shopify/design-md" target="_blank" rel="noopener noreferrer" data-search="shopify 电商平台。深色优先的电影感，霓虹绿强调，超轻展示字体">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/shopify.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2159,7 +2181,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/starbucks/design-md" target="_blank" rel="noopener noreferrer" data-search="starbucks 咖啡零售旗舰。四层大地绿系统，温暖奶油画布，专有 sodosans 字体">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/starbucks.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2179,7 +2201,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         <div class="site-grid">
         <a class="site-card" href="https://getdesign.md/1win/design-md" target="_blank" rel="noopener noreferrer" data-search="1win 加密赌场与体育博彩。近黑画布，鲜绿操作色，密集游戏瓦片轨道">
           <span class="site-icon has-icon is-dark">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">1</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/1win.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2189,7 +2211,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/aljazeera/design-md" target="_blank" rel="noopener noreferrer" data-search="al jazeera 全球新闻网络。扁平白纸，密集 roboto 标题，橙色签名与直播红">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">A</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/aljazeera.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2199,7 +2221,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/apple/design-md" target="_blank" rel="noopener noreferrer" data-search="apple 消费电子。高级留白，sf pro，电影感图像">
           <span class="site-icon has-icon is-dark">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">A</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/apple.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2209,7 +2231,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/dji/design-md" target="_blank" rel="noopener noreferrer" data-search="dji 无人机与相机厂商。影棚产品瓦片，工程蓝胶囊，紧凑 open sans">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">D</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/dji.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2219,7 +2241,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/ghost/design-md" target="_blank" rel="noopener noreferrer" data-search="ghost 开源出版。大胆 inter，白、石板与海军蓝色带，小号黑色 6px 按钮">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">G</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/ghost.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2229,7 +2251,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/hp/design-md" target="_blank" rel="noopener noreferrer" data-search="hp pc 与打印机厂商。纯白画布，hp electric blue 信号 cta，几何 forma djr micro，蓝色人字形装饰">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">H</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/hp.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2239,7 +2261,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/ibm/design-md" target="_blank" rel="noopener noreferrer" data-search="ibm 企业技术。carbon 设计系统，结构化蓝色调色板">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">I</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/ibm.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2249,7 +2271,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/nvidia/design-md" target="_blank" rel="noopener noreferrer" data-search="nvidia gpu 计算。绿黑能量，技术力量美学">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">N</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/nvidia.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2259,7 +2281,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/oura/design-md" target="_blank" rel="noopener noreferrer" data-search="oura 智能戒指健康品牌。暖纸奶油，编辑式衬线，大地色强调">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">O</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/oura.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2269,7 +2291,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/pinterest/design-md" target="_blank" rel="noopener noreferrer" data-search="pinterest 视觉发现平台。红色强调，砌体网格，图像优先">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">P</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/pinterest.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2279,7 +2301,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/playstation/design-md" target="_blank" rel="noopener noreferrer" data-search="playstation 游戏主机零售。三层表面渠道布局，青色悬停缩放交互">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">P</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/playstation.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2289,7 +2311,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/spacex/design-md" target="_blank" rel="noopener noreferrer" data-search="spacex 航天技术。鲜明的黑白，全出血图像，未来主义">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/spacex.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2299,7 +2321,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/spotify/design-md" target="_blank" rel="noopener noreferrer" data-search="spotify 音乐流媒体。深色背景上的活力绿，大胆字体，专辑艺术驱动">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/spotify.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2309,7 +2331,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/suno/design-md" target="_blank" rel="noopener noreferrer" data-search="suno ai 音乐创作。近黑聆听室，象牙胶囊按钮，editorial new 衬线">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">S</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/suno.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2319,7 +2341,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/theverge/design-md" target="_blank" rel="noopener noreferrer" data-search="the verge 科技编辑媒体。酸性薄荷与紫外强调，manuka 展示字体">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">T</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/theverge.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2329,7 +2351,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/threads/design-md" target="_blank" rel="noopener noreferrer" data-search="threads meta 的社交应用。单色内容优先外壳，黑色胶囊按钮，发丝帖子行">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">T</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/threads.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2339,7 +2361,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/uber/design-md" target="_blank" rel="noopener noreferrer" data-search="uber 移动出行平台。大胆的黑白，紧凑字体，城市能量">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">U</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/uber.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2348,8 +2370,8 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
           </span>
         </a>
         <a class="site-card" href="https://getdesign.md/vodafone/design-md" target="_blank" rel="noopener noreferrer" data-search="vodafone 全球电信品牌。纪念碑式大写展示，vodafone 红色章节带">
-          <span class="site-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">V</text></svg>
+          <span class="site-icon brand brand-vodafone">
+            <svg class="brand-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><g fill="#FFFFFF"><circle cx="22" cy="16.4" r="5.8"/><path d="M22 22.2C22 26 19.5 28.9 14.2 30.2C18.6 27.8 19.8 25.5 19.8 22.2Z"/></g></svg>
           </span>
           <span class="site-copy">
             <span class="site-name">Vodafone</span>
@@ -2358,7 +2380,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/wired/design-md" target="_blank" rel="noopener noreferrer" data-search="wired 科技杂志。纸白大报密度，定制衬线，墨蓝链接">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">W</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/wired.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2378,7 +2400,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         <div class="site-grid">
         <a class="site-card" href="https://getdesign.md/deloitte/design-md" target="_blank" rel="noopener noreferrer" data-search="deloitte 全球咨询。炭灰导航，摄影主视觉遮罩，果断青绿强调">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">D</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/deloitte.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2388,7 +2410,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/mckinsey/design-md" target="_blank" rel="noopener noreferrer" data-search="mckinsey 管理咨询。轻盈超大标题，全出血摄影，零圆角">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">M</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/mckinsey.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2398,7 +2420,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/palantir/design-md" target="_blank" rel="noopener noreferrer" data-search="palantir 数据与国防软件。鲜明深色工业系统，技术等宽细节">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">P</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/palantir.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2418,7 +2440,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         <div class="site-grid">
         <a class="site-card" href="https://getdesign.md/bmw/design-md" target="_blank" rel="noopener noreferrer" data-search="bmw 豪华汽车。深色高级表面，精密的德国工程美学">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">B</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/bmw.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2428,7 +2450,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/bmw-m/design-md" target="_blank" rel="noopener noreferrer" data-search="bmw m 性能汽车。赛车运动启发的对比，m 色强调，精度驱动布局">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">B</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/bmw-m.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2437,8 +2459,8 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
           </span>
         </a>
         <a class="site-card" href="https://getdesign.md/bugatti/design-md" target="_blank" rel="noopener noreferrer" data-search="bugatti 豪华超跑。影院黑画布，单色极简，纪念碑式展示字体">
-          <span class="site-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">B</text></svg>
+          <span class="site-icon brand brand-bugatti">
+            <svg class="brand-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><g fill="none"><ellipse cx="19" cy="19" rx="9.6" ry="13.4" fill="#150A0D" stroke="#C8102E" stroke-width="2.2"/><path d="M19 7.4V30.6" stroke="#E8E8EC" stroke-width="1.2" stroke-linecap="round"/><path d="M15.9 11.2C18 14.2 18 23.8 15.9 26.8" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round"/><path d="M22.1 11.2C20 14.2 20 23.8 22.1 26.8" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round"/></g></svg>
           </span>
           <span class="site-copy">
             <span class="site-name">Bugatti</span>
@@ -2447,7 +2469,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/ferrari/design-md" target="_blank" rel="noopener noreferrer" data-search="ferrari 豪华汽车。黑白明暗编辑风，极度克制的法拉利红">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">F</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/ferrari.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2457,7 +2479,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/lamborghini/design-md" target="_blank" rel="noopener noreferrer" data-search="lamborghini 豪华汽车。纯黑教堂，金色强调，lambotype 定制 neo-grotesk">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">L</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/lamborghini.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2467,7 +2489,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/renault/design-md" target="_blank" rel="noopener noreferrer" data-search="renault 法国汽车。鲜艳极光渐变，nouvelr 专有字体，零圆角按钮">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">R</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/renault.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2477,7 +2499,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/tesla/design-md" target="_blank" rel="noopener noreferrer" data-search="tesla 电动汽车。极致做减法，电影感全视口摄影，universal sans">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">T</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/tesla.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2497,7 +2519,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         <div class="site-grid">
         <a class="site-card" href="https://getdesign.md/dell-1996/design-md" target="_blank" rel="noopener noreferrer" data-search="dell (1996) 目录时代的企业网站。字面意义的黑色页面边框，扁平色块“缎带卡片”，times roman 正文上的粗壮 helvetica-black 标题，以及手工剪裁的 gif 贴纸（new! 爆炸贴、奖项徽章、斜面产品照片）">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">D</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/dell-1996.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
@@ -2507,7 +2529,7 @@ footer { margin-top: 24px; padding: 36px 0; border-top: 1px solid var(--border);
         </a>
         <a class="site-card" href="https://getdesign.md/nintendo-2001/design-md" target="_blank" rel="noopener noreferrer" data-search="nintendo.com (2001) y2k「主机铬」网络。拉丝长春花蓝斜面金属面板，半色调点状碳黑导航泛着琥珀光，电路板主视觉场上的描边 arial-black 盒装字标，还有像素马里奥欢迎气泡">
           <span class="site-icon has-icon">
-            <svg class="site-letter-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><text x="19" y="19.6" text-anchor="middle" dominant-baseline="central" font-size="18.5" font-weight="600" letter-spacing="-0.4">N</text></svg>
+            <svg class="icon-fallback" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><path d="M19 11.5c.4 3.8 2.7 6.1 6.5 6.5-3.8.4-6.1 2.7-6.5 6.5-.4-3.8-2.7-6.1-6.5-6.5 3.8-.4 6.1-2.7 6.5-6.5z"/></svg>
             <img class="site-favicon" src="icons/nintendo-2001.png" alt="" width="28" height="28" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.remove('has-icon', 'is-loaded'); this.remove()">
           </span>
           <span class="site-copy">
